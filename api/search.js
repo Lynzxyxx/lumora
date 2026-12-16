@@ -2,8 +2,8 @@
 module.exports = async (req, res) => {
   const q = String(req.query.q || '').slice(0, 100).trim();
   if (!q) return res.status(400).json({ error: 'Kata kunci kosong' });
-  const key = process.env.YT_API_KEY;
-  if (!key) return res.status(500).json({ error: 'YT_API_KEY belum diisi di Vercel' });
+  const key = process.env.YT_API_KEY || process.env.YOUTUBE_API_KEY;
+  if (!key) return res.status(500).json({ error: 'YT_API_KEY belum diisi di Vercel (atau YOUTUBE_API_KEY), lalu Redeploy' });
   const u = new URL('https://www.googleapis.com/youtube/v3/search');
   Object.entries({ part: 'snippet', type: 'video', videoCategoryId: '10', maxResults: 15, q, key }).forEach(([k, v]) => u.searchParams.set(k, v));
   try {

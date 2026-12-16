@@ -101,7 +101,6 @@ dialog h3{font-size:18px;margin-bottom:6px}dialog p{color:var(--dim);font-size:1
 #auth{position:fixed;inset:0;z-index:50;background:#000;display:none;overflow-y:auto;padding:calc(var(--top) + 20px) 22px 32px}
 #auth.show{display:block}.abox{max-width:380px;margin:0 auto}
 .abox>img{width:100%;max-width:300px;display:block;margin:0 auto 4px}
-.load .tabs,.load #af,.load #guest{visibility:hidden}
 .tabs{display:flex;background:rgba(255,255,255,.07);border-radius:99px;padding:4px;margin-bottom:16px}
 .tabs button{flex:1;padding:10px;border-radius:99px;border:0;background:none;color:var(--dim)}
 .tabs .on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
@@ -150,6 +149,36 @@ body.fs #mini,body.fs nav{display:none}
 #toast{position:fixed;left:50%;top:calc(var(--top) + 56px);transform:translate(-50%,-20px);opacity:0;z-index:60;padding:10px 20px;border-radius:99px;background:rgba(20,24,40,.94);border:1px solid var(--line);transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ===== login kaca + banner rapi (v1.4) ===== */
+#auth{background:radial-gradient(70% 40% at 50% 0,rgba(138,92,255,.2),transparent 70%),#05060b}
+#auth.show{display:flex}
+.abox{margin:auto;width:100%;max-width:360px}
+.abrand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;font-weight:800;font-size:20px}
+.abrand img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.glass{position:relative;padding:32px 22px 20px;border-radius:30px;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 55%);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 60px rgba(0,0,0,.5);transition:opacity .2s}
+.glass::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1.5px;background:radial-gradient(130px 95px at 0 0,rgba(46,242,192,.8),rgba(46,242,192,.15) 60%,transparent);-webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass::after{content:"";position:absolute;left:-40px;top:-40px;width:150px;height:110px;background:radial-gradient(closest-side,rgba(46,242,192,.28),transparent);pointer-events:none}
+#auth.load .glass{opacity:.45;pointer-events:none}
+.glass h1{position:relative;text-align:center;font-size:31px;font-weight:700;letter-spacing:-.5px;background:linear-gradient(180deg,#fff,#8d8ba0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.asub{position:relative;text-align:center;color:var(--dim);font-size:13px;margin:6px 0 22px}
+#af .field{position:relative;display:flex;align-items:center;gap:10px;height:56px;padding:0 8px 0 18px;margin-bottom:10px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+#af .field:focus-within{border-color:rgba(46,242,192,.55)}
+#af .field label{position:absolute;left:18px;top:8px;font-size:10.5px;color:var(--dim)}
+#af .field input{flex:1;width:auto;min-width:0;margin:0;padding:14px 0 0;border:0;border-radius:0;background:none;outline:0;font-size:14.5px}
+.ago{flex:none;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:linear-gradient(135deg,#3dffd0,#10c79c);color:#04251d}
+.ago:disabled,.asoc:disabled{opacity:.5}
+.aor{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px;margin:14px 0}
+.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
+.asoc{display:flex;align-items:center;gap:12px;width:100%;height:56px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:#c9c7d8;font-size:14px}
+.asoc svg{flex:none}.asoc span{flex:1;text-align:left}
+#aerr{text-align:center;margin:12px 0 0}
+.afoot{margin-top:6px;text-align:center;color:var(--dim);font-size:13px}
+.afoot button{background:none;border:0;color:#2ef2c0;font-weight:600}
+.hero:has(.lg){height:auto;display:flex;align-items:center;gap:16px;padding:18px;background:linear-gradient(120deg,#171246,#26134f 50%,#0b2a46)}
+.hero:has(.lg)::after{display:none}
+.hero .lg{position:static;transform:none;flex:none;width:92px;height:92px;object-fit:cover;border-radius:22px;box-shadow:0 10px 30px rgba(138,92,255,.4)}
+.hero:has(.lg) .sh{position:static;min-width:0;text-align:left}
 </style>
 </head>
 <body>
@@ -157,16 +186,21 @@ body.fs #mini,body.fs nav{display:none}
 
 <div id="auth">
   <div class="abox">
-    <img src="logo.jpg" alt="Lumora">
-    <div class="tabs"><button id="t-in" class="on">Masuk</button><button id="t-up">Daftar</button></div>
-    <form id="af">
-      <input id="em" type="email" placeholder="Email" autocomplete="email" required>
-      <input id="pw" type="password" placeholder="Kata sandi" autocomplete="current-password" minlength="6" required>
+    <div class="abrand"><img src="glyph.jpg" alt=""><span>Lumora</span></div>
+    <div class="glass">
+      <h1 id="aT">Selamat datang</h1><p class="asub" id="aS">Masuk ke akunmu</p>
+      <form id="af" novalidate>
+        <div class="field"><label for="em">Email</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="nama@gmail.com"></div>
+        <div class="field"><label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter">
+          <button class="ago" id="asub" aria-label="Lanjut"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </form>
+      <div class="aor">atau</div>
+      <button class="asoc" id="gg" type="button"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5.04c1.64 0 3.1.56 4.26 1.66l3.18-3.18C17.5 1.7 14.97.6 12 .6 7.7.6 3.99 3.07 2.18 6.66l3.7 2.87C6.76 6.9 9.17 5.04 12 5.04z"/><path fill="#4285F4" d="M23.4 12.27c0-.8-.07-1.56-.2-2.3H12v4.58h6.4a5.47 5.47 0 0 1-2.37 3.59l3.67 2.85c2.14-1.98 3.7-4.9 3.7-8.72z"/><path fill="#FBBC05" d="M5.88 14.47A7.2 7.2 0 0 1 5.5 12c0-.86.15-1.7.38-2.47l-3.7-2.87A11.4 11.4 0 0 0 .6 12c0 1.85.44 3.6 1.58 5.34l3.7-2.87z"/><path fill="#34A853" d="M12 23.4c3.1 0 5.7-1.02 7.6-2.78l-3.67-2.85c-1.02.69-2.33 1.1-3.93 1.1-2.83 0-5.24-1.87-6.12-4.4l-3.7 2.87C3.99 20.93 7.7 23.4 12 23.4z"/></svg><span>Lanjutkan dengan Google</span></button>
       <p id="aerr" role="alert"></p>
-      <button class="btn p" id="asub">Masuk</button>
-    </form>
-    <button class="al" id="forgot">Lupa kata sandi?</button>
-    <button class="al" id="guest">Lanjut tanpa akun</button>
+      <p class="afoot"><span id="swT">Belum punya akun?</span> <button id="sw" type="button">Daftar</button></p>
+      <button class="al" id="forgot" type="button">Lupa kata sandi?</button>
+      <button class="al" id="guest" type="button">Lanjut tanpa akun</button>
+    </div>
   </div>
 </div>
 
@@ -273,11 +307,19 @@ async function pull(){
 }
 
 /* ---------- pencarian lewat /api/search ---------- */
+async function getJSON(path){
+  const bases=LC.api?[LC.api,'']:[''];let last;
+  for(const b of bases){
+    try{const r=await fetch(b+path),t=await r.text();
+      try{return JSON.parse(t)}catch{throw Error('server pencarian membalas kode '+r.status+' (bukan data). Pastikan folder api ikut ter-deploy, cek /api/health')}}
+    catch(e){last=e;if(!(e instanceof TypeError))throw e}
+  }
+  throw Error('tidak bisa menjangkau server pencarian ('+(last&&last.message)+'). Cek koneksi, lalu buka /api/health di alamat situsmu')
+}
 async function search(q){
   const ck='lm_q:'+q.toLowerCase(),c=st.get(ck);
   if(c&&Date.now()-c.t<864e5)return c.v;
-  const r=await fetch((LC.api||'')+'/api/search?q='+encodeURIComponent(q));let v;
-  try{v=await r.json()}catch{throw Error('server pencarian tidak terjangkau')}
+  const v=await getJSON('/api/search?q='+encodeURIComponent(q));
   if(v.error)throw Error(v.error);
   st.set(ck,{t:Date.now(),v});return v;
 }
@@ -297,7 +339,7 @@ function renderHome(){
   const h=recent[0],mix=[...recent,...likes.filter(l=>!recent.some(r=>r.id===l.id))].slice(0,6);lists.mix=mix;
   $('#v-home').innerHTML=
     (h?`<div class="hero" data-s="riwayat" data-i="0" tabindex="0"><img src="${esc(h.thumb)}" alt=""><div class="sh"><small>Lanjut dengarkan</small><b>${esc(h.title)}</b><span>${esc(h.artist)}</span></div><i class="go"><svg viewBox="0 0 24 24">${PLAY}</svg></i></div>`
-      :`<div class="hero"><img class="lg" src="logo.jpg" alt="Lumora"><div class="sh"><b>Mulai dengarkan</b><span>Cari lagu favoritmu atau pilih dari daftar di bawah.</span></div></div>`)
+      :`<div class="hero"><img class="lg" src="glyph.jpg" alt="Lumora"><div class="sh"><b>Mulai dengarkan</b><span>Cari lagu favoritmu atau pilih dari daftar di bawah.</span></div></div>`)
     +(mix.length>1?`<h2>Panggilan cepat</h2><div class="qgrid">${mix.map((it,i)=>`<div class="q2" data-s="mix" data-i="${i}"><img src="${esc(it.thumb)}" alt=""><b>${esc(it.title)}</b></div>`).join('')}</div>`:'')
     +ROWS.map((r,n)=>`<h2>${r[0]}</h2><div class="cards" id="row${n}">${lists['row'+n]?cards(lists['row'+n],'row'+n):'<i class="sk"></i>'.repeat(4)}</div>`).join('');
   reveal('#v-home');
@@ -382,30 +424,48 @@ setInterval(()=>{
 /* ---------- akun (Firebase Auth) ---------- */
 const FB='https://www.gstatic.com/firebasejs/10.14.1/';
 const AERR={'auth/invalid-credential':'Email atau kata sandi salah.','auth/user-not-found':'Email atau kata sandi salah.','auth/wrong-password':'Email atau kata sandi salah.','auth/email-already-in-use':'Email ini sudah terdaftar. Coba masuk.','auth/weak-password':'Kata sandi minimal 6 karakter.','auth/invalid-email':'Format email tidak valid.','auth/too-many-requests':'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.','auth/user-disabled':'Akun ini diblokir. Hubungi admin.','auth/network-request-failed':'Koneksi bermasalah. Periksa internet kamu.'};
-const showAuth=()=>{$('#auth').classList.add('show');$('#auth').classList.remove('load')};
+const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('timeout')),ms))]);
+const showAuth=()=>{$('#auth').classList.add('show');$('#auth').classList.remove('load');setMode(mode)};
 const showApp=()=>{$('#auth').classList.remove('show','load');renderHome()};
+let authT;
 async function initAuth(){
   if(!LC.firebase||localStorage.getItem('lm_guest')){updateAcc();return}
-  $('#auth').classList.add('show','load');
+  $('#auth').classList.add('show','load');$('#aS').textContent='Memuat akun…';
+  authT=setTimeout(()=>{if($('#auth').classList.contains('load')){showAuth();$('#aerr').textContent='Layanan akun lambat merespons. Coba lagi, atau lanjut tanpa akun.'}},7000);
   try{
-    const [{initializeApp},A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
+    const [{initializeApp},A,F]=await timeout(Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]),12000);
     const app=initializeApp(LC.firebase);fb={A,F,auth:A.getAuth(app),db:F.getFirestore(app)};
-    A.onAuthStateChanged(fb.auth,async u=>{user=u;if(u){await pull();await loadStatus();if(!user)return;showApp()}else showAuth();updateAcc()});
-  }catch{showAuth();$('#aerr').textContent='Fitur akun gagal dimuat. Kamu tetap bisa lanjut tanpa akun.'}
+    A.onAuthStateChanged(fb.auth,async u=>{
+      user=u;
+      try{
+        if(u){await timeout(pull(),5000).catch(()=>{});await timeout(loadStatus(),5000).catch(()=>{});if(!user)return;clearTimeout(authT);showApp()}
+        else{clearTimeout(authT);showAuth()}
+      }catch{if(u){clearTimeout(authT);showApp()}else showAuth()}
+      updateAcc();
+    });
+  }catch{clearTimeout(authT);showAuth();$('#aerr').textContent='Fitur akun gagal dimuat. Kamu tetap bisa lanjut tanpa akun.'}
 }
 function updateAcc(){
   $('#accp').textContent=user?'Masuk sebagai '+user.email+'. '+(prem?(until>=4e12?'Premium permanen.':'Premium aktif sampai '+new Date(until).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})+'.'):'Akun gratis.'):LC.firebase?'Kamu belum masuk. Masuk untuk menyimpan lagu disukai di semua perangkat.':'Fitur akun belum diaktifkan oleh pemilik aplikasi.';
   $('#accgo').textContent=user?'Keluar':'Masuk';$('#accgo').style.display=user||LC.firebase?'':'none';
 }
-function setMode(m){mode=m;$('#t-in').classList.toggle('on',m==='in');$('#t-up').classList.toggle('on',m==='up');$('#asub').textContent=m==='in'?'Masuk':'Buat akun';$('#pw').autocomplete=m==='in'?'current-password':'new-password';$('#aerr').textContent='';$('#forgot').style.display=m==='in'?'':'none'}
-$('#t-in').onclick=()=>setMode('in');$('#t-up').onclick=()=>setMode('up');
-$('#af').onsubmit=async e=>{
-  e.preventDefault();if(!fb)return;$('#aerr').textContent='';$('#asub').disabled=true;
-  try{const f=mode==='in'?fb.A.signInWithEmailAndPassword:fb.A.createUserWithEmailAndPassword;await f(fb.auth,$('#em').value.trim(),$('#pw').value)}
-  catch(x){$('#aerr').textContent=AERR[x.code]||'Gagal: '+(x.code||x.message)}
-  $('#asub').disabled=false;
-};
+Object.assign(AERR,{'auth/popup-closed-by-user':'Login Google dibatalkan.','auth/unauthorized-domain':'Domain ini belum ada di Firebase: Authentication > Settings > Authorized domains.','auth/operation-not-allowed':'Metode login ini belum diaktifkan di Firebase (Authentication > Sign-in method).','auth/network-request-failed':'Tidak ada koneksi internet.'});
+function setMode(m){mode=m;const up=m==='up';
+  $('#aT').textContent=up?'Buat akun':'Selamat datang';$('#aS').textContent=up?'Daftar untuk menyimpan lagu favoritmu':'Masuk ke akunmu';
+  $('#swT').textContent=up?'Sudah punya akun?':'Belum punya akun?';$('#sw').textContent=up?'Masuk':'Daftar';
+  $('#pw').autocomplete=up?'new-password':'current-password';$('#aerr').textContent='';$('#forgot').style.display=up?'none':''}
+$('#sw').onclick=()=>setMode(mode==='in'?'up':'in');
+const busyAuth=async fn=>{const b=[$('#asub'),$('#gg')];b.forEach(x=>x.disabled=true);const t=setTimeout(()=>b.forEach(x=>x.disabled=false),15000);
+  try{await fn()}catch(x){$('#aerr').textContent=AERR[x.code]||'Gagal: '+(x.code||x.message)}finally{clearTimeout(t);b.forEach(x=>x.disabled=false)}};
+const notReady=()=>{$('#aerr').textContent='Layanan akun belum siap. Tunggu sebentar atau muat ulang halaman.'};
+$('#af').onsubmit=e=>{e.preventDefault();$('#aerr').textContent='';if(!fb)return notReady();
+  const em=$('#em').value.trim(),pw=$('#pw').value;if(!em||!pw){$('#aerr').textContent='Isi email dan kata sandi dulu.';return}
+  busyAuth(()=>(mode==='in'?fb.A.signInWithEmailAndPassword:fb.A.createUserWithEmailAndPassword)(fb.auth,em,pw))};
+$('#gg').onclick=()=>{$('#aerr').textContent='';if(!fb)return notReady();
+  busyAuth(async()=>{const p=new fb.A.GoogleAuthProvider();
+    try{await fb.A.signInWithPopup(fb.auth,p)}catch(x){if(x.code==='auth/popup-blocked')await fb.A.signInWithRedirect(fb.auth,p);else throw x}})};
 $('#forgot').onclick=async()=>{
+  if(!fb)return notReady();
   const em=$('#em').value.trim();if(!em){$('#aerr').textContent='Isi emailmu dulu, lalu ketuk Lupa kata sandi.';return}
   try{await fb.A.sendPasswordResetEmail(fb.auth,em);$('#aerr').textContent='Tautan atur ulang sudah dikirim ke '+em+'.'}catch(x){$('#aerr').textContent=AERR[x.code]||'Gagal: '+x.code}
 };

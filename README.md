@@ -8,7 +8,7 @@ Pemutar musik web: liquid glass, dynamic island berisi lirik, akun, premium, dan
 
 | Nama | Isi |
 |---|---|
-| `YT_API_KEY` | Kunci YouTube Data API v3 (Google Cloud Console) |
+| `YT_API_KEY` | Kunci YouTube Data API v3 (nama `YOUTUBE_API_KEY` juga dikenali) |
 | `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID` | Firebase > Project settings > Your apps > Web app |
 | `FIREBASE_SERVICE_ACCOUNT` | Firebase > Project settings > Service accounts > Generate new private key. Tempel seluruh isi file JSON-nya |
 | `ADMIN_PASSWORD` | Kata sandi panel admin (pakai yang panjang dan unik) |
@@ -16,7 +16,7 @@ Pemutar musik web: liquid glass, dynamic island berisi lirik, akun, premium, dan
 | `PREMIUM_GATE` | Opsional. `1` = lirik di island hanya untuk Premium. Default `0` (semua boleh) |
 
 ## Firebase
-1. Authentication > aktifkan **Email/Password**, lalu tambahkan domain Vercel ke Authorized domains.
+1. Authentication > aktifkan **Email/Password** dan **Google**, lalu tambahkan domain Vercel ke Authorized domains.
 2. Firestore Database > Create database, lalu tempel rules ini:
 ```
 rules_version = '2';
@@ -44,3 +44,5 @@ Buka `/admin/lumora`, masuk dengan `ADMIN_PASSWORD`. Bisa: melihat pengguna dan 
 - Dengar bersama: host membuat sesi, kode 4 digit dipakai teman untuk bergabung dalam 10 menit pertama. Lagu, jeda, dan posisi mengikuti host. Butuh akun (login).
 - Pemutar layar penuh: ketuk mini player. Menu titik tiga (⋮) di dalamnya: radio, playlist, salin link, lihat artis, tempo, Dengar bersama.
 - Tidak tersedia: Unduh (melanggar ketentuan YouTube), Ekualiser (YouTube tidak mengizinkan akses audio), filter Album dan Podcast (API tidak menyediakannya).
+
+- Cek konfigurasi: buka `/api/health` (tambah `?test=1` untuk menguji kunci YouTube). Kalau muncul "Failed to fetch", biarkan `API_BASE` kosong.
