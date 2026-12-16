@@ -46,3 +46,8 @@ Buka `/admin/lumora`, masuk dengan `ADMIN_PASSWORD`. Bisa: melihat pengguna dan 
 - Tidak tersedia: Unduh (melanggar ketentuan YouTube), Ekualiser (YouTube tidak mengizinkan akses audio), filter Album dan Podcast (API tidak menyediakannya).
 
 - Cek konfigurasi: buka `/api/health` (tambah `?test=1` untuk menguji kunci YouTube). Kalau muncul "Failed to fetch", biarkan `API_BASE` kosong.
+
+## Pengaturan, kecilkan video, tutup lagu (v1.5)
+- Menu hamburger ada di bar bawah. Isinya: Dynamic Island (minta izin notifikasi), putar di latar belakang, layar tetap menyala, izin notifikasi, info akun (tanggal dibuat, terakhir masuk, status Premium), ganti kata sandi, keluar.
+- Jendela video: tombol "-" mengecilkan jadi gelembung di tepi kanan (ketuk untuk membuka, atau geser jendela ke tepi kanan). Tombol X menutup lagu.
+- Latar belakang hanya usaha terbaik: browser dan WebView sering menghentikan pemutar YouTube saat layar mati. Untuk APK, pakai pembungkus yang mendukung layanan latar depan (foreground service) dan izin notifikasi.
