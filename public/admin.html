@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Admin Lumora</title><link rel="icon" href="/icon-192.png">
+<style>
+:root{--bg:#05060b;--ink:#eef0f8;--dim:#9aa0b8;--c1:#35c6ff;--c2:#8a5cff;--c3:#e24bff;--grad:linear-gradient(120deg,var(--c1),var(--c2) 55%,var(--c3));--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg) radial-gradient(60% 30% at 85% 0,rgba(138,92,255,.25),transparent) fixed;color:var(--ink);font:14.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}.top img{width:38px;border-radius:11px}.top h1{font-size:21px;flex:1}
+.btn{padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.95)}.btn:disabled{opacity:.5}.btn.p{background:var(--grad);border-color:transparent;font-weight:600}.btn.d{color:#ff8fa3}
+#login{max-width:340px;margin:18vh auto 0;text-align:center}
+#login img{width:70%;margin-bottom:10px}
+input,select{padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);outline:none}
+input:focus,select:focus{border-color:var(--c1)}
+#login input{width:100%;margin-bottom:10px}#login .btn{width:100%;padding:12px}
+#err{color:#ff8fa3;min-height:22px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.sc{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.sc b{display:block;font-size:26px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.sc span{color:var(--dim);font-size:13px}
+.bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.bar input{flex:1;min-width:180px}
+.bar .btn.on{background:var(--grad);border-color:transparent;font-weight:600}
+.u{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:10px;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.u .i{min-width:0;flex:1 1 260px}.u b{display:block;overflow:hidden;text-overflow:ellipsis}.u small{color:var(--dim)}
+.u .a{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.b{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line);margin-right:4px}
+.b.p{background:var(--grad);border-color:transparent;font-weight:600}.b.x{background:rgba(255,80,110,.18);color:#ff8fa3;border-color:transparent}
+.s img{width:48px;height:48px;border-radius:10px;object-fit:cover}.s{justify-content:flex-start}.s .i{flex:1}
+#tt{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;padding:10px 20px;border-radius:99px;background:#1b1f33;border:1px solid var(--line);transition:.3s;pointer-events:none}
+#tt.on{opacity:1;transform:translate(-50%,0)}
+.nf{text-align:center;margin-top:30vh;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="nf" id="nf" style="display:none">Halaman tidak ditemukan.</div>
+<div class="wrap" id="app" style="display:none">
+  <div id="login"><img src="/logo.jpg" alt="Lumora"><form id="lf"><input id="pw" type="password" placeholder="Kata sandi admin" autocomplete="current-password" required><button class="btn p">Masuk admin</button></form><p id="err" role="alert"></p></div>
+  <div id="panel" style="display:none">
+    <div class="top"><img src="/icon-192.png" alt=""><h1>Admin Lumora</h1><button class="btn" id="rf">Muat ulang</button><button class="btn" id="out">Keluar</button></div>
+    <div class="stats" id="st"></div>
+    <div class="bar"><button class="btn on" data-v="u">Pengguna</button><button class="btn" data-v="s">Lagu</button><input id="f" type="search" placeholder="Cari email pengguna"></div>
+    <div id="lu"></div><div id="ls" style="display:none"></div>
+  </div>
+</div>
+<div id="tt" role="status"></div>
+<script src="/config.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LC=window.LUMORA||{};
+const DUR=[['1jam','1 jam'],['1hari','1 hari'],['3hari','3 hari'],['7hari','7 hari'],['30hari','30 hari'],['permanen','Permanen']];
+const fmt=t=>t?new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'-';
+let tok=sessionStorage.getItem('at')||'',users=[],songs=[],view='u';
+if(location.pathname.split('/')[2]!==(LC.adminPath||'lumora')){$('#nf').style.display='block'}else{$('#app').style.display='block';show()}
+function toast(m){const t=$('#tt');t.textContent=m;t.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove('on'),2800)}
+async function api(a,d={}){
+  const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:a,...d})});
+  const j=await r.json().catch(()=>({error:'Server tidak merespons'}));
+  if(r.status===401&&a!=='login'){tok='';sessionStorage.removeItem('at');show()}
+  if(j.error)throw Error(j.error);return j;
+}
+function show(){const ok=!!tok;$('#login').style.display=ok?'none':'block';$('#panel').style.display=ok?'block':'none';if(ok)load()}
+async function load(){try{const [u,s]=await Promise.all([api('users'),api('songs')]);users=u.users;songs=s.songs;draw()}catch(e){toast(e.message)}}
+function draw(){
+  const now=Date.now();
+  $('#st').innerHTML=[['Pengguna',users.length],['Premium aktif',users.filter(u=>u.premiumUntil>now).length],['Diblokir',users.filter(u=>u.disabled).length],['Lagu terdata',songs.length]].map(([a,b])=>`<div class="sc"><b>${b}</b><span>${a}</span></div>`).join('');
+  const q=$('#f').value.toLowerCase().trim();
+  $('#lu').innerHTML=users.filter(u=>(u.email||'').toLowerCase().includes(q)).map((u,i)=>{
+    const p=u.premiumUntil>now,perm=u.premiumUntil>=4e12;
+    return `<div class="u" style="animation-delay:${Math.min(i,10)*30}ms"><div class="i"><b>${esc(u.email||u.uid)}</b>
+      ${p?`<span class="b p">${perm?'Premium permanen':'Premium sampai '+fmt(u.premiumUntil)}</span>`:'<span class="b">Gratis</span>'}${u.disabled?'<span class="b x">Diblokir</span>':''}
+      <br><small>Daftar ${fmt(u.created)} · Terakhir masuk ${fmt(u.last)}</small></div>
+      <div class="a"><select id="d-${u.uid}">${DUR.map(d=>`<option value="${d[0]}">${d[1]}</option>`).join('')}</select>
+      <button class="btn p" data-a="premium" data-u="${u.uid}">Beri premium</button>
+      ${p?`<button class="btn" data-a="off" data-u="${u.uid}">Cabut</button>`:''}
+      <button class="btn ${u.disabled?'':'d'}" data-a="${u.disabled?'unblock':'block'}" data-u="${u.uid}">${u.disabled?'Buka blokir':'Blokir'}</button>
+      <button class="btn d" data-a="delete" data-u="${u.uid}">Hapus</button></div></div>`}).join('')||'<p class="nf" style="margin:40px 0">Belum ada pengguna.</p>';
+  $('#ls').innerHTML=songs.map((s,i)=>`<div class="u s" style="animation-delay:${Math.min(i,10)*30}ms"><img src="${esc(s.thumb)}" alt="" loading="lazy"><div class="i"><b>${esc(s.title)}</b><small>${esc(s.artist)}</small></div><span class="b">♥ ${s.likes}</span><span class="b">▶ ${s.plays}</span><a class="btn" href="https://www.youtube.com/watch?v=${esc(s.id)}" target="_blank" rel="noopener">Buka</a></div>`).join('')||'<p class="nf" style="margin:40px 0">Belum ada data lagu.</p>';
+  $('#lu').style.display=view==='u'?'':'none';$('#ls').style.display=view==='s'?'':'none';$('#f').style.display=view==='u'?'':'none';
+}
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';try{tok=(await api('login',{password:$('#pw').value})).token;sessionStorage.setItem('at',tok);$('#pw').value='';show()}catch(x){$('#err').textContent=x.message}};
+$('#out').onclick=()=>{tok='';sessionStorage.removeItem('at');show()};$('#rf').onclick=load;$('#f').oninput=draw;
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,uid=b.dataset.u;
+  if(a==='delete'&&!confirm('Hapus pengguna ini secara permanen?'))return;
+  if(a==='block'&&!confirm('Blokir pengguna ini?'))return;
+  const body=a==='premium'?{action:'premium',uid,duration:$('#d-'+uid).value}:a==='off'?{action:'premium',uid,duration:'off'}:{action:a,uid};
+  b.disabled=true;try{await api(body.action,body);toast('Berhasil');await load()}catch(x){toast(x.message)}b.disabled=false;
+});
+</script></body></html>

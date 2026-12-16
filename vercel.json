@@ -1,0 +1,1 @@
+{"buildCommand": "node build.js", "outputDirectory": "public", "rewrites": [{"source": "/admin/:slug", "destination": "/admin.html"}]}
