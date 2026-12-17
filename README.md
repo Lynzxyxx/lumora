@@ -56,7 +56,5 @@ Buka `/admin/lumora`, masuk dengan `ADMIN_PASSWORD`. Bisa: melihat pengguna dan 
 - Dynamic Island bergaya liquid glass.
 - Pengaturan > Izin perangkat > Panduan: langkah izin notifikasi, baterai, dan layanan latar depan untuk APK.
 
-## v1.7
-- Sumber "Lagu Bebas" (Audius, tanpa API key): diputar lewat pemutar audio biasa, kontrolnya muncul di notifikasi media dan layar kunci. Pilih di tab Cari, atau lewat baris "Lagu Bebas" di Beranda.
-- Dynamic Island mati secara bawaan (bisa dinyalakan di Menu).
-- sw.js agar bisa dipasang sebagai aplikasi lewat Chrome (Instal aplikasi).
+## v1.8
+- Fitur Lagu Bebas (Audius) dihapus.
