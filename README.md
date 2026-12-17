@@ -51,3 +51,12 @@ Buka `/admin/lumora`, masuk dengan `ADMIN_PASSWORD`. Bisa: melihat pengguna dan 
 - Menu hamburger ada di bar bawah. Isinya: Dynamic Island (minta izin notifikasi), putar di latar belakang, layar tetap menyala, izin notifikasi, info akun (tanggal dibuat, terakhir masuk, status Premium), ganti kata sandi, keluar.
 - Jendela video: tombol "-" mengecilkan jadi gelembung di tepi kanan (ketuk untuk membuka, atau geser jendela ke tepi kanan). Tombol X menutup lagu.
 - Latar belakang hanya usaha terbaik: browser dan WebView sering menghentikan pemutar YouTube saat layar mati. Untuk APK, pakai pembungkus yang mendukung layanan latar depan (foreground service) dan izin notifikasi.
+
+## v1.6
+- Dynamic Island bergaya liquid glass.
+- Pengaturan > Izin perangkat > Panduan: langkah izin notifikasi, baterai, dan layanan latar depan untuk APK.
+
+## v1.7
+- Sumber "Lagu Bebas" (Audius, tanpa API key): diputar lewat pemutar audio biasa, kontrolnya muncul di notifikasi media dan layar kunci. Pilih di tab Cari, atau lewat baris "Lagu Bebas" di Beranda.
+- Dynamic Island mati secara bawaan (bisa dinyalakan di Menu).
+- sw.js agar bisa dipasang sebagai aplikasi lewat Chrome (Instal aplikasi).

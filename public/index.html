@@ -212,6 +212,27 @@ body.noisl #island{display:none!important}
 #cpF input{width:100%;padding:12px 16px;margin-bottom:8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);outline:none}
 #cpE{min-height:18px;font-size:13px;color:#ff8fa3;margin:2px 0 8px}#cpE.ok{color:#2ef2c0}
 #set .act{margin-top:14px}
+
+/* ===== v1.6: Dynamic Island liquid glass ===== */
+#island{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 42%,rgba(140,170,255,.14) 70%,rgba(255,255,255,.16)),rgba(14,16,32,.34);
+ -webkit-backdrop-filter:blur(24px) saturate(2) brightness(1.12);backdrop-filter:blur(24px) saturate(2) brightness(1.12);
+ border:1px solid rgba(255,255,255,.34);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 22px rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.45);
+ text-shadow:0 1px 6px rgba(0,0,0,.45)}
+#island::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(90% 120% at 18% -10%,rgba(255,255,255,.5),transparent 55%),radial-gradient(60% 80% at 100% 120%,rgba(120,200,255,.28),transparent 60%)}
+#island::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:islsheen 5.5s ease-in-out infinite}
+@keyframes islsheen{0%,70%{left:-60%}100%{left:130%}}
+#island>*{position:relative;z-index:1}
+#ia,.ib label{color:#d5dcec}
+#pmSteps li{margin-bottom:4px}
+
+/* ===== v1.7 ===== */
+.seg2{display:flex;gap:8px;margin:0 0 12px}
+.seg2 button{padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:13.5px}
+.seg2 .on{background:var(--grad);color:#fff;border-color:transparent}
+#fart{display:none;position:absolute;left:50%;top:calc(var(--top) + 78px);transform:translateX(-50%);width:var(--pw,340px);height:var(--pw,340px);border-radius:22px;object-fit:cover;box-shadow:0 14px 36px rgba(0,0,0,.6)}
+body.aud #fart{display:block}body.aud #pip,body.aud #bub{display:none!important}
 </style>
 </head>
 <body>
@@ -250,6 +271,7 @@ body.noisl #island{display:none!important}
 <main>
   <section class="v on" id="v-home"></section>
   <section class="v" id="v-cari">
+    <div class="seg2" id="srcSeg"><button data-src="yt" class="on">YouTube</button><button data-src="au">Lagu Bebas</button></div>
     <form id="sf"><input id="q" class="glass" type="search" placeholder="Cari lagu atau artis" autocomplete="off" enterkeyhint="search"></form>
     <ul id="res"></ul>
   </section>
@@ -281,6 +303,7 @@ body.noisl #island{display:none!important}
 </nav>
 
 <div id="full" aria-hidden="true">
+  <img id="fart" alt="">
   <button class="ic" id="fcl" aria-label="Tutup lagu"><svg viewBox="0 0 24 24"><path d="M6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button>
   <button class="ic" id="fx" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
   <div class="fi">
@@ -308,11 +331,18 @@ body.noisl #island{display:none!important}
 <div id="toast" role="status"></div>
 <dialog id="set" class="glass"><h3>Pengaturan</h3>
   <div class="sg">Pemutar</div>
-  <div class="sr"><div><b>Dynamic Island</b><small>Info lagu di bagian atas layar. Saat dinyalakan, perangkat akan meminta izin notifikasi.</small></div><button class="sw" id="sIsl" role="switch" aria-checked="true" aria-label="Dynamic Island"></button></div>
+  <div class="sr"><div><b>Dynamic Island</b><small>Info lagu di atas layar. Mati secara bawaan, karena kontrol lagu kini ada di notifikasi. Saat dinyalakan, perangkat meminta izin notifikasi.</small></div><button class="sw" id="sIsl" role="switch" aria-checked="true" aria-label="Dynamic Island"></button></div>
   <div class="sr"><div><b>Putar di latar belakang</b><small>Mencoba melanjutkan lagu saat aplikasi ditutup atau layar mati, dengan kontrol di notifikasi media. Browser atau sistem bisa saja menghentikannya.</small></div><button class="sw" id="sBg" role="switch" aria-checked="true" aria-label="Putar di latar belakang"></button></div>
   <div class="sr"><div><b>Layar tetap menyala</b><small>Menahan layar tetap hidup selama lagu diputar, hanya saat aplikasi terbuka.</small></div><button class="sw" id="sWake" role="switch" aria-checked="false" aria-label="Layar tetap menyala"></button></div>
   <div class="sg">Izin perangkat</div>
   <div class="sr"><div><b>Notifikasi</b><small id="pmN"></small></div><button class="sbtn" id="pmNb">Minta izin</button></div>
+  <div class="sr"><div><b>Mode aplikasi</b><small id="pmApp"></small></div><button class="sbtn" id="pmGuide">Panduan</button></div>
+  <div id="pmSteps" style="display:none;padding:8px 2px 4px;font-size:12.5px;line-height:1.5;color:var(--dim)"><b style="color:var(--ink)">Agar lagu bisa jalan di luar aplikasi:</b>
+    <ol style="margin:6px 0 0 18px"><li>Di pembuat APK (web2apk), nyalakan opsi notifikasi, layanan latar depan (foreground service), dan jalan di latar belakang bila ada.</li>
+    <li>Izinkan notifikasi untuk Lumora (tombol di atas, atau Pengaturan, Aplikasi, Lumora, Notifikasi).</li>
+    <li>Pengaturan, Aplikasi, Lumora, Baterai: pilih Tanpa batasan. Matikan penghemat baterai.</li>
+    <li>Di HP Oppo, Xiaomi, Vivo, atau Infinix, kunci Lumora di daftar aplikasi terbaru agar tidak dibersihkan sistem.</li>
+    <li>Lagu YouTube bisa berhenti sendiri saat aplikasi tidak terlihat, itu aturan YouTube. Di tab Cari pilih sumber Lagu Bebas: lagu itu diputar lewat audio biasa dan kontrolnya muncul di notifikasi serta layar kunci.</li></ol></div>
   <div class="sg">Akun</div>
   <div id="sAcc"></div>
   <div id="cpF">
@@ -322,7 +352,7 @@ body.noisl #island{display:none!important}
   </div>
   <div class="sg">Lainnya</div>
   <div class="sr"><div><b>Hapus cache pencarian</b><small>Hasil pencarian disimpan 24 jam. Hapus bila daftar lagu terasa usang.</small></div><button class="sbtn" id="sClr">Hapus</button></div>
-  <div class="sr"><div><b>Versi</b></div><span class="v">Lumora 1.5</span></div>
+  <div class="sr"><div><b>Versi</b></div><span class="v">Lumora 1.7</span></div>
   <div class="act"><button type="button" id="sClose">Tutup</button></div>
 </dialog>
 <dialog id="acc" class="glass">
@@ -342,7 +372,7 @@ let likes=st.get('lm_likes',[]),recent=st.get('lm_recent',[]),lyrOn=st.get('lm_l
 let lists={cari:[],riwayat:recent,suka:likes,mix:[]},queue=[],idx=-1,yt=null,ready=false,lines=[],tab='home',seg='suka',drag=false,user=null,fb=null,mode='in';
 const cur=()=>queue[idx],liked=id=>likes.some(x=>x.id===id);
 const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
-const ROWS=[['Hits Indonesia','lagu hits indonesia terbaru'],['Santai','lagu santai indonesia'],['Galau','lagu galau indonesia']];
+const ROWS=[['Hits Indonesia','lagu hits indonesia terbaru'],['Santai','lagu santai indonesia'],['Galau','lagu galau indonesia'],['Lagu Bebas (jalan di latar belakang)','','au']];
 const SUG=['lagu santai','lagu semangat','akustik','dangdut','pop indonesia','lo-fi'];
 let prem=false,until=0,noRv=0;const canLyr=()=>!LC.gate||prem;
 
@@ -382,7 +412,7 @@ async function search(q){
 const errMsg=e=>e.message==='KUOTA'?'Kuota pencarian hari ini habis. Coba lagi besok.':'Gagal memuat: '+esc(e.message);
 async function run(q){
   q=q.trim();if(!q)return;$('#q').value=q;const r=$('#res');r.innerHTML='<p class="empty">Mencari…</p>';
-  try{lists.cari=await search(q);r.innerHTML=rows(lists.cari,'cari','Tidak ada hasil untuk “'+esc(q)+'”.');reveal('#res')}
+  try{lists.cari=await (srcMode==='au'?searchAU(q):search(q));r.innerHTML=rows(lists.cari,'cari','Tidak ada hasil untuk “'+esc(q)+'”.');reveal('#res')}
   catch(e){r.innerHTML='<p class="empty">'+errMsg(e)+'</p>'}
 }
 
@@ -401,7 +431,7 @@ function renderHome(){
   reveal('#v-home');
   ROWS.forEach(async(r,n)=>{
     if(lists['row'+n])return;
-    try{lists['row'+n]=await search(r[1]);if(tab==='home'&&$('#row'+n)){$('#row'+n).innerHTML=cards(lists['row'+n],'row'+n);reveal('#row'+n)}}
+    try{lists['row'+n]=await (r[2]==='au'?trendAU():search(r[1]));if(tab==='home'&&$('#row'+n)){$('#row'+n).innerHTML=cards(lists['row'+n],'row'+n);reveal('#row'+n)}}
     catch(e){if($('#row'+n))$('#row'+n).innerHTML='<p class="empty">'+errMsg(e)+'</p>'}
   });
 }
@@ -431,21 +461,22 @@ function toggleLike(it){
 /* ---------- pemutar (YouTube IFrame Player, harus terlihat) ---------- */
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
 window.onYouTubeIframeAPIReady=()=>{
-  yt=new YT.Player('yt',{width:'200',height:'200',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
-    onReady:()=>{ready=true;if(cur())yt.loadVideoById(cur().id)},
-    onStateChange:e=>{bgState(e.data);const p=e.data===1;document.body.classList.toggle('playing',p);$('#pp svg').innerHTML=$('#pp2 svg').innerHTML=p?PAUSE:PLAY;hostPush();if(e.data===0)step(1)}
+  realYT=new YT.Player('yt',{width:'200',height:'200',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
+    onReady:()=>{ready=true;if(cur()&&cur().src!=='audius')yt.loadVideoById(cur().id)},
+    onStateChange:e=>{if(isAU())return;bgState(e.data);const p=e.data===1;document.body.classList.toggle('playing',p);$('#pp svg').innerHTML=$('#pp2 svg').innerHTML=p?PAUSE:PLAY;hostPush();if(e.data===0)step(1)}
   }});
 };
 function play(){
   const it=cur();if(!it)return;
   recent=[it,...recent.filter(x=>x.id!==it.id)].slice(0,30);lists.riwayat=recent;persist();
   ['#pip','#mini','#island'].forEach(s=>$(s).classList.add('show'));document.body.classList.add('hasp');
+  srcSwitch(it);
   if(ready)yt.loadVideoById(it.id);
   $('#bg').style.backgroundImage=`url("${it.thumb}")`;
   $('#mi').src=$('#bi').src=it.thumb;$('#mt').textContent=it.title;$('#ma').textContent=it.artist;
   $('#ia').textContent=it.artist;$('#tt2').textContent=it.title;$('#art2').textContent=it.artist;$('#pillt').textContent=it.title;$('#lyr').textContent=it.title;
   loadLyrics(it);refresh();hostPush();
-  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:it.artist,artwork:[{src:it.thumb}]});
+  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:it.artist,artwork:[{src:it.thumb,sizes:'512x512'}]});
 }
 const step=d=>{if(queue.length){idx=(idx+d+queue.length)%queue.length;play()}};
 const tog=()=>{if(!(ready&&cur()))return;if(yt.getPlayerState()===1){want=false;yt.pauseVideo()}else{want=true;yt.playVideo()}};
@@ -589,7 +620,7 @@ $('#menu').addEventListener('click',async e=>{
   menu(false);
   if(m==='radio'){try{toast('Memuat radio…');const r=await search(it.artist+' lagu');queue=[it,...r.filter(x=>x.id!==it.id)];idx=0;toast('Radio dari '+it.artist+' dimulai')}catch(x){toast(x.message==='KUOTA'?'Kuota pencarian hari ini habis':x.message)}}
   if(m==='pl'){$('#pll').innerHTML=pls.map(p=>`<button type="button" class="btn" style="display:block;width:100%;margin-bottom:8px;text-align:left" data-pl="${p.id}">${esc(p.name)} (${p.items.length})</button>`).join('')||'<p>Belum ada playlist.</p>';$('#pld').showModal()}
-  if(m==='link'){const u='https://youtu.be/'+it.id;try{await navigator.clipboard.writeText(u);toast('Link disalin')}catch{toast(u)}}
+  if(m==='link'){const u=it.src==='audius'?(it.link||'https://audius.co'):'https://youtu.be/'+it.id;try{await navigator.clipboard.writeText(u);toast('Link disalin')}catch{toast(u)}}
   if(m==='artist'){closeFull();setTab('cari');run(it.artist)}
   if(m==='tg')tgOpen();
 });
@@ -680,10 +711,9 @@ $('#tgjoin').onclick=async()=>{
 };
 $('#tgend').onclick=()=>tgLeave(isHost?'Sesi diakhiri':'Kamu keluar dari sesi');
 $('#tgb').onclick=tgOpen;
-renderHome();initAuth();
 
 /* ---------- v1.5: kecilkan video, tutup lagu, latar belakang, pengaturan ---------- */
-let want=false,wl=null,bgT,islOn=st.get('lm_isl',true),bgOn=st.get('lm_bg',true),wakeOn=st.get('lm_wake',false);
+let want=false,wl=null,bgT,islOn=st.get('lm_isl',false),bgOn=st.get('lm_bg',true),wakeOn=st.get('lm_wake',false);
 const minimize=()=>{if(document.body.classList.contains('fs')||!cur())return;$('#pip').classList.add('min');$('#bub').classList.add('show')};
 const restore=()=>{$('#pip').classList.remove('min');$('#bub').classList.remove('show')};
 $('#pmin').onclick=minimize;$('#bub').onclick=restore;
@@ -737,7 +767,8 @@ function paintSet(){
   }
   $('#sAcc').innerHTML=h;
 }
-$('#hamb').onclick=()=>{$('#cpF').classList.remove('on');$('#cpE').textContent='';paintSet();$('#set').showModal()};
+$('#hamb').onclick=()=>{$('#cpF').classList.remove('on');$('#cpE').textContent='';paintSet();$('#pmApp').textContent=(/; wv\)/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches)?'Berjalan sebagai aplikasi (WebView atau PWA)':'Berjalan di browser';$('#set').showModal()};
+$('#pmGuide').onclick=()=>{const e=$('#pmSteps');e.style.display=e.style.display==='none'?'block':'none'};
 $('#sClose').onclick=()=>$('#set').close();
 $('#sIsl').onclick=async()=>{
   if(!islOn){
@@ -769,6 +800,56 @@ $('#set').addEventListener('click',async e=>{
     b.disabled=false;
   }
 });
+
+/* ---------- v1.7: Lagu Bebas (Audius) lewat pemutar audio biasa ---------- */
+let realYT=null,srcMode=st.get('lm_src','yt');
+const A=new Audio();A.preload='auto';
+const isAU=()=>{const c=cur();return !!c&&c.src==='audius'};
+const AUD={
+  getPlayerState:()=>A.ended?0:A.paused?2:(A.readyState<3?3:1),
+  playVideo:()=>{A.play().catch(()=>{})},pauseVideo:()=>A.pause(),
+  stopVideo:()=>{A.pause();A.removeAttribute('src');A.load()},
+  getDuration:()=>isFinite(A.duration)?A.duration:0,getCurrentTime:()=>A.currentTime,
+  seekTo:t=>{try{A.currentTime=t}catch{}},setPlaybackRate:r=>{A.playbackRate=r},
+  loadVideoById:()=>{const c=cur();A.src=auHost+'/v1/tracks/'+c.aid+'/stream?app_name=Lumora';A.playbackRate=(typeof rate==='number'?rate:1);A.play().catch(()=>{})}
+};
+yt=new Proxy({},{get(_,k){
+  if(isAU()&&AUD[k])return AUD[k];
+  if(realYT){const v=realYT[k];return typeof v==='function'?v.bind(realYT):v}
+  return k==='getPlayerState'?()=>-1:()=>{};
+}});
+ready=true;
+const auSt=n=>{if(!isAU())return;bgState(n);const p=n===1;document.body.classList.toggle('playing',p);$('#pp svg').innerHTML=$('#pp2 svg').innerHTML=p?PAUSE:PLAY;hostPush();if(n===0)step(1)};
+A.addEventListener('playing',()=>auSt(1));A.addEventListener('pause',()=>{if(!A.ended)auSt(2)});
+A.addEventListener('ended',()=>auSt(0));A.addEventListener('waiting',()=>auSt(3));
+A.addEventListener('error',()=>{if(isAU()&&A.src){toast('Lagu ini tidak bisa diputar, lanjut ke berikutnya');step(1)}});
+function srcSwitch(it){
+  const au=it.src==='audius';document.body.classList.toggle('aud',au);
+  if(au){try{realYT&&realYT.pauseVideo()}catch{};$('#fart').src=it.thumb}else{A.pause()}
+}
+let auHost='https://api.audius.co';
+const AUH=['https://api.audius.co','https://discoveryprovider.audius.co'];
+async function auGet(path){
+  let last;
+  for(const h of [auHost,...AUH.filter(x=>x!==auHost)]){
+    try{const r=await fetch(h+'/v1'+path+(path.includes('?')?'&':'?')+'app_name=Lumora');if(!r.ok)throw Error('AU'+r.status);const j=await r.json();auHost=h;return j.data||[]}
+    catch(e){last=e}
+  }
+  throw last||Error('AU')
+}
+const auItem=t=>({id:'au_'+t.id,aid:t.id,src:'audius',title:t.title,artist:(t.user&&t.user.name)||'Audius',thumb:(t.artwork&&(t.artwork['480x480']||t.artwork['150x150']||t.artwork['1000x1000']))||'glyph.jpg',link:t.permalink?'https://audius.co'+t.permalink:''});
+async function auCached(key,path){
+  const k='lm_q:au:'+key,c=st.get(k);if(c&&Date.now()-c.t<864e5)return c.v;
+  const v=(await auGet(path)).filter(t=>t.is_streamable!==false).map(auItem);st.set(k,{t:Date.now(),v});return v;
+}
+const searchAU=q=>auCached(q.toLowerCase(),'/tracks/search?limit=20&query='+encodeURIComponent(q));
+const trendAU=()=>auCached('trending','/tracks/trending?limit=20');
+$('#srcSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;srcMode=b.dataset.src;st.set('lm_src',srcMode);
+  $$('#srcSeg button').forEach(x=>x.classList.toggle('on',x===b));const q=$('#q').value.trim();if(q)run(q)};
+$$('#srcSeg button').forEach(x=>x.classList.toggle('on',x.dataset.src===srcMode));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+renderHome();initAuth();
 </script>
 </body>
 </html>
