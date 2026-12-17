@@ -34,6 +34,10 @@ service cloud.firestore { match /databases/{db}/documents {
     allow update: if request.auth != null && request.resource.data.host == request.auth.uid
                   && (resource.data.host == request.auth.uid || resource.data.ts < request.time.toMillis() - 60000);
     allow delete: if request.auth != null && resource.data.host == request.auth.uid;
+    match /members/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
   }
 } }
 ```
@@ -69,3 +73,7 @@ Buka `/admin/lumora`, masuk dengan `ADMIN_PASSWORD`. Bisa: melihat pengguna dan 
 - ID Lumora (8 angka) untuk setiap akun. Dengar bersama: buat sesi baru (kode 4 angka) atau gabung lewat ID teman yang sedang punya sesi. **Wajib Publish ulang rules Firestore** di atas (ada tambahan bagian `ids`), kalau tidak ID tidak bisa dibuat.
 - Sesi login lewat cookie 14 hari (`/api/session`), butuh env `FIREBASE_SERVICE_ACCOUNT`.
 - Menu pengaturan baru: profil, FAQ, dan info developer.
+
+## v2.0
+- Pemutar penuh punya 3 mode: Video, Foto (foto lagu), dan Lirik (teks beranimasi, baris yang sudah lewat memudar). Di mode Foto dan Lirik, jendela video YouTube mengecil ke ukuran minimum 200x200 dan tetap terlihat, karena aturan YouTube mewajibkan pemutar tetap tampil.
+- Dengar bersama: daftar peserta (nama dan ID), tombol keluar dari sesi, dan bergabung ke sesi lain otomatis menutup sesi lama. **Publish ulang rules Firestore** (ada bagian `members` di dalam `rooms`).
