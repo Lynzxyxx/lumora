@@ -23,6 +23,11 @@ rules_version = '2';
 service cloud.firestore { match /databases/{db}/documents {
   match /users/{uid}  { allow read, write: if request.auth != null && request.auth.uid == uid; }
   match /status/{uid} { allow read: if request.auth != null && request.auth.uid == uid; allow write: if false; }
+  match /ids/{id} {
+    allow read: if request.auth != null;
+    allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+    allow update, delete: if false;
+  }
   match /rooms/{code} {
     allow read: if request.auth != null;
     allow create: if request.auth != null && request.resource.data.host == request.auth.uid;
@@ -58,3 +63,9 @@ Buka `/admin/lumora`, masuk dengan `ADMIN_PASSWORD`. Bisa: melihat pengguna dan 
 
 ## v1.8
 - Fitur Lagu Bebas (Audius) dihapus.
+
+## v1.9
+- Durasi (berjalan dan total) di pemutar penuh.
+- ID Lumora (8 angka) untuk setiap akun. Dengar bersama: buat sesi baru (kode 4 angka) atau gabung lewat ID teman yang sedang punya sesi. **Wajib Publish ulang rules Firestore** di atas (ada tambahan bagian `ids`), kalau tidak ID tidak bisa dibuat.
+- Sesi login lewat cookie 14 hari (`/api/session`), butuh env `FIREBASE_SERVICE_ACCOUNT`.
+- Menu pengaturan baru: profil, FAQ, dan info developer.

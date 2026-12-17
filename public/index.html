@@ -198,20 +198,53 @@ body.fs #pip.min{transform:translateX(-50%)!important;pointer-events:auto}
 #cl svg{width:14px;height:14px}
 #fcl{position:absolute;top:calc(var(--top) + 14px);right:14px;z-index:29}
 body.noisl #island{display:none!important}
-#set{padding:20px 18px 14px;max-height:88vh}
-.sg{margin:16px 0 4px;font-size:12.5px;color:var(--dim);font-weight:600}
-.sr{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tm{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);margin:-2px 2px 6px;font-variant-numeric:tabular-nums}
+.myid{font-size:13px;color:var(--dim);margin:6px 0 12px}.myid b{color:var(--ink);letter-spacing:.06em}.myid .sbtn{margin-left:6px;padding:5px 12px}
+#set{width:100%;max-width:560px;margin:auto auto 0;padding:0;border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;max-height:92vh;color:var(--ink);overflow:hidden;
+ background:linear-gradient(180deg,rgba(34,31,60,.98),rgba(11,12,24,.99));display:none;flex-direction:column}
+#set[open]{display:flex;animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
+#set::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}}
+#set .sht{display:flex;align-items:center;padding:16px 16px 8px 20px}
+#set .sht h3{flex:1;font-size:21px;margin:0}
+#set .sx{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:0;display:grid;place-items:center;color:#fff}
+#set .sx svg{width:18px;height:18px;fill:currentColor}
+#set .sb{overflow-y:auto;padding:4px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+#set h5{margin:20px 4px 8px;font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.08em}
+.pc{display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;background:linear-gradient(120deg,rgba(138,92,255,.3),rgba(55,183,255,.16));border:1px solid var(--line)}
+.av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:21px}
+.pi{flex:1;min-width:0}.pi b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pi small{color:var(--dim);font-size:12.5px}
+.bd{flex:none;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-size:12px;font-weight:700}.bd.on{background:var(--grad)}
+.idr{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid var(--line)}
+.idr span{color:var(--dim);font-size:13px}.idr b{flex:1;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+#sIdH{display:block;color:#ffb1bd;font-size:12px;margin:6px 4px 0}
+.cd{border-radius:20px;background:rgba(255,255,255,.055);border:1px solid var(--line);overflow:hidden}
+.sr{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:58px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.cd>:last-child{border-bottom:0}
+.ri{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(138,92,255,.2);color:#cdbdff}
+.ri svg{width:20px;height:20px;fill:currentColor}
+.ri.ig{background:linear-gradient(45deg,#f9a825,#ee2a7b 55%,#6228d7);color:#fff}.ri.ig svg{fill:none}
+.ri.tt{background:#000;color:#fff;border:1px solid rgba(255,255,255,.25)}
 .sr>div{flex:1;min-width:0}.sr b{display:block;font-weight:600;font-size:14.5px}
-.sr small{display:block;color:var(--dim);font-size:12.5px;line-height:1.35;margin-top:2px}
-.sr .v{color:var(--dim);font-size:13px;text-align:right;max-width:58%;overflow-wrap:anywhere}
-.sw{flex:none;position:relative;width:48px;height:28px;border-radius:99px;background:rgba(255,255,255,.18);border:0;transition:background .2s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.sr small{display:block;color:var(--dim);font-size:12.5px;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.sr .sv{color:var(--dim);font-size:13px;text-align:right;max-width:55%;overflow-wrap:anywhere}
+.sw{flex:none;position:relative;width:50px;height:30px;border-radius:99px;background:rgba(255,255,255,.2);border:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
 .sw[aria-checked=true]{background:var(--grad)}.sw[aria-checked=true]::after{transform:translateX(20px)}
-.sbtn{flex:none;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:13px}
-#cpF{display:none;padding:10px 0 4px}#cpF.on{display:block}
-#cpF input{width:100%;padding:12px 16px;margin-bottom:8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);outline:none}
-#cpE{min-height:18px;font-size:13px;color:#ff8fa3;margin:2px 0 8px}#cpE.ok{color:#2ef2c0}
-#set .act{margin-top:14px}
+.sbtn{flex:none;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:13px;color:inherit}
+.sbtn:active,.pbig:active{transform:scale(.97)}
+.steps{padding:12px 14px;font-size:12.5px;line-height:1.55;color:var(--dim)}.steps b{color:var(--ink)}.steps ol{margin:6px 0 0 18px}.steps li{margin-bottom:5px}
+.fq{border-bottom:1px solid var(--line)}.fq:last-child{border-bottom:0}
+.fq summary{list-style:none;padding:14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg);transition:transform .2s}
+.fq[open] summary::after{transform:rotate(-135deg)}
+.fq p{padding:0 14px 14px;color:var(--dim);font-size:13px;line-height:1.55}
+#cpF{display:none;margin-top:10px;padding:14px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid var(--line)}#cpF.on{display:block}
+#cpF input{width:100%;padding:13px 16px;margin-bottom:8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);outline:none;color:inherit}
+#cpG small{display:block;color:var(--dim);font-size:13px;margin-bottom:10px;line-height:1.45}
+.pbig{width:100%;padding:13px;border-radius:99px;border:0;background:var(--grad);color:#fff;font-weight:700}
+#cpE{min-height:18px;font-size:13px;color:#ff8fa3;margin:8px 0 0}#cpE.ok{color:#2ef2c0}
 
 /* ===== v1.6: Dynamic Island liquid glass ===== */
 #island{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.06) 42%,rgba(140,170,255,.14) 70%,rgba(255,255,255,.16)),rgba(14,16,32,.34);
@@ -300,6 +333,7 @@ body.noisl #island{display:none!important}
   <div class="fi">
     <h2 id="tt2"></h2><p id="art2"></p>
     <input type="range" id="seek2" min="0" max="100" value="0" step="1" aria-label="Posisi lagu">
+    <div class="tm"><span id="tc">0:00</span><span id="td">0:00</span></div>
     <div class="fc">
       <button class="ic" id="pv2" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
       <button class="ic big" id="pp2" aria-label="Putar atau jeda"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -316,35 +350,67 @@ body.noisl #island{display:none!important}
   <div id="pll"></div><div class="newpl"><input id="pln" placeholder="Nama playlist baru"><button type="button" class="btn p" id="plc">Buat</button></div>
   <div class="act"><button value="x">Tutup</button></div></form></dialog>
 <dialog id="tgd" class="glass"><form method="dialog"><h3>Dengar bersama</h3><p id="tgp"></p>
+  <p class="myid" id="tgidr">ID kamu: <b id="tgid">-</b> <button type="button" class="sbtn" data-a="copyid">Salin</button></p>
   <div id="tgc" style="display:none"><div class="code" id="tgcode"></div><small id="tgt"></small></div>
-  <div id="tgj"><input id="tgi" inputmode="numeric" maxlength="4" placeholder="Kode 4 digit" autocomplete="off"><button type="button" class="btn p" id="tgjoin">Gabung</button><button type="button" class="btn" id="tgmk">Buat sesi baru</button></div>
+  <div id="tgj"><input id="tgi" inputmode="numeric" maxlength="9" placeholder="Kode sesi (4) atau ID teman (8)" autocomplete="off"><button type="button" class="btn p" id="tgjoin">Gabung</button><button type="button" class="btn" id="tgmk">Buat sesi baru</button></div>
   <div class="act"><button value="x">Tutup</button><button type="button" class="btn d" id="tgend" style="display:none">Akhiri</button></div></form></dialog>
 <div id="toast" role="status"></div>
-<dialog id="set" class="glass"><h3>Pengaturan</h3>
-  <div class="sg">Pemutar</div>
-  <div class="sr"><div><b>Dynamic Island</b><small>Info lagu di bagian atas layar. Saat dinyalakan, perangkat akan meminta izin notifikasi.</small></div><button class="sw" id="sIsl" role="switch" aria-checked="true" aria-label="Dynamic Island"></button></div>
-  <div class="sr"><div><b>Putar di latar belakang</b><small>Mencoba melanjutkan lagu saat aplikasi ditutup atau layar mati, dengan kontrol di notifikasi media. Browser atau sistem bisa saja menghentikannya.</small></div><button class="sw" id="sBg" role="switch" aria-checked="true" aria-label="Putar di latar belakang"></button></div>
-  <div class="sr"><div><b>Layar tetap menyala</b><small>Menahan layar tetap hidup selama lagu diputar, hanya saat aplikasi terbuka.</small></div><button class="sw" id="sWake" role="switch" aria-checked="false" aria-label="Layar tetap menyala"></button></div>
-  <div class="sg">Izin perangkat</div>
-  <div class="sr"><div><b>Notifikasi</b><small id="pmN"></small></div><button class="sbtn" id="pmNb">Minta izin</button></div>
-  <div class="sr"><div><b>Mode aplikasi</b><small id="pmApp"></small></div><button class="sbtn" id="pmGuide">Panduan</button></div>
-  <div id="pmSteps" style="display:none;padding:8px 2px 4px;font-size:12.5px;line-height:1.5;color:var(--dim)"><b style="color:var(--ink)">Agar lagu bisa jalan di luar aplikasi:</b>
-    <ol style="margin:6px 0 0 18px"><li>APK web2apk biasa hanya membungkus halaman web, tanpa izin notifikasi dan layanan latar depan. Karena itu lagu berhenti saat aplikasi ditutup. Itu batasan pembungkusnya, bukan kesalahan Lumora.</li>
-    <li>Izinkan notifikasi untuk Lumora (tombol di atas, atau Pengaturan, Aplikasi, Lumora, Notifikasi).</li>
-    <li>Pengaturan, Aplikasi, Lumora, Baterai: pilih Tanpa batasan. Matikan penghemat baterai.</li>
-    <li>Di HP Oppo, Xiaomi, Vivo, atau Infinix, kunci Lumora di daftar aplikasi terbaru agar tidak dibersihkan sistem.</li>
-    <li>Pemutar YouTube bisa berhenti sendiri saat aplikasi tidak terlihat. Itu aturan YouTube dan tidak bisa diubah lewat izin.</li></ol></div>
-  <div class="sg">Akun</div>
-  <div id="sAcc"></div>
-  <div id="cpF">
-    <div id="cpP"><input id="cp0" type="password" placeholder="Kata sandi lama" autocomplete="current-password"><input id="cp1" type="password" placeholder="Kata sandi baru (min. 6 karakter)" autocomplete="new-password"><input id="cp2" type="password" placeholder="Ulangi kata sandi baru" autocomplete="new-password"><button type="button" class="btn p" id="cpGo" style="width:100%">Simpan kata sandi</button></div>
-    <div id="cpG"><small style="color:var(--dim)">Akun ini masuk dengan Google, jadi belum punya kata sandi. Kirim tautan ke emailmu untuk membuatnya.</small><button type="button" class="sbtn" id="cpR" style="margin-top:8px">Kirim tautan</button></div>
-    <p id="cpE" role="alert"></p>
+<dialog id="set" aria-labelledby="setT">
+  <div class="sht"><h3 id="setT">Pengaturan</h3><button class="sx" data-a="close" aria-label="Tutup pengaturan"><svg viewBox="0 0 24 24"><path d="M6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
+  <div class="sb">
+    <div class="pc"><div class="av" id="sAv">T</div><div class="pi"><b id="sNm">Tamu</b><small id="sSub">Belum masuk</small></div><span class="bd" id="sBd">Gratis</span></div>
+    <div class="idr" id="sIdR"><span>ID Lumora</span><b id="sId">-</b><button class="sbtn" data-a="copyid">Salin</button></div>
+    <small class="hint" id="sIdH"></small>
+
+    <h5>PEMUTAR</h5>
+    <div class="cd">
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M7 9h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6z"/></svg></span><div><b>Dynamic Island</b><small>Info lagu di atas layar. Saat dinyalakan, perangkat meminta izin notifikasi.</small></div><button class="sw" data-a="isl" id="sIsl" role="switch" aria-checked="false" aria-label="Dynamic Island"></button></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></span><div><b>Putar di latar belakang</b><small>Mencoba melanjutkan lagu saat aplikasi ditutup. Sistem bisa saja menghentikannya.</small></div><button class="sw" data-a="bg" id="sBg" role="switch" aria-checked="false" aria-label="Putar di latar belakang"></button></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 2v12a6 6 0 0 1 0-12z"/></svg></span><div><b>Layar tetap menyala</b><small>Menahan layar hidup saat lagu diputar, hanya saat aplikasi terbuka.</small></div><button class="sw" data-a="wake" id="sWake" role="switch" aria-checked="false" aria-label="Layar tetap menyala"></button></div>
+    </div>
+
+    <h5>IZIN PERANGKAT</h5>
+    <div class="cd">
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span><div><b>Notifikasi</b><small id="pmN"></small></div><button class="sbtn" id="pmNb" data-a="notif">Minta izin</button></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 17H7V6h10v12z"/></svg></span><div><b>Mode aplikasi</b><small id="pmApp"></small></div><button class="sbtn" data-a="guide">Panduan</button></div>
+      <div id="pmSteps" class="steps" style="display:none"><b>Agar lagu bisa jalan di luar aplikasi:</b>
+        <ol><li>APK web2apk biasa hanya membungkus halaman web, tanpa izin notifikasi dan layanan latar depan. Karena itu lagu berhenti saat aplikasi ditutup. Itu batasan pembungkusnya, bukan kesalahan Lumora.</li>
+        <li>Izinkan notifikasi untuk Lumora (tombol di atas, atau Pengaturan, Aplikasi, Lumora, Notifikasi).</li>
+        <li>Pengaturan, Aplikasi, Lumora, Baterai: pilih Tanpa batasan. Matikan penghemat baterai.</li>
+        <li>Di HP Oppo, Xiaomi, Vivo, atau Infinix, kunci Lumora di daftar aplikasi terbaru agar tidak dibersihkan sistem.</li>
+        <li>Lagu YouTube bisa berhenti sendiri saat aplikasi tidak terlihat. Itu aturan YouTube dan tidak bisa diubah lewat izin.</li></ol></div>
+    </div>
+
+    <h5>AKUN</h5>
+    <div class="cd" id="sAcc"></div>
+    <div id="cpF">
+      <div id="cpP"><input id="cp0" type="password" placeholder="Kata sandi lama" autocomplete="current-password"><input id="cp1" type="password" placeholder="Kata sandi baru (min. 6 karakter)" autocomplete="new-password"><input id="cp2" type="password" placeholder="Ulangi kata sandi baru" autocomplete="new-password"><button type="button" class="pbig" id="cpGo" data-a="pwgo">Simpan kata sandi</button></div>
+      <div id="cpG"><small>Akun ini masuk dengan Google, jadi belum punya kata sandi. Kirim tautan ke emailmu untuk membuatnya.</small><button type="button" class="pbig" data-a="pwreset">Kirim tautan</button></div>
+      <p id="cpE" role="alert"></p>
+    </div>
+
+    <h5>BANTUAN (FAQ)</h5>
+    <div class="cd">
+      <details class="fq"><summary>Kenapa lagu berhenti saat aplikasi ditutup?</summary><p>Lagu diputar lewat pemutar YouTube, yang berhenti sendiri saat aplikasi tidak terlihat. APK web2apk juga tidak punya izin latar belakang. Ini batasan YouTube dan pembungkus APK, bukan bug.</p></details>
+      <details class="fq"><summary>Kenapa daftar lagu gagal dimuat?</summary><p>Kuota gratis YouTube terbatas sekitar 100 pencarian per hari dan di-reset sekitar jam 15.00 WIB. Coba lagi nanti, atau hubungi developer lewat kontak di bawah.</p></details>
+      <details class="fq"><summary>Bagaimana cara memakai Dengar bersama?</summary><p>Masuk ke akun, buka ikon dua orang di atas, lalu Buat sesi baru dan bagikan kode 4 angkanya. Teman bergabung dengan kode itu, atau dengan memasukkan ID Lumora milikmu saat kamu sedang punya sesi aktif.</p></details>
+      <details class="fq"><summary>Apa itu ID Lumora?</summary><p>Nomor 8 angka yang unik untuk setiap akun. Bagikan ke teman agar mereka bisa langsung bergabung ke sesi Dengar bersama-mu. ID tidak berubah.</p></details>
+      <details class="fq"><summary>Kenapa saya harus login ulang?</summary><p>Lumora menyimpan sesi login di perangkat dan di cookie selama 14 hari. Kalau tetap diminta login, kemungkinan data aplikasi dibersihkan sistem atau pembungkus APK menghapusnya saat ditutup.</p></details>
+      <details class="fq"><summary>Bagaimana cara jadi Premium?</summary><p>Premium diberikan oleh developer. Hubungi lewat Instagram atau TikTok di bawah, sertakan ID Lumora kamu.</p></details>
+    </div>
+
+    <h5>INFORMASI DEV LUMORA</h5>
+    <div class="cd">
+      <a class="sr dlk" data-a="link" href="https://www.instagram.com/lang.87788" target="_blank" rel="noopener"><span class="ri ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span><div><b>Instagram</b><small>@lang.87788</small></div><button class="sbtn" data-a="copy" data-v="lang.87788">Salin</button></a>
+      <a class="sr dlk" data-a="link" href="https://www.tiktok.com/@lang.8787" target="_blank" rel="noopener"><span class="ri tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></span><div><b>TikTok</b><small>@lang.8787</small></div><button class="sbtn" data-a="copy" data-v="lang.8787">Salin</button></a>
+    </div>
+
+    <h5>LAINNYA</h5>
+    <div class="cd">
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span><div><b>Hapus cache pencarian</b><small>Hasil pencarian disimpan 24 jam. Hapus bila daftar lagu terasa usang.</small></div><button class="sbtn" data-a="clr">Hapus</button></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><div><b>Versi aplikasi</b></div><span class="sv">Lumora 1.9</span></div>
+    </div>
   </div>
-  <div class="sg">Lainnya</div>
-  <div class="sr"><div><b>Hapus cache pencarian</b><small>Hasil pencarian disimpan 24 jam. Hapus bila daftar lagu terasa usang.</small></div><button class="sbtn" id="sClr">Hapus</button></div>
-  <div class="sr"><div><b>Versi</b></div><span class="v">Lumora 1.8</span></div>
-  <div class="act"><button type="button" id="sClose">Tutup</button></div>
 </dialog>
 <dialog id="acc" class="glass">
   <form method="dialog">
@@ -491,7 +557,7 @@ async function loadLyrics(it){
 }
 setInterval(()=>{
   if(!ready||!yt.getDuration||!cur())return;
-  const d=yt.getDuration(),t=yt.getCurrentTime();
+  const d=yt.getDuration(),t=yt.getCurrentTime();$('#tc').textContent=fmtT(drag?+$('#seek2').value:t);$('#td').textContent=fmtT(d);
   if(d){$('#seek').max=d;if(!drag){$('#seek').value=t;$('#seek').style.setProperty('--p',(t/d*100)+'%')}}
   let l='';if(lyrOn&&lines.length){for(const x of lines){if(x.t<=t)l=x.s;else break}l=l||'♪'}
   $('#lyr').textContent=l||cur().title;$('#lyr2').textContent=l||'';if(d){$('#seek2').max=d;if(!drag){$('#seek2').value=t;$('#seek2').style.setProperty('--p',(t/d*100)+'%')}}
@@ -513,10 +579,10 @@ async function initAuth(){
     const [{initializeApp},A,F]=await timeout(Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]),12000);
     const app=initializeApp(LC.firebase);fb={A,F,auth:A.getAuth(app),db:F.getFirestore(app)};
     A.onAuthStateChanged(fb.auth,async u=>{
-      user=u;
+      user=u;if(u){sessMaybe(u);ensurePid()}
       try{
         if(u){await timeout(pull(),5000).catch(()=>{});await timeout(loadStatus(),5000).catch(()=>{});if(!user)return;clearTimeout(authT);showApp()}
-        else{clearTimeout(authT);showAuth()}
+        else{if(await cookieRestore())return;clearTimeout(authT);showAuth()}
       }catch{if(u){clearTimeout(authT);showApp()}else showAuth()}
       updateAcc();
     });
@@ -550,7 +616,7 @@ $('#guest').onclick=()=>{localStorage.setItem('lm_guest','1');showApp()};
 $('#accb').onclick=()=>{updateAcc();$('#acc').showModal()};
 $('#acc').addEventListener('close',async()=>{
   if($('#acc').returnValue!=='go')return;
-  if(user){likes=[];recent=[];lists.suka=likes;lists.riwayat=recent;st.set('lm_likes',[]);st.set('lm_recent',[]);pls=[];st.set('lm_pl',[]);await fb.A.signOut(fb.auth);user=null}
+  if(user){likes=[];recent=[];lists.suka=likes;lists.riwayat=recent;st.set('lm_likes',[]);st.set('lm_recent',[]);pls=[];st.set('lm_pl',[]);await sessClear();pid=null;await fb.A.signOut(fb.auth);user=null}
   else{localStorage.removeItem('lm_guest');if(!fb)await initAuth();else showAuth()}
 });
 
@@ -592,7 +658,7 @@ async function loadStatus(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&fb)loadStatus()});
 /* ---------- layar penuh, menu, playlist ---------- */
 let pls=st.get('lm_pl',[]),openPl=null,rate=1;const RATES=[.75,1,1.25,1.5];
-function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>e.classList.remove('on'),2800)}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>e.classList.remove('on'),Math.max(2800,m.length*55))}
 const savePl=()=>{st.set('lm_pl',pls);persist()};
 const openFull=()=>{if(!cur())return;document.body.classList.add('fs');$('#full').classList.add('on')};
 const closeFull=()=>{document.body.classList.remove('fs');$('#full').classList.remove('on')};
@@ -686,18 +752,31 @@ $('#tgmk').onclick=async()=>{
       return tgEnter(c,true,now);
     }
     toast('Gagal membuat kode, coba lagi');
-  }catch{toast('Gagal membuat sesi. Periksa rules Firestore.')}
+  }catch(x){toast(fsErr(x))}
 };
 $('#tgjoin').onclick=async()=>{
-  const c=$('#tgi').value.trim();
+  const raw=$('#tgi').value.replace(/\D/g,'');
   if(!user||!fb)return toast('Masuk ke akun dulu');
-  if(!/^\d{4}$/.test(c))return toast('Kode harus 4 digit');
+  if(raw.length!==4&&raw.length!==8)return toast('Masukkan kode sesi 4 angka atau ID teman 8 angka');
+  const bt=$('#tgjoin');bt.disabled=true;
   try{
-    const s=await fb.F.getDoc(rref(c));
-    if(!s.exists()||!alive(s.data()))return toast('Kode tidak ditemukan atau sesi sudah berakhir');
-    if(s.data().created+6e5<Date.now())return toast('Kode sudah kedaluwarsa (berlaku 10 menit)');
-    tgEnter(c,false,s.data().created);tgApply(s.data());
-  }catch{toast('Gagal bergabung. Periksa koneksi.')}
+    let c,d;
+    if(raw.length===4){
+      const x=await fb.F.getDoc(rref(raw));
+      if(!x.exists()||!alive(x.data()))return toast('Kode tidak ditemukan atau sesi sudah berakhir');
+      if(x.data().created+6e5<Date.now())return toast('Kode sudah kedaluwarsa (berlaku 10 menit)');
+      c=raw;d=x.data();
+    }else{
+      const m=await fb.F.getDoc(fb.F.doc(fb.db,'ids',raw));
+      if(!m.exists())return toast('ID pengguna tidak ditemukan');
+      if(m.data().uid===user.uid)return toast('Itu ID kamu sendiri');
+      const q=await fb.F.getDocs(fb.F.query(fb.F.collection(fb.db,'rooms'),fb.F.where('host','==',m.data().uid)));
+      const live=q.docs.filter(x=>alive(x.data())).sort((a,b)=>b.data().ts-a.data().ts)[0];
+      if(!live)return toast('Teman ini belum punya sesi aktif. Minta dia membuat sesi dulu');
+      c=live.id;d=live.data();
+    }
+    tgEnter(c,false,d.created);tgApply(d);
+  }catch(x){toast(fsErr(x))}finally{bt.disabled=false}
 };
 $('#tgend').onclick=()=>tgLeave(isHost?'Sesi diakhiri':'Kamu keluar dari sesi');
 $('#tgb').onclick=tgOpen;
@@ -735,56 +814,121 @@ setInterval(()=>{if(!ready||!cur()||!('mediaSession' in navigator)||!navigator.m
   try{const d=yt.getDuration();if(d>0)navigator.mediaSession.setPositionState({duration:d,position:Math.min(yt.getCurrentTime(),d),playbackRate:1})}catch{}},2000);
 
 const applyIsl=()=>document.body.classList.toggle('noisl',!islOn);applyIsl();
-Object.assign(AERR,{'auth/requires-recent-login':'Sesi sudah lama. Keluar lalu masuk lagi, kemudian coba ganti sandi.'});
+Object.assign(AERR,{'auth/requires-recent-login':'Sesi sudah lama. Keluar lalu masuk lagi, kemudian coba ganti sandi.','auth/popup-closed-by-user':'Login Google dibatalkan.'});
 const fmtD=t=>t?new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-';
 const fmtDT=t=>t?new Date(t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'-';
-const srow=(a,b)=>`<div class="sr"><div><b>${esc(a)}</b></div><span class="v">${esc(b)}</span></div>`;
+const fmtT=s=>{s=Math.max(0,Math.floor(+s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 const hasPw=()=>!!user&&(user.providerData||[]).some(p=>p.providerId==='password');
+const fsErr=x=>{const c=(x&&x.code)||'';
+  if(c==='permission-denied')return 'Ditolak oleh rules Firestore. Tempel rules terbaru dari README, lalu klik Publish.';
+  if(c==='failed-precondition'||c==='not-found')return 'Database Firestore belum dibuat. Buka Firebase Console, Firestore Database, Create database.';
+  if(c==='unavailable')return 'Tidak bisa terhubung ke Firestore. Periksa koneksi.';
+  if(c==='unauthenticated')return 'Sesi login habis. Masuk lagi.';
+  return 'Gagal: '+(c||(x&&x.message)||'tidak diketahui')};
+async function copyTxt(t){
+  try{await navigator.clipboard.writeText(t);toast('Disalin: '+t)}
+  catch{const i=document.createElement('textarea');i.value=t;i.style.cssText='position:fixed;opacity:0';document.body.appendChild(i);i.select();
+    try{document.execCommand('copy');toast('Disalin: '+t)}catch{toast('Salin manual: '+t)}i.remove()}
+}
+
+/* ---------- ID akun ---------- */
+let pid=null,pidErr=null;
+const fmtPid=p=>p?p.slice(0,4)+' '+p.slice(4):'';
+function paintPid(){
+  const t=pid?fmtPid(pid):(user?(pidErr?'Belum bisa dibuat':'Membuat…'):'-');
+  ['#sId','#tgid'].forEach(i=>{const e=$(i);if(e)e.textContent=t});
+  $('#sIdH').textContent=!pid&&pidErr?(pidErr.code==='permission-denied'?'ID belum bisa dibuat: rules Firestore belum diperbarui (lihat README, bagian ids).':fsErr(pidErr)):'';
+  $('#tgidr').style.display=user?'':'none';
+}
+async function ensurePid(){
+  if(!user||!fb)return null;
+  const ck='lm_pid_'+user.uid,c=st.get(ck,null);
+  if(c){pid=c;pidErr=null;paintPid();return c}
+  pid=null;pidErr=null;paintPid();
+  try{
+    const q=await fb.F.getDocs(fb.F.query(fb.F.collection(fb.db,'ids'),fb.F.where('uid','==',user.uid)));
+    let p=q.docs[0]&&q.docs[0].id;
+    for(let i=0;!p&&i<12;i++){
+      const n=String(Math.floor(1e7+Math.random()*9e7)),r=fb.F.doc(fb.db,'ids',n);
+      if((await fb.F.getDoc(r)).exists())continue;
+      await fb.F.setDoc(r,{uid:user.uid,created:Date.now()});p=n;
+    }
+    if(p){pid=p;st.set(ck,p)}
+  }catch(x){pidErr=x}
+  paintPid();return pid;
+}
+const _tgUI=tgUI;
+tgUI=function(){_tgUI();if(!room&&user)$('#tgp').textContent='Buat sesi baru lalu bagikan kode 4 angka. Untuk bergabung, masukkan kode sesi (4 angka) atau ID teman (8 angka) yang sedang punya sesi aktif.';paintPid()};
+
+/* ---------- sesi login lewat cookie ---------- */
+let restoreTried=false;
+async function sessMaybe(u){try{const m=u.metadata||{};if(Date.now()-new Date(m.lastSignInTime||0)>24e4)return;
+  const t=await u.getIdToken(true);await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})})}catch{}}
+async function cookieRestore(){if(restoreTried||!fb)return false;restoreTried=true;
+  try{const r=await fetch('/api/session',{cache:'no-store'}),j=await r.json();if(j&&j.token){await fb.A.signInWithCustomToken(fb.auth,j.token);return true}}catch{}return false}
+const sessClear=()=>fetch('/api/session',{method:'DELETE'}).catch(()=>{});
+async function signOutNow(){
+  if(!user||!fb)return;
+  likes=[];recent=[];lists.suka=likes;lists.riwayat=recent;st.set('lm_likes',[]);st.set('lm_recent',[]);pls=[];st.set('lm_pl',[]);
+  await sessClear();pid=null;await fb.A.signOut(fb.auth);user=null;
+}
+
+/* ---------- pengaturan ---------- */
+const srow=(i,a,b)=>`<div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="${i}"/></svg></span><div><b>${esc(a)}</b></div><span class="sv">${esc(b)}</span></div>`;
+const sbtnrow=(i,a,act,lab)=>`<div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="${i}"/></svg></span><div><b>${a}</b></div><button class="sbtn" data-a="${act}">${lab}</button></div>`;
+const PI={user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z',lock:'M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9z',out:'M10 17l1.4-1.4L8.8 13H20v-2H8.8l2.6-2.6L10 7l-5 5 5 5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z',info:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'};
 function paintSet(){
   [['#sIsl',islOn],['#sBg',bgOn],['#sWake',wakeOn]].forEach(([i,v])=>$(i).setAttribute('aria-checked',v));
   const n='Notification' in window?Notification.permission:'none';
   $('#pmN').textContent={granted:'Diizinkan',denied:'Ditolak. Ubah lewat pengaturan situs di browser, atau Info aplikasi di perangkat.',default:'Belum diminta',none:'Tidak didukung di perangkat ini'}[n];
   $('#pmNb').style.display=n==='default'?'':'none';
+  $('#pmApp').textContent=(/; wv\)/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches)?'Berjalan sebagai aplikasi (WebView atau PWA)':'Berjalan di browser';
   const pt=prem?(until>=4e12?'Premium permanen':'Premium sampai '+fmtDT(until)):'Gratis, belum Premium';
+  const nm=user?(user.displayName||user.email||'Akun Lumora'):'Tamu';
+  $('#sNm').textContent=nm;$('#sAv').textContent=nm.trim().charAt(0).toUpperCase()||'L';
+  $('#sSub').textContent=user?(prem?pt:'Akun gratis'):'Belum masuk';
+  $('#sBd').textContent=prem?'Premium':'Gratis';$('#sBd').classList.toggle('on',!!prem);
+  $('#sIdR').style.display=user?'':'none';
   let h='';
   if(user){
     const m=user.metadata||{},prov=(user.providerData||[]).map(x=>x.providerId==='google.com'?'Google':x.providerId==='password'?'Email dan sandi':x.providerId).join(', ');
-    h=srow('Email',user.email||'-')+srow('Dibuat pada',fmtD(m.creationTime))+srow('Terakhir masuk',fmtDT(m.lastSignInTime))+srow('Masuk dengan',prov||'-')+srow('Status',pt)
-     +'<div class="sr"><div><b>Ganti kata sandi</b></div><button class="sbtn" id="cpT">Ubah</button></div>'
-     +'<div class="sr"><div><b>Keluar dari akun</b></div><button class="sbtn" id="sOut">Keluar</button></div>';
+    h=srow(PI.user,'Email',user.email||'-')+srow(PI.info,'Dibuat pada',fmtD(m.creationTime))+srow(PI.info,'Terakhir masuk',fmtDT(m.lastSignInTime))+srow(PI.info,'Masuk dengan',prov||'-')+srow(PI.info,'Status',pt)
+     +sbtnrow(PI.lock,'Ganti kata sandi','pw','Ubah')+sbtnrow(PI.out,'Keluar dari akun','out','Keluar');
   }else{
-    h=srow('Status',pt)+(LC.firebase?'<div class="sr"><div><b>Belum masuk</b><small>Masuk untuk menyimpan lagu di semua perangkat.</small></div><button class="sbtn" id="sIn">Masuk</button></div>'
-      :'<div class="sr"><div><small>Fitur akun belum diaktifkan oleh pemilik aplikasi.</small></div></div>');
+    h=srow(PI.info,'Status',pt)+(LC.firebase?sbtnrow(PI.user,'Masuk untuk menyimpan lagu','in','Masuk'):'<div class="sr"><div><small>Fitur akun belum diaktifkan oleh pemilik aplikasi.</small></div></div>');
   }
-  $('#sAcc').innerHTML=h;
+  $('#sAcc').innerHTML=h;paintPid();
 }
-$('#hamb').onclick=()=>{$('#cpF').classList.remove('on');$('#cpE').textContent='';paintSet();$('#pmApp').textContent=(/; wv\)/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches)?'Berjalan sebagai aplikasi (WebView atau PWA)':'Berjalan di browser';$('#set').showModal()};
-$('#pmGuide').onclick=()=>{const e=$('#pmSteps');e.style.display=e.style.display==='none'?'block':'none'};
-$('#sClose').onclick=()=>$('#set').close();
-$('#sIsl').onclick=async()=>{
-  if(!islOn){
-    if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}
-    if('Notification' in window&&Notification.permission==='denied'){toast('Izin notifikasi ditolak. Aktifkan lewat pengaturan perangkat.');paintSet();return}
-  }
-  islOn=!islOn;st.set('lm_isl',islOn);applyIsl();paintSet();
-};
-$('#sBg').onclick=()=>{bgOn=!bgOn;st.set('lm_bg',bgOn);paintSet();toast(bgOn?'Mode latar belakang aktif':'Mode latar belakang mati')};
-$('#sWake').onclick=()=>{wakeOn=!wakeOn;st.set('lm_wake',wakeOn);if(wakeOn)lockWake();else releaseWake();paintSet()};
-$('#pmNb').onclick=async()=>{try{await Notification.requestPermission()}catch{}paintSet()};
-$('#sClr').onclick=()=>{let n=0;Object.keys(localStorage).filter(k=>k.startsWith('lm_q:')).forEach(k=>{localStorage.removeItem(k);n++});lists.row0=lists.row1=lists.row2=null;toast(n?'Cache dihapus':'Tidak ada cache')};
-$('#set').addEventListener('click',async e=>{
-  const id=e.target.id;
-  if(id==='cpT'){const on=$('#cpF').classList.toggle('on');$('#cpP').style.display=hasPw()?'':'none';$('#cpG').style.display=hasPw()?'none':'';$('#cpE').textContent='';if(on)$('#cpF').scrollIntoView({block:'nearest'})}
-  if(id==='sOut'){$('#set').close();$('#acc').returnValue='go';$('#acc').dispatchEvent(new Event('close'))}
-  if(id==='sIn'){$('#set').close();localStorage.removeItem('lm_guest');if(!fb)await initAuth();else showAuth()}
-  if(id==='cpR'){try{await fb.A.sendPasswordResetEmail(fb.auth,user.email);$('#cpE').className='ok';$('#cpE').textContent='Tautan dikirim ke '+user.email+'.'}catch(x){$('#cpE').className='';$('#cpE').textContent=AERR[x.code]||'Gagal: '+(x.code||x.message)}}
-  if(id==='cpGo'){
+$('#hamb').onclick=()=>{$('#cpF').classList.remove('on');$('#cpE').textContent='';$('#pmSteps').style.display='none';paintSet();$('#set').showModal();ensurePid()};
+$('#set').addEventListener('click',e=>{if(e.target===$('#set'))$('#set').close()});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='link'){e.preventDefault();if(e.target.closest('[data-a="copy"]'))return;const w=window.open(b.href,'_blank','noopener');if(!w)toast('Tautan tidak bisa dibuka di sini. Pakai tombol Salin.');return}
+  if(a==='close')return b.closest('dialog').close();
+  if(a==='copyid')return pid?copyTxt(pid):toast('ID belum tersedia');
+  if(a==='copy'){e.preventDefault();e.stopPropagation();return copyTxt(b.dataset.v)}
+  if(a==='isl'){
+    if(!islOn){
+      if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}
+      if('Notification' in window&&Notification.permission==='denied'){toast('Izin notifikasi ditolak. Aktifkan lewat pengaturan perangkat.');paintSet();return}
+    }
+    islOn=!islOn;st.set('lm_isl',islOn);applyIsl();return paintSet()}
+  if(a==='bg'){bgOn=!bgOn;st.set('lm_bg',bgOn);paintSet();return toast(bgOn?'Mode latar belakang aktif':'Mode latar belakang mati')}
+  if(a==='wake'){wakeOn=!wakeOn;st.set('lm_wake',wakeOn);if(wakeOn)lockWake();else releaseWake();return paintSet()}
+  if(a==='notif'){try{await Notification.requestPermission()}catch{}return paintSet()}
+  if(a==='guide'){const p=$('#pmSteps');p.style.display=p.style.display==='none'?'block':'none';return}
+  if(a==='clr'){let n=0;Object.keys(localStorage).filter(k=>k.startsWith('lm_q:')).forEach(k=>{localStorage.removeItem(k);n++});return toast(n?'Cache pencarian dihapus ('+n+')':'Tidak ada cache untuk dihapus')}
+  if(a==='pw'){const on=$('#cpF').classList.toggle('on');$('#cpP').style.display=hasPw()?'':'none';$('#cpG').style.display=hasPw()?'none':'';$('#cpE').textContent='';if(on)$('#cpF').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  if(a==='out'){$('#set').close();await signOutNow();return toast('Kamu sudah keluar')}
+  if(a==='in'){$('#set').close();localStorage.removeItem('lm_guest');if(!fb)await initAuth();else showAuth();return}
+  if(a==='pwreset'){const E=$('#cpE');try{await fb.A.sendPasswordResetEmail(fb.auth,user.email);E.className='ok';E.textContent='Tautan dikirim ke '+user.email+'.'}catch(x){E.className='';E.textContent=AERR[x.code]||'Gagal: '+(x.code||x.message)}return}
+  if(a==='pwgo'){
     const E=$('#cpE'),c0=$('#cp0').value,n1=$('#cp1').value,n2=$('#cp2').value;E.className='';E.textContent='';
     if(!c0||!n1)return E.textContent='Isi kata sandi lama dan baru.';
     if(n1.length<6)return E.textContent='Kata sandi baru minimal 6 karakter.';
     if(n1!==n2)return E.textContent='Ulangi kata sandi baru dengan sama persis.';
     if(n1===c0)return E.textContent='Kata sandi baru harus berbeda dari yang lama.';
-    const b=$('#cpGo');b.disabled=true;
+    b.disabled=true;
     try{await fb.A.reauthenticateWithCredential(user,fb.A.EmailAuthProvider.credential(user.email,c0));await fb.A.updatePassword(user,n1);
       E.className='ok';E.textContent='Kata sandi berhasil diganti.';['#cp0','#cp1','#cp2'].forEach(x=>$(x).value='')}
     catch(x){E.textContent=(x.code==='auth/invalid-credential'||x.code==='auth/wrong-password')?'Kata sandi lama salah.':(AERR[x.code]||'Gagal: '+(x.code||x.message))}
