@@ -308,6 +308,20 @@ body.hasp #chb{bottom:calc(var(--bot) + 148px)}body.inroom #chb{display:grid}bod
 #chf{display:flex;align-items:center;gap:4px;padding:8px 10px calc(8px + var(--bot));border-top:1px solid var(--line)}
 #chf input[type=text]{flex:1;min-width:0;padding:11px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line);outline:0}
 #pmd .sr{padding:10px 4px}
+
+/* v2.2: pemutar penuh = foto saja, pemutar YouTube kecil di pojok foto */
+body.fs{--pw:200px}
+body.fs #pip,body.fs #pip.min{left:var(--fx,calc(50vw + min(43vw,170px) - 208px))!important;top:var(--fy,calc(var(--top) + 78px + min(86vw,340px) - 190px))!important;right:auto!important;bottom:auto!important;transform:none!important;pointer-events:auto}
+#stg{top:calc(var(--top) + 78px);width:min(86vw,340px);height:min(86vw,340px)}
+body.fs.vmf .fi,body.fs.vml .fi{padding-top:calc(var(--top) + 78px + min(86vw,340px) + 20px)}
+#sf{position:relative}
+#sg{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;border-radius:18px;padding:6px;max-height:60vh;overflow-y:auto}
+#sg.show{display:block}
+#sg button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;text-align:left;color:var(--dim);font-size:15px}
+#sg button:active{background:rgba(255,255,255,.12)}
+#sg svg{width:18px;height:18px;flex:none;fill:currentColor;opacity:.7}
+#sg b{color:#fff;font-weight:600}
+#sg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -346,7 +360,7 @@ body.hasp #chb{bottom:calc(var(--bot) + 148px)}body.inroom #chb{display:grid}bod
 <main>
   <section class="v on" id="v-home"></section>
   <section class="v" id="v-cari">
-    <form id="sf"><input id="q" class="glass" type="search" placeholder="Cari lagu atau artis" autocomplete="off" enterkeyhint="search"></form>
+    <form id="sf"><input id="q" class="glass" type="search" placeholder="Cari lagu atau artis" autocomplete="off" enterkeyhint="search"><div id="sg" class="glass"></div></form>
     <ul id="res"></ul>
   </section>
   <section class="v" id="v-pus">
@@ -382,7 +396,7 @@ body.hasp #chb{bottom:calc(var(--bot) + 148px)}body.inroom #chb{display:grid}bod
   <div id="fbg"></div>
   <div id="stg"><img id="sti" alt=""><div id="lyv"><div id="lyl"></div><p id="lym"></p></div></div>
   <div class="fi">
-    <div class="vm" id="vm"><button data-m="video" class="on">Video</button><button data-m="foto">Foto</button><button data-m="lyr">Lirik</button></div>
+    <div class="vm" id="vm"><button data-m="foto" class="on">Foto</button><button data-m="lyr">Lirik</button></div>
     <h2 id="tt2"></h2><p id="art2"></p>
     <input type="range" id="seek2" min="0" max="100" value="0" step="1" aria-label="Posisi lagu">
     <div class="tm"><span id="tc">0:00</span><span id="td">0:00</span></div>
@@ -484,7 +498,7 @@ body.hasp #chb{bottom:calc(var(--bot) + 148px)}body.inroom #chb{display:grid}bod
     <h5>LAINNYA</h5>
     <div class="cd">
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span><div><b>Hapus cache pencarian</b><small>Hasil pencarian disimpan 24 jam. Hapus bila daftar lagu terasa usang.</small></div><button class="sbtn" data-a="clr">Hapus</button></div>
-      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><div><b>Versi aplikasi</b></div><span class="sv">Lumora 2.1</span></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><div><b>Versi aplikasi</b></div><span class="sv">Lumora 2.2</span></div>
     </div>
   </div>
 </dialog>
@@ -616,20 +630,25 @@ if('mediaSession' in navigator){[['play',tog],['pause',tog],['nexttrack',()=>ste
 (()=>{ // pemutar bisa digeser lewat pegangan di atasnya
   const p=$('#pip'),g=p.querySelector('.grip');let sx,sy,ox,oy,on=false;
   g.addEventListener('pointerdown',e=>{if(e.target.closest('.pbtn'))return;on=true;g.setPointerCapture(e.pointerId);const r=p.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top});
-  g.addEventListener('pointermove',e=>{if(!on)return;p.style.left=Math.min(Math.max(0,ox+e.clientX-sx),innerWidth-p.offsetWidth)+'px';p.style.top=Math.min(Math.max(60,oy+e.clientY-sy),innerHeight-p.offsetHeight-8)+'px';p.style.right='auto';p.style.bottom='auto'});
-  g.addEventListener('pointerup',()=>{if(!on)return;on=false;const r=p.getBoundingClientRect();if(r.left+r.width*.5>innerWidth-14){p.style.left=p.style.top=p.style.right=p.style.bottom='';minimize()}});
+  g.addEventListener('pointermove',e=>{if(!on)return;const x=Math.min(Math.max(0,ox+e.clientX-sx),innerWidth-p.offsetWidth),y=Math.min(Math.max(60,oy+e.clientY-sy),innerHeight-p.offsetHeight-8);if(document.body.classList.contains('fs')){p.style.setProperty('--fx',x+'px');p.style.setProperty('--fy',y+'px')}else{p.style.left=x+'px';p.style.top=y+'px';p.style.right='auto';p.style.bottom='auto'}});
+  g.addEventListener('pointerup',()=>{if(!on)return;on=false;if(document.body.classList.contains('fs'))return;const r=p.getBoundingClientRect();if(r.left+r.width*.5>innerWidth-14){p.style.left=p.style.top=p.style.right=p.style.bottom='';minimize()}});
 })();
 
 /* ---------- lirik (lrclib.net, gratis) ---------- */
 async function loadLyrics(it){
   lines=[];lyState=canLyr()?'':'prem';lyrBuild();if(!(lyrOn||vmode==='lyr')||!canLyr())return;
   lyState='load';lyrBuild();
-  const q=it.title.replace(/[\(\[].*?[\)\]]/g,'').replace(/official|video|musik|music|lyrics?|lirik|audio|hd|mv/ig,'').replace(/\s+/g,' ').trim();
+  const clean=t=>t.replace(/[\(\[].*?[\)\]]/g,'').replace(/official|video|musik|music|lyrics?|lirik|audio|hd|mv|full album|terbaru|\d{4}/ig,'').replace(/\s+/g,' ').trim();
+  const parts=it.title.split(/\s[-–—|:]\s|\|/).map(clean).filter(x=>x.length>2);
+  const qs=[...new Set([clean(it.title),parts.length>1?parts[1]+' '+parts[0]:'',parts[1]||'',parts[0]||''].filter(Boolean))].slice(0,4);
+  let d=0;for(let k=0;k<20&&!d;k++){if(ready&&yt.getDuration)d=yt.getDuration()||0;if(!d)await new Promise(r=>setTimeout(r,300));if(!cur()||cur().id!==it.id)return}
   try{
-    const j=await (await fetch('https://lrclib.net/api/search?q='+encodeURIComponent(q))).json();
-    if(!cur()||cur().id!==it.id)return;
-    const s=j.find(x=>x.syncedLyrics);
-    if(s)lines=s.syncedLyrics.split('\n').map(l=>{const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);return m?{t:+m[1]*60+ +m[2],s:m[3]}:null}).filter(Boolean);
+    for(const q of qs){
+      const j=await (await fetch('https://lrclib.net/api/search?q='+encodeURIComponent(q))).json();
+      if(!cur()||cur().id!==it.id)return;
+      const c=(Array.isArray(j)?j:[]).filter(x=>x.syncedLyrics&&(!d||!x.duration||Math.abs(x.duration-d)<=20)).sort((a,b)=>Math.abs((a.duration||d)-d)-Math.abs((b.duration||d)-d))[0];
+      if(c){lines=c.syncedLyrics.split('\n').map(l=>{const m=l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);return m?{t:+m[1]*60+ +m[2],s:m[3]}:null}).filter(Boolean);if(lines.length)break}
+    }
   }catch{}
   if(cur()&&cur().id===it.id){lyState=lines.length?'ok':'none';lyrBuild()}
 }
@@ -737,7 +756,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&fb)
 let pls=st.get('lm_pl',[]),openPl=null,rate=1;const RATES=[.75,1,1.25,1.5];
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>e.classList.remove('on'),Math.max(2800,m.length*55))}
 const savePl=()=>{st.set('lm_pl',pls);persist()};
-const openFull=()=>{if(!cur())return;document.body.classList.add('fs');$('#full').classList.add('on')};
+const openFull=()=>{if(!cur())return;setVm('foto');document.body.classList.add('fs');$('#full').classList.add('on')};
 const closeFull=()=>{document.body.classList.remove('fs');$('#full').classList.remove('on')};
 $('#mini').addEventListener('click',e=>{if(!e.target.closest('button,input'))openFull()});
 $('#fx').onclick=closeFull;$('#pp2').onclick=tog;$('#nx2').onclick=()=>step(1);$('#pv2').onclick=()=>step(-1);$('#mh2').onclick=()=>toggleLike(cur());
@@ -976,13 +995,13 @@ tgLeave=async function(msg){
 };
 
 /* ---------- mode tampilan pemutar penuh: Video / Foto / Lirik ---------- */
-let vmode=st.get('lm_vm','video'),lyState='',lyIdx=-9,stFor=null;
+let vmode=st.get('lm_vm','foto');if(vmode==='video')vmode='foto';let lyState='',lyIdx=-9,stFor=null;
 function stageSync(force){const c=cur();if(!c)return;if(!force&&stFor===c.id)return;stFor=c.id;
   $('#sti').src=c.thumb||'';$('#fbg').style.backgroundImage='url("'+String(c.thumb||'').replace(/"/g,'%22')+'")'}
 function lyrBuild(){
   const box=$('#lyl'),msg=$('#lym');if(!box)return;lyIdx=-9;
   box.innerHTML=lines.map(l=>`<p class="ll">${esc(l.s||'♪')}</p>`).join('');box.style.transform='none';
-  msg.textContent=lines.length?'':({load:'Memuat lirik…',prem:'Lirik khusus Premium',none:'Lirik belum tersedia untuk lagu ini'}[lyState]||'');
+  msg.textContent=lines.length?'':({load:'Memuat lirik…',prem:'Lirik khusus Premium',none:'Lirik belum tersedia untuk lagu ini. Video kumpulan lagu atau playlist biasanya tidak punya lirik.'}[lyState]||'');
   if(lines.length&&ready)lyrTick(yt.getCurrentTime())
 }
 function lyrTick(t){
@@ -1273,6 +1292,42 @@ const _bgState=bgState;
 bgState=function(s){_bgState(s);bgAudio(s===1&&bgOn)};
 
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+/* ---------- rekomendasi saat mengetik di pencarian ---------- */
+(()=>{
+  const q=$('#q'),box=$('#sg');let tm=0,seq=0;
+  const hide=()=>{box.classList.remove('show');box.innerHTML=''};
+  const clean=t=>t.replace(/[\(\[].*?[\)\]]/g,'').replace(/official|video|musik|music|lyrics?|lirik|audio|hd|mv/ig,'').replace(/\s+/g,' ').trim();
+  function local(v){
+    const lv=v.toLowerCase(),out=[];
+    Object.values(lists).flat().forEach(x=>{if(!x||!x.title)return;const t=clean(x.title);if(t.length>2&&t.length<60&&t.toLowerCase().includes(lv)&&!out.includes(t))out.push(t)});
+    return out.slice(0,2);
+  }
+  function show(v,arr){
+    const lv=v.toLowerCase(),seen=new Set([lv]),it=[];
+    arr.forEach(t=>{const k=String(t).trim();if(k&&!seen.has(k.toLowerCase())){seen.add(k.toLowerCase());it.push(k)}});
+    if(!it.length)return hide();
+    box.innerHTML=it.slice(0,7).map(t=>{const p=t.toLowerCase().startsWith(lv);
+      return `<button type="button" data-s="${esc(t)}"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><span>${p?`${esc(t.slice(0,v.length))}<b>${esc(t.slice(v.length))}</b>`:esc(t)}</span></button>`}).join('');
+    box.classList.add('show');
+  }
+  q.addEventListener('input',()=>{
+    clearTimeout(tm);const v=q.value.trim();
+    if(v.length<2)return hide();
+    show(v,local(v));
+    const n=++seq;
+    tm=setTimeout(async()=>{
+      try{const r=await fetch('/api/suggest?q='+encodeURIComponent(v));const j=await r.json();if(n!==seq||q.value.trim()!==v)return;show(v,[...j,...local(v)])}catch{}
+    },180);
+  });
+  q.addEventListener('blur',()=>setTimeout(hide,200));
+  q.addEventListener('focus',()=>{if(q.value.trim().length>=2)q.dispatchEvent(new Event('input'))});
+  box.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('[data-s]');if(!b)return;e.preventDefault();
+    const t=b.dataset.s;q.value=t;hide();q.blur();run(t);
+  });
+  $('#sf').addEventListener('submit',hide);
+})();
 </script>
 </body>
 </html>

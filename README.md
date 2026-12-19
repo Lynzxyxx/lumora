@@ -102,3 +102,9 @@ Kode web tidak bisa memberi izin Android sendiri. Yang bisa dilakukan Lumora 2.1
 - Untuk APK yang memakai mesin Chrome, buat lewat PWABuilder atau Bubblewrap dengan alamat Vercel. Isi env `ANDROID_PACKAGE` dan `ANDROID_SHA256` agar alamat `/.well-known/assetlinks.json` valid dan APK tampil penuh tanpa bar alamat.
 - APK pembungkus WebView biasa (seperti web2apk) hanya meminta izin yang ditulis di AndroidManifest pembungkusnya. Pemutaran di latar belakang secara andal butuh foreground service dari pembungkus itu, bukan dari kode web ini.
 - Lumora memutar audio senyap dan memakai Media Session supaya Chrome menganggap halaman sedang memutar media. Ini usaha terbaik: lagu YouTube bisa tetap berhenti saat layar mati karena aturan YouTube.
+
+## v2.2
+- Pemutar penuh sekarang hanya **Foto** dan **Lirik**. Tombol Video dihapus, dan mengetuk pemutar mini di bawah selalu membuka tampilan Foto.
+- Pemutar YouTube tidak bisa dihilangkan sepenuhnya: aturan YouTube mewajibkannya tetap terlihat saat memutar (min. 200x200). Di pemutar penuh ia dikecilkan ke pojok foto dan bisa digeser lewat pegangan di atasnya.
+- Lirik berjalan mengikuti lagu (sumber lrclib.net). Pencocokan memakai judul, bagian judul sebelum dan sesudah tanda "-" atau "|", dan durasi lagu. Video kumpulan lagu atau playlist panjang tidak punya lirik yang cocok, jadi tampil "Lirik belum tersedia".
+- Rekomendasi saat mengetik di pencarian: dari endpoint saran YouTube lewat `/api/suggest` (tanpa kunci API dan tanpa kuota YouTube API), digabung dengan judul dari riwayat dan pustaka kamu.
