@@ -1,5 +1,5 @@
 // Service worker Lumora: bisa dipasang sebagai aplikasi, tetap terbuka saat offline, klik notifikasi membuka aplikasi.
-const V = 'lumora-v24';
+const V = 'lumora-v25';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(['/', '/icon-192.png', '/icon-512.png', '/manifest.json']).catch(() => {})).then(() => self.skipWaiting()));
 });
