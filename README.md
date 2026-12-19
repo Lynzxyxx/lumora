@@ -31,12 +31,23 @@ service cloud.firestore { match /databases/{db}/documents {
   match /rooms/{code} {
     allow read: if request.auth != null;
     allow create: if request.auth != null && request.resource.data.host == request.auth.uid;
-    allow update: if request.auth != null && request.resource.data.host == request.auth.uid
-                  && (resource.data.host == request.auth.uid || resource.data.ts < request.time.toMillis() - 60000);
-    allow delete: if request.auth != null && resource.data.host == request.auth.uid;
+    allow update, delete: if request.auth != null && resource.data.host == request.auth.uid;
     match /members/{uid} {
       allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if request.auth != null && (request.auth.uid == uid || resource.data.h == request.auth.uid);
+    }
+    match /messages/{m} {
+      allow read: if request.auth != null && (
+        get(/databases/$(db)/documents/rooms/$(code)).data.host == request.auth.uid ||
+        exists(/databases/$(db)/documents/rooms/$(code)/members/$(request.auth.uid)));
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || resource.data.h == request.auth.uid);
+    }
+    match /chunks/{c} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || resource.data.h == request.auth.uid);
     }
   }
 } }
@@ -77,3 +88,17 @@ Buka `/admin/lumora`, masuk dengan `ADMIN_PASSWORD`. Bisa: melihat pengguna dan 
 ## v2.0
 - Pemutar penuh punya 3 mode: Video, Foto (foto lagu), dan Lirik (teks beranimasi, baris yang sudah lewat memudar). Di mode Foto dan Lirik, jendela video YouTube mengecil ke ukuran minimum 200x200 dan tetap terlihat, karena aturan YouTube mewajibkan pemutar tetap tampil.
 - Dengar bersama: daftar peserta (nama dan ID), tombol keluar dari sesi, dan bergabung ke sesi lain otomatis menutup sesi lama. **Publish ulang rules Firestore** (ada bagian `members` di dalam `rooms`).
+
+## v2.1
+- Tombol orang di pojok kanan atas dihapus. **Dengar bersama** sekarang ada di Menu (hamburger).
+- Sesi tidak hilang sendiri: tetap ada sampai host menekan Akhiri sesi, dan tidak ada batas jumlah peserta. Host dan peserta otomatis kembali ke sesinya saat aplikasi dibuka lagi. Kode 4 angka tetap berlaku 10 menit untuk bergabung; host bisa menekan **Buka kode lagi**, dan teman juga bisa masuk lewat ID host kapan saja.
+- Obrolan sesi: tombol gelembung muncul di kiri bawah saat berada di sesi. Peserta bisa mengirim teks, foto, video, audio, dan file (maks. 15 MB per file). Foto diperkecil otomatis. File disimpan di Firestore (tanpa Firebase Storage, jadi tidak perlu paket Blaze). Saat host membubarkan sesi, seluruh obrolan dan file dihapus. **Publish ulang rules Firestore** di atas (ada bagian `messages` dan `chunks`).
+- Kuota gratis Firestore: 20.000 tulis dan 50.000 baca per hari. Sesi yang ramai dengan banyak file bisa menghabiskannya.
+
+## Jadi APK dengan izin otomatis
+Kode web tidak bisa memberi izin Android sendiri. Yang bisa dilakukan Lumora 2.1:
+- Lumora sekarang PWA lengkap (manifest, service worker, tombol **Pasang aplikasi** di Menu, Izin perangkat). Di Chrome, pengguna bisa memasangnya langsung ke layar utama dan izin notifikasi muncul lewat dialog Chrome.
+- Saat pertama dibuka, Lumora menampilkan dialog **Izinkan Lumora** (notifikasi dan penyimpanan permanen).
+- Untuk APK yang memakai mesin Chrome, buat lewat PWABuilder atau Bubblewrap dengan alamat Vercel. Isi env `ANDROID_PACKAGE` dan `ANDROID_SHA256` agar alamat `/.well-known/assetlinks.json` valid dan APK tampil penuh tanpa bar alamat.
+- APK pembungkus WebView biasa (seperti web2apk) hanya meminta izin yang ditulis di AndroidManifest pembungkusnya. Pemutaran di latar belakang secara andal butuh foreground service dari pembungkus itu, bukan dari kode web ini.
+- Lumora memutar audio senyap dan memakai Media Session supaya Chrome menganggap halaman sedang memutar media. Ini usaha terbaik: lagu YouTube bisa tetap berhenti saat layar mati karena aturan YouTube.

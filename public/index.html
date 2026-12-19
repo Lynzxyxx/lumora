@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05060b">
 <title>Lumora</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#05060b;--ink:#eef0f8;--dim:#9aa0b8;--c1:#35c6ff;--c2:#8a5cff;--c3:#e24bff;--grad:linear-gradient(120deg,var(--c1),var(--c2) 55%,var(--c3));--line:rgba(255,255,255,.12);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
@@ -145,7 +146,7 @@ body.fs #mini,body.fs nav{display:none}
 #tgj{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 #tgj input,#pln,.newpl input{flex:1;min-width:120px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);outline:none}
 .newpl{display:flex;gap:8px;margin-bottom:12px}.hr{display:flex;gap:2px}.plr div{flex:1;min-width:0}
-#tgb.live{color:var(--c1)}#tgt{display:block;text-align:center;color:var(--dim);margin-bottom:12px}
+#tgt{display:block;text-align:center;color:var(--dim);margin-bottom:12px}
 #toast{position:fixed;left:50%;top:calc(var(--top) + 56px);transform:translate(-50%,-20px);opacity:0;z-index:60;padding:10px 20px;border-radius:99px;background:rgba(20,24,40,.94);border:1px solid var(--line);transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -286,6 +287,27 @@ body.fs.vmf #fbg,body.fs.vml #fbg{opacity:1}
 .tgr>div{flex:1;min-width:0}.tgr b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tgr small{color:var(--dim);font-size:12px}
 .tgr .bd{flex:none;padding:4px 10px;font-size:11px}
+
+.tgb2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.tgb2 .btn{padding:9px 16px;font-size:13.5px}
+#chb{position:fixed;left:14px;bottom:calc(var(--bot) + 80px);width:52px;height:52px;border-radius:50%;display:none;place-items:center;z-index:10;padding:0;color:#fff}
+body.hasp #chb{bottom:calc(var(--bot) + 148px)}body.inroom #chb{display:grid}body.fs #chb{display:none}
+#chb svg{width:24px;height:24px;fill:currentColor}
+#chn{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--grad);font:700 11px/20px system-ui;text-align:center;font-style:normal;display:none}
+#chd{width:min(100vw,520px);height:100dvh;max-height:100dvh;margin:0 auto;padding:0;border-radius:0;overflow:hidden;border-top:0;border-bottom:0}
+#chd[open]{display:flex;flex-direction:column}
+.chh{display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 12px) 12px 10px 20px;border-bottom:1px solid var(--line)}.chh b{flex:1;font-size:17px}
+#chl{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.cm{max-width:82%;padding:8px 12px;border-radius:18px 18px 18px 6px;background:rgba(255,255,255,.1);align-self:flex-start;overflow-wrap:anywhere;font-size:14.5px}
+.cm.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--grad)}
+.cm small{display:block;font-size:11px;opacity:.75;margin-bottom:2px}
+.cm img,.cm video{display:block;max-width:100%;max-height:320px;border-radius:12px;margin-top:5px;background:#000}
+.cm audio{display:block;max-width:100%;margin-top:5px}
+.cf{display:block;width:100%;text-align:left;margin-top:5px;padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--line);color:inherit;text-decoration:none}
+.cf b{display:block;font-size:13.5px;overflow-wrap:anywhere}.cf small{margin:0;opacity:.8}
+#chst{min-height:0;padding:0 16px;color:var(--dim);font-size:12px}
+#chf{display:flex;align-items:center;gap:4px;padding:8px 10px calc(8px + var(--bot));border-top:1px solid var(--line)}
+#chf input[type=text]{flex:1;min-width:0;padding:11px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line);outline:0}
+#pmd .sr{padding:10px 4px}
 </style>
 </head>
 <body>
@@ -318,7 +340,7 @@ body.fs.vmf #fbg,body.fs.vml #fbg{opacity:1}
 
 <header>
   <div class="hl"><img class="mk" src="icon-192.png" alt=""><h1 id="ttl">Lumora</h1></div>
-  <span class="hr"><button class="ic" id="tgb" aria-label="Dengar bersama"><svg viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm7 .5a3 3 0 100-6 3 3 0 000 6zM9 13c-3 0-6 1.5-6 4v2h12v-2c0-2.5-3-4-6-4zm7 .5c-.6 0-1.2.1-1.8.2 1.1.9 1.8 2.1 1.8 3.8V19h5v-1.5c0-2.1-2.3-4-5-4z"/></svg></button><button class="ic" id="accb" aria-label="Akun"><svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg></button></span>
+  
 </header>
 
 <main>
@@ -381,17 +403,37 @@ body.fs.vmf #fbg,body.fs.vml #fbg{opacity:1}
   <div class="act"><button value="x">Tutup</button></div></form></dialog>
 <dialog id="tgd" class="glass"><form method="dialog"><h3>Dengar bersama</h3><p id="tgp"></p>
   <p class="myid" id="tgidr">ID kamu: <b id="tgid">-</b> <button type="button" class="sbtn" data-a="copyid">Salin</button></p>
-  <div id="tgc" style="display:none"><div class="code" id="tgcode"></div><small id="tgt"></small><h4 class="tgh">Mendengarkan bersama</h4><div id="tgm"></div></div>
+  <div id="tgc" style="display:none"><div class="code" id="tgcode"></div><small id="tgt"></small><div class="tgb2"><button type="button" class="btn p" id="tgch">Buka obrolan</button><button type="button" class="btn" id="tgre">Buka kode lagi</button></div><h4 class="tgh">Mendengarkan bersama</h4><div id="tgm"></div></div>
   <div id="tgj"><input id="tgi" inputmode="numeric" maxlength="9" placeholder="Kode sesi (4) atau ID teman (8)" autocomplete="off"><button type="button" class="btn p" id="tgjoin">Gabung</button><button type="button" class="btn" id="tgmk">Buat sesi baru</button></div>
   <small id="tgjh" class="hint" style="display:none">Bergabung ke sesi lain akan menutup sesi ini otomatis.</small>
   <div class="act"><button value="x">Tutup</button><button type="button" class="btn d" id="tgend" style="display:none">Akhiri</button></div></form></dialog>
 <div id="toast" role="status"></div>
+<button id="chb" class="glass" aria-label="Obrolan sesi"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-5 4V6a2 2 0 0 1 1-2z"/></svg><i id="chn"></i></button>
+<dialog id="chd" class="glass">
+  <div class="chh"><b id="chti">Obrolan sesi</b><button class="ic" id="chx" aria-label="Tutup obrolan"><svg viewBox="0 0 24 24"><path d="M6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
+  <div id="chl"></div><small id="chst"></small>
+  <form id="chf" autocomplete="off">
+    <button type="button" class="ic" id="cha" aria-label="Kirim foto, video, atau file"><svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6z"/></svg></button>
+    <input id="cht" type="text" maxlength="1000" placeholder="Tulis pesan" enterkeyhint="send">
+    <button class="ic" id="chs" aria-label="Kirim"><svg viewBox="0 0 24 24"><path d="M3 20.5v-6l9-2.5-9-2.5v-6L22 12z"/></svg></button>
+    <input type="file" id="chfile" multiple hidden>
+  </form>
+</dialog>
+<dialog id="pmd" class="glass"><h3>Izinkan Lumora</h3><p>Biar semua fitur berjalan lancar, izinkan hal berikut. Kamu bisa mengubahnya kapan saja di Menu, Izin perangkat.</p>
+  <div class="sr"><div><b>Notifikasi</b><small>Pesan obrolan sesi dan info lagu.</small></div></div>
+  <div class="sr"><div><b>Penyimpanan</b><small>Menjaga data dan lagu disukai agar tidak dihapus otomatis.</small></div></div>
+  <div class="sr"><div><b>Latar belakang</b><small>Melanjutkan lagu saat layar mati (usaha terbaik).</small></div></div>
+  <div class="act" style="margin-top:16px"><button type="button" class="btn p" id="pmgo">Izinkan semua</button><button type="button" id="pmlater">Nanti</button></div></dialog>
+
 <dialog id="set" aria-labelledby="setT">
   <div class="sht"><h3 id="setT">Pengaturan</h3><button class="sx" data-a="close" aria-label="Tutup pengaturan"><svg viewBox="0 0 24 24"><path d="M6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
   <div class="sb">
     <div class="pc"><div class="av" id="sAv">T</div><div class="pi"><b id="sNm">Tamu</b><small id="sSub">Belum masuk</small></div><span class="bd" id="sBd">Gratis</span></div>
     <div class="idr" id="sIdR"><span>ID Lumora</span><b id="sId">-</b><button class="sbtn" data-a="copyid">Salin</button></div>
     <small class="hint" id="sIdH"></small>
+
+    <h5>DENGAR BERSAMA</h5>
+    <div class="cd"><div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm7 .5a3 3 0 100-6 3 3 0 000 6zM9 13c-3 0-6 1.5-6 4v2h12v-2c0-2.5-3-4-6-4zm7 .5c-.6 0-1.2.1-1.8.2 1.1.9 1.8 2.1 1.8 3.8V19h5v-1.5c0-2.1-2.3-4-5-4z"/></svg></span><div><b>Dengar bersama</b><small id="sTgS"></small></div><button class="sbtn" data-a="tg" id="sTgB">Buka</button></div></div>
 
     <h5>PEMUTAR</h5>
     <div class="cd">
@@ -404,8 +446,10 @@ body.fs.vmf #fbg,body.fs.vml #fbg{opacity:1}
     <div class="cd">
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span><div><b>Notifikasi</b><small id="pmN"></small></div><button class="sbtn" id="pmNb" data-a="notif">Minta izin</button></div>
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 17H7V6h10v12z"/></svg></span><div><b>Mode aplikasi</b><small id="pmApp"></small></div><button class="sbtn" data-a="guide">Panduan</button></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><div><b>Penyimpanan</b><small id="pmS"></small></div><button class="sbtn" id="pmSb" data-a="stor">Izinkan</button></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zM12 3 6 10h4v5h4v-5h4z"/></svg></span><div><b>Pasang aplikasi</b><small id="pmI"></small></div><button class="sbtn" id="pmIb" data-a="inst">Pasang</button></div>
       <div id="pmSteps" class="steps" style="display:none"><b>Agar lagu bisa jalan di luar aplikasi:</b>
-        <ol><li>APK web2apk biasa hanya membungkus halaman web, tanpa izin notifikasi dan layanan latar depan. Karena itu lagu berhenti saat aplikasi ditutup. Itu batasan pembungkusnya, bukan kesalahan Lumora.</li>
+        <ol><li>Cara paling mudah: pasang lewat Chrome (menu titik tiga, Tambahkan ke layar utama) atau buat APK dengan PWABuilder atau Bubblewrap. Keduanya memakai mesin Chrome, jadi izin notifikasi dan penyimpanan muncul seperti di Chrome.</li><li>APK web2apk biasa hanya membungkus halaman web, tanpa izin notifikasi dan layanan latar depan. Karena itu lagu berhenti saat aplikasi ditutup. Itu batasan pembungkusnya, bukan kesalahan Lumora.</li>
         <li>Izinkan notifikasi untuk Lumora (tombol di atas, atau Pengaturan, Aplikasi, Lumora, Notifikasi).</li>
         <li>Pengaturan, Aplikasi, Lumora, Baterai: pilih Tanpa batasan. Matikan penghemat baterai.</li>
         <li>Di HP Oppo, Xiaomi, Vivo, atau Infinix, kunci Lumora di daftar aplikasi terbaru agar tidak dibersihkan sistem.</li>
@@ -424,7 +468,8 @@ body.fs.vmf #fbg,body.fs.vml #fbg{opacity:1}
     <div class="cd">
       <details class="fq"><summary>Kenapa lagu berhenti saat aplikasi ditutup?</summary><p>Lagu diputar lewat pemutar YouTube, yang berhenti sendiri saat aplikasi tidak terlihat. APK web2apk juga tidak punya izin latar belakang. Ini batasan YouTube dan pembungkus APK, bukan bug.</p></details>
       <details class="fq"><summary>Kenapa daftar lagu gagal dimuat?</summary><p>Kuota gratis YouTube terbatas sekitar 100 pencarian per hari dan di-reset sekitar jam 15.00 WIB. Coba lagi nanti, atau hubungi developer lewat kontak di bawah.</p></details>
-      <details class="fq"><summary>Bagaimana cara memakai Dengar bersama?</summary><p>Masuk ke akun, buka ikon dua orang di atas, lalu Buat sesi baru dan bagikan kode 4 angkanya. Teman bergabung dengan kode itu, atau dengan memasukkan ID Lumora milikmu saat kamu sedang punya sesi aktif.</p></details>
+      <details class="fq"><summary>Bagaimana cara memakai Dengar bersama?</summary><p>Masuk ke akun, buka Menu di bar bawah, pilih Dengar bersama, lalu Buat sesi baru dan bagikan kode 4 angkanya. Peserta bisa mengobrol dan mengirim foto, video, atau file. Teman bergabung dengan kode itu, atau dengan memasukkan ID Lumora milikmu saat kamu sedang punya sesi aktif.</p></details>
+      <details class="fq"><summary>Apakah obrolan dan file di sesi tersimpan?</summary><p>Sesi tetap ada sampai host membubarkannya, dan jumlah peserta tidak dibatasi. Saat host membubarkan sesi, seluruh obrolan dan file di dalamnya ikut terhapus. Ukuran file maksimal 15 MB.</p></details>
       <details class="fq"><summary>Apa itu ID Lumora?</summary><p>Nomor 8 angka yang unik untuk setiap akun. Bagikan ke teman agar mereka bisa langsung bergabung ke sesi Dengar bersama-mu. ID tidak berubah.</p></details>
       <details class="fq"><summary>Kenapa saya harus login ulang?</summary><p>Lumora menyimpan sesi login di perangkat dan di cookie selama 14 hari. Kalau tetap diminta login, kemungkinan data aplikasi dibersihkan sistem atau pembungkus APK menghapusnya saat ditutup.</p></details>
       <details class="fq"><summary>Bagaimana cara jadi Premium?</summary><p>Premium diberikan oleh developer. Hubungi lewat Instagram atau TikTok di bawah, sertakan ID Lumora kamu.</p></details>
@@ -439,7 +484,7 @@ body.fs.vmf #fbg,body.fs.vml #fbg{opacity:1}
     <h5>LAINNYA</h5>
     <div class="cd">
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span><div><b>Hapus cache pencarian</b><small>Hasil pencarian disimpan 24 jam. Hapus bila daftar lagu terasa usang.</small></div><button class="sbtn" data-a="clr">Hapus</button></div>
-      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><div><b>Versi aplikasi</b></div><span class="sv">Lumora 2.0</span></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><div><b>Versi aplikasi</b></div><span class="sv">Lumora 2.1</span></div>
     </div>
   </div>
 </dialog>
@@ -612,7 +657,7 @@ async function initAuth(){
     const [{initializeApp},A,F]=await timeout(Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]),12000);
     const app=initializeApp(LC.firebase);fb={A,F,auth:A.getAuth(app),db:F.getFirestore(app)};
     A.onAuthStateChanged(fb.auth,async u=>{
-      user=u;if(u){sessMaybe(u);ensurePid()}
+      user=u;if(u){sessMaybe(u);ensurePid();setTimeout(tgRestore,700)}
       try{
         if(u){await timeout(pull(),5000).catch(()=>{});await timeout(loadStatus(),5000).catch(()=>{});if(!user)return;clearTimeout(authT);showApp()}
         else{if(await cookieRestore())return;clearTimeout(authT);showAuth()}
@@ -646,7 +691,6 @@ $('#forgot').onclick=async()=>{
   try{await fb.A.sendPasswordResetEmail(fb.auth,em);$('#aerr').textContent='Tautan atur ulang sudah dikirim ke '+em+'.'}catch(x){$('#aerr').textContent=AERR[x.code]||'Gagal: '+x.code}
 };
 $('#guest').onclick=()=>{localStorage.setItem('lm_guest','1');showApp()};
-$('#accb').onclick=()=>{updateAcc();$('#acc').showModal()};
 $('#acc').addEventListener('close',async()=>{
   if($('#acc').returnValue!=='go')return;
   if(user){likes=[];recent=[];lists.suka=likes;lists.riwayat=recent;st.set('lm_likes',[]);st.set('lm_recent',[]);pls=[];st.set('lm_pl',[]);await sessClear();pid=null;await fb.A.signOut(fb.auth);user=null}
@@ -743,7 +787,7 @@ $('#lib').addEventListener('click',e=>{
 
 /* ---------- dengar bersama (kode 4 digit, berlaku 10 menit untuk bergabung) ---------- */
 let room=null,isHost=false,roomCreated=0,roomUnsub=null,hb=null;
-const rref=c=>fb.F.doc(fb.db,'rooms',c),alive=d=>d.ts>Date.now()-6e4;
+const rref=c=>fb.F.doc(fb.db,'rooms',c),alive=()=>true;
 function hostPush(){
   if(!room||!isHost||!fb)return;
   fb.F.updateDoc(rref(room),{track:cur()||null,playing:document.body.classList.contains('playing'),pos:ready?yt.getCurrentTime():0,ts:Date.now()}).catch(()=>{});
@@ -751,14 +795,14 @@ function hostPush(){
 function tgUI(){
   const r=!!room;
   $('#tgc').style.display=r?'block':'none';$('#tgj').style.display=r?'none':'flex';
-  $('#tgend').style.display=r?'':'none';$('#tgend').textContent=isHost?'Akhiri sesi':'Keluar';$('#tgcode').textContent=room||'';$('#tgb').classList.toggle('live',r);
+  $('#tgend').style.display=r?'':'none';$('#tgend').textContent=isHost?'Akhiri sesi':'Keluar';$('#tgcode').textContent=room||'';document.body.classList.toggle('inroom',r);
   $('#tgp').textContent=!user?'Masuk ke akun dulu untuk memakai Dengar bersama.':r?(isHost?'Bagikan kode ini ke temanmu. Lagu yang kamu putar ikut terdengar di perangkat mereka.':'Kamu sedang mendengarkan bersama. Lagu mengikuti host.'):'Buat sesi lalu bagikan kode 4 digit, atau masukkan kode dari temanmu.';
 }
 function tgOpen(){tgUI();if(!$('#tgd').open)$('#tgd').showModal()}
-setInterval(()=>{if(!room)return;const l=roomCreated+6e5-Date.now();$('#tgt').textContent=l>0?'Kode bisa dipakai bergabung '+Math.floor(l/6e4)+':'+String(Math.floor(l/1e3)%60).padStart(2,'0')+' lagi':'Kode sudah tidak bisa dipakai bergabung. Yang sudah bergabung tetap tersambung.'},1000);
+setInterval(()=>{if(!room)return;const l=roomCreated+6e5-Date.now();$('#tgt').textContent=l>0?'Kode bisa dipakai bergabung '+Math.floor(l/6e4)+':'+String(Math.floor(l/1e3)%60).padStart(2,'0')+' lagi':'Kode sudah tidak bisa dipakai bergabung. Yang sudah bergabung tetap tersambung. Teman lain bisa masuk lewat ID host, atau host menekan Buka kode lagi.'},1000);
 function tgEnter(c,host,created){
   room=c;isHost=host;roomCreated=created;
-  roomUnsub=fb.F.onSnapshot(rref(c),s=>{if(!s.exists()){tgLeave('Sesi telah berakhir');return}if(!isHost)tgApply(s.data())});
+  roomUnsub=fb.F.onSnapshot(rref(c),s=>{if(!s.exists()){tgLeave('Sesi dibubarkan host. Obrolan dan file ikut terhapus.');return}if(!isHost)tgApply(s.data())});
   if(host){hb=setInterval(hostPush,5000);hostPush()}
   tgUI();
 }
@@ -766,9 +810,9 @@ function tgApply(d){
   const t=d.track;if(!t)return;
   if(!cur()||cur().id!==t.id){queue=[t];idx=0;play()}
   if(!ready)return;
-  const exp=d.pos+(d.playing?(Date.now()-d.ts)/1000:0);
+  const pl=d.playing&&Date.now()-d.ts<2e4,exp=d.pos+(pl?(Date.now()-d.ts)/1000:0);
   if(Math.abs(yt.getCurrentTime()-exp)>2.5)yt.seekTo(exp,true);
-  d.playing?yt.playVideo():yt.pauseVideo();
+  pl?yt.playVideo():yt.pauseVideo();
 }
 async function tgLeave(msg){
   if(roomUnsub)roomUnsub();clearInterval(hb);
@@ -778,9 +822,9 @@ async function tgLeave(msg){
 $('#tgmk').onclick=async()=>{
   if(!user||!fb)return toast('Masuk ke akun dulu');
   try{
-    for(let i=0;i<10;i++){
+    for(let i=0;i<40;i++){
       const c=String(Math.floor(Math.random()*1e4)).padStart(4,'0'),s=await fb.F.getDoc(rref(c));
-      if(s.exists()&&alive(s.data()))continue;
+      if(s.exists())continue;
       const now=Date.now();await fb.F.setDoc(rref(c),{host:user.uid,hostName:myName(),hostPid:pid||null,created:now,track:cur()||null,playing:false,pos:0,ts:now});
       return tgEnter(c,true,now);
     }
@@ -813,7 +857,6 @@ $('#tgjoin').onclick=async()=>{
   }catch(x){toast(fsErr(x))}finally{bt.disabled=false}
 };
 $('#tgend').onclick=()=>tgLeave(isHost?'Sesi diakhiri':'Kamu keluar dari sesi');
-$('#tgb').onclick=tgOpen;
 renderHome();initAuth();
 
 /* ---------- v1.5: kecilkan video, tutup lagu, latar belakang, pengaturan ---------- */
@@ -894,7 +937,7 @@ async function ensurePid(){
 const _tgUI=tgUI;
 tgUI=function(){_tgUI();const r=!!room;
   if(!r&&user)$('#tgp').textContent='Buat sesi baru lalu bagikan kode 4 angka. Untuk bergabung, masukkan kode sesi (4 angka) atau ID teman (8 angka) yang sedang punya sesi aktif.';
-  if(r)$('#tgp').textContent=isHost?'Bagikan kode ini atau ID kamu ke temanmu. Lagu yang kamu putar ikut terdengar di perangkat mereka.':'Kamu sedang mendengarkan bersama. Lagu mengikuti host.';
+  if(r)$('#tgp').textContent=isHost?'Bagikan kode atau ID kamu. Lagu yang kamu putar ikut terdengar di perangkat peserta. Sesi tetap ada sampai kamu mengakhirinya, tanpa batas peserta.':'Kamu sedang mendengarkan bersama. Lagu mengikuti host. Sesi tetap ada sampai host membubarkannya.';
   if(user){$('#tgj').style.display='flex';$('#tgmk').style.display=r?'none':'';$('#tgjh').style.display=r?'block':'none';
     $('#tgi').placeholder=r?'Gabung ke sesi lain: kode (4) atau ID (8)':'Kode sesi (4) atau ID teman (8)'}
   $('#tgend').textContent=isHost?'Akhiri sesi ini':'Keluar dari sesi ini';
@@ -905,22 +948,22 @@ let members=[],roomMeta=null,memUnsub=null,metaUnsub=null,memT=null;
 const myName=()=>(user&&(user.displayName||(user.email||'Pengguna').split('@')[0]))||'Pengguna';
 async function memBeat(){
   if(!room||isHost||!user||!fb)return;await ensurePid();
-  try{await fb.F.setDoc(fb.F.doc(fb.db,'rooms',room,'members',user.uid),{uid:user.uid,name:myName(),pid:pid||null,ts:Date.now()})}catch{}
+  try{await fb.F.setDoc(fb.F.doc(fb.db,'rooms',room,'members',user.uid),{uid:user.uid,name:myName(),pid:pid||null,ts:Date.now(),h:roomHostUid||null})}catch{}
 }
 function renderMem(){
   const box=$('#tgm');if(!box)return;const rows=[];
   if(roomMeta)rows.push({n:roomMeta.hostName||'Host',p:roomMeta.hostPid,host:true,me:isHost});
-  members.filter(m=>Date.now()-m.ts<6e4||(user&&m.id===user.uid)).forEach(m=>rows.push({n:m.name,p:m.pid,me:!!user&&m.id===user.uid}));
-  box.innerHTML=rows.map(r=>`<div class="tgr"><span class="av2">${esc((r.n||'?').trim().charAt(0).toUpperCase())}</span><div><b>${esc(r.n||'Pengguna')}${r.me?' (kamu)':''}</b><small>ID ${r.p?fmtPid(r.p):'-'}</small></div>${r.host?'<span class="bd on">Host</span>':''}</div>`).join('')||'<p class="hint">Belum ada yang bergabung.</p>';
+  members.slice(0,100).forEach(m=>rows.push({n:m.name,p:m.pid,me:!!user&&m.id===user.uid,off:Date.now()-m.ts>15e4}));if(members.length>100)rows.push({n:'+'+(members.length-100)+' peserta lainnya',p:null,me:false});
+  box.innerHTML=rows.map(r=>`<div class="tgr"><span class="av2">${esc((r.n||'?').trim().charAt(0).toUpperCase())}</span><div><b>${esc(r.n||'Pengguna')}${r.me?' (kamu)':''}</b><small>${r.p?'ID '+fmtPid(r.p):''}${r.off?' · tidak aktif':''}</small></div>${r.host?'<span class="bd on">Host</span>':''}</div>`).join('')||'<p class="hint">Belum ada yang bergabung.</p>';
 }
 setInterval(()=>{if(room)renderMem()},10000);
 const _tgEnter=tgEnter;
 tgEnter=function(c,host,created){
   _tgEnter(c,host,created);
   if(memUnsub)memUnsub();if(metaUnsub)metaUnsub();clearInterval(memT);members=[];roomMeta=null;
-  metaUnsub=fb.F.onSnapshot(rref(c),sn=>{roomMeta=sn.exists()?sn.data():null;renderMem()});
+  metaUnsub=fb.F.onSnapshot(rref(c),sn=>{roomMeta=sn.exists()?sn.data():null;if(roomMeta&&roomMeta.created)roomCreated=roomMeta.created;renderMem()});
   memUnsub=fb.F.onSnapshot(fb.F.collection(fb.db,'rooms',c,'members'),sn=>{members=sn.docs.map(d=>({id:d.id,...d.data()}));renderMem()});
-  if(!host){memBeat();memT=setInterval(memBeat,20000)}
+  if(!host){memBeat();memT=setInterval(memBeat,60000)}
   renderMem();
 };
 const _tgLeave=tgLeave;
@@ -969,6 +1012,7 @@ async function cookieRestore(){if(restoreTried||!fb)return false;restoreTried=tr
 const sessClear=()=>fetch('/api/session',{method:'DELETE'}).catch(()=>{});
 async function signOutNow(){
   if(!user||!fb)return;
+  tgDetach();
   likes=[];recent=[];lists.suka=likes;lists.riwayat=recent;st.set('lm_likes',[]);st.set('lm_recent',[]);pls=[];st.set('lm_pl',[]);
   await sessClear();pid=null;await fb.A.signOut(fb.auth);user=null;
 }
@@ -1035,6 +1079,200 @@ document.addEventListener('click',async e=>{
     b.disabled=false;
   }
 });
+
+/* ---------- v2.1: sesi persisten, obrolan, kirim file, izin, PWA ---------- */
+let roomHostUid=null,msgs=[],msgUnsub=null,msgBase=false,unread=0,chOpen=false,sending=false;
+const fcache=new Map(),loading=new Set(),bad=new Set(),CHK=800*1024,MAXF=15*1024*1024;
+const fmtSz=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const hhmm=t=>new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+
+async function purgeRoom(c){ // hapus obrolan, file, dan peserta sebelum sesi dibubarkan
+  const F=fb.F,db=fb.db,del=[];
+  try{
+    (await F.getDocs(F.collection(db,'rooms',c,'messages'))).forEach(d=>{del.push(d.ref);const f=d.data().f;if(f)for(let i=0;i<f.k;i++)del.push(F.doc(db,'rooms',c,'chunks',f.id+'_'+i))});
+    (await F.getDocs(F.collection(db,'rooms',c,'members'))).forEach(d=>del.push(d.ref));
+    for(let i=0;i<del.length;i+=400){const b=F.writeBatch(db);del.slice(i,i+400).forEach(r=>b.delete(r));await b.commit()}
+  }catch{}
+}
+function tgDetach(){ // lepas dari sesi di perangkat ini tanpa membubarkannya
+  if(!room)return;
+  [roomUnsub,memUnsub,metaUnsub].forEach(u=>{try{u&&u()}catch{}});roomUnsub=memUnsub=metaUnsub=null;
+  clearInterval(hb);clearInterval(memT);msgStop();room=null;isHost=false;members=[];roomMeta=null;tgUI();
+}
+async function tgRestore(){ // sesi tidak hilang: lanjutkan otomatis saat aplikasi dibuka lagi
+  if(room||!user||!fb)return;
+  try{
+    const F=fb.F,k='lm_room_'+user.uid,sv=st.get(k,null);let c=null,host=false,d=null;
+    const q=await F.getDocs(F.query(F.collection(fb.db,'rooms'),F.where('host','==',user.uid)));
+    if(q.docs[0]){c=q.docs[0].id;d=q.docs[0].data();host=true}
+    else if(sv&&sv.c){const s=await F.getDoc(rref(sv.c));if(s.exists()&&s.data().host!==user.uid){c=sv.c;d=s.data()}else st.set(k,null)}
+    if(c&&!room){tgEnter(c,host,d.created);if(!host)tgApply(d);toast(host?'Sesimu masih berjalan: '+c:'Kembali ke sesi '+c)}
+  }catch{}
+}
+const _tgUI2=tgUI;
+tgUI=function(){_tgUI2();const r=!!room;
+  $('#tgch').style.display=r?'':'none';$('#tgre').style.display=r&&isHost?'':'none'};
+const _tgEnter2=tgEnter;
+tgEnter=function(c,host,created){
+  _tgEnter2(c,host,created);
+  msgs=[];st.set('lm_room_'+user.uid,{c,h:host?1:0});
+  if(host){roomHostUid=user.uid;msgStart(c)}
+  else{roomHostUid=null;fb.F.getDoc(rref(c)).then(s=>{roomHostUid=s.exists()?s.data().host:null;return memBeat()}).then(()=>{if(room===c)msgStart(c)}).catch(()=>{})}
+};
+const _tgLeave2=tgLeave;
+tgLeave=async function(msg){
+  const r0=room,h0=isHost,u0=user;
+  msgStop();
+  if(h0&&r0&&fb)await purgeRoom(r0);
+  if(u0)st.set('lm_room_'+u0.uid,null);
+  fcache.forEach(u=>URL.revokeObjectURL(u));fcache.clear();loading.clear();bad.clear();
+  return _tgLeave2(msg);
+};
+$('#tgre').onclick=async()=>{try{await fb.F.updateDoc(rref(room),{created:Date.now()});toast('Kode dibuka 10 menit lagi')}catch(x){toast(fsErr(x))}};
+
+/* obrolan */
+function paintChn(){const b=$('#chn');b.textContent=unread>9?'9+':unread;b.style.display=unread?'block':'none'}
+function notifyMsg(m){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const o={body:(m.text||(m.f?'Mengirim '+m.f.n:'')).slice(0,120),icon:'icon-192.png',tag:'lm-chat'},t=m.name||'Obrolan sesi';
+  if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o)).catch(()=>{});
+  else try{new Notification(t,o)}catch{}
+}
+function msgStart(c){
+  msgStop();msgBase=false;
+  const F=fb.F;
+  msgUnsub=F.onSnapshot(F.query(F.collection(fb.db,'rooms',c,'messages'),F.orderBy('ts'),F.limitToLast(300)),sn=>{
+    msgs=sn.docs.map(d=>({id:d.id,...d.data()}));
+    if(msgBase)sn.docChanges().forEach(ch=>{if(ch.type!=='added')return;const m=ch.doc.data();if(user&&m.uid===user.uid)return;if(!chOpen){unread++;paintChn()}if(document.hidden)notifyMsg(m)});
+    msgBase=true;renderChat();
+  },()=>{});
+}
+function msgStop(){if(msgUnsub)msgUnsub();msgUnsub=null;msgs=[];unread=0;paintChn();renderChat();if($('#chd').open)$('#chd').close()}
+function fileHtml(m){
+  const f=m.f;if(!f)return'';const u=fcache.get(f.id),t=f.t||'';
+  if(u){
+    if(t.startsWith('image/'))return `<img src="${u}" alt="${esc(f.n)}">`;
+    if(t.startsWith('video/'))return `<video src="${u}" controls playsinline preload="metadata"></video>`;
+    if(t.startsWith('audio/'))return `<audio src="${u}" controls></audio>`;
+    return `<a class="cf" href="${u}" download="${esc(f.n)}"><b>${esc(f.n)}</b><small>${fmtSz(f.s)} · Simpan</small></a>`;
+  }
+  return `<button type="button" class="cf" data-load="${esc(m.id)}"><b>${esc(f.n)}</b><small>${fmtSz(f.s)} · ${loading.has(f.id)?'Memuat…':bad.has(f.id)?'Gagal, ketuk untuk coba lagi':'Ketuk untuk memuat'}</small></button>`;
+}
+function renderChat(){
+  const l=$('#chl');if(!l)return;
+  const near=l.scrollHeight-l.scrollTop-l.clientHeight<140;
+  l.innerHTML=msgs.map(m=>{const me=user&&m.uid===user.uid;
+    return `<div class="cm${me?' me':''}"><small>${me?'Kamu':esc(m.name||'Pengguna')} · ${hhmm(m.ts)}</small>${m.text?`<span>${esc(m.text)}</span>`:''}${fileHtml(m)}</div>`}).join('')
+    ||'<p class="hint" style="text-align:center;margin-top:30px">Belum ada pesan. Obrolan dan file di sesi ini otomatis terhapus saat host membubarkan sesi.</p>';
+  if(near)l.scrollTop=l.scrollHeight;
+  msgs.forEach(m=>{const f=m.f;if(f&&!fcache.has(f.id)&&!loading.has(f.id)&&!bad.has(f.id)&&/^image\//.test(f.t||'')&&f.s<=2*1048576)loadFile(m.id)});
+}
+async function loadFile(id){
+  const m=msgs.find(x=>x.id===id);if(!m||!m.f||fcache.has(m.f.id)||loading.has(m.f.id))return;
+  const f=m.f,c=room;loading.add(f.id);bad.delete(f.id);renderChat();
+  try{
+    const parts=[];
+    for(let i=0;i<f.k;i+=5){
+      const r=await Promise.all(Array.from({length:Math.min(5,f.k-i)},(_,j)=>fb.F.getDoc(fb.F.doc(fb.db,'rooms',c,'chunks',f.id+'_'+(i+j)))));
+      r.forEach(s=>{if(!s.exists())throw 0;parts.push(s.data().b.toUint8Array())});
+    }
+    fcache.set(f.id,URL.createObjectURL(new Blob(parts,{type:f.t||'application/octet-stream'})));
+  }catch{bad.add(f.id);if(!/^image\//.test(f.t||''))toast('Gagal memuat file')}
+  loading.delete(f.id);renderChat();
+}
+$('#chl').onclick=e=>{const b=e.target.closest('[data-load]');if(b)loadFile(b.dataset.load)};
+async function shrink(file){
+  const bm=await createImageBitmap(file),sc=Math.min(1,1600/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');
+  cv.width=Math.round(bm.width*sc);cv.height=Math.round(bm.height*sc);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
+  const r=await new Promise(o=>cv.toBlob(o,'image/jpeg',.82));return r&&r.size<file.size?r:null;
+}
+const chStat=t=>{$('#chst').textContent=t?'Mengirim '+t+'…':''};
+async function sendMsg(text,file){
+  if(!room||!user||!fb)return;
+  const c=room,b={uid:user.uid,name:myName(),pid:pid||null,text:text||'',ts:Date.now(),h:roomHostUid||user.uid};
+  if(file){
+    let blob=file,name=file.name||'file',type=file.type||'application/octet-stream';
+    if(/^image\/(jpeg|png|webp)/.test(type)&&file.size>500*1024)try{const r=await shrink(file);if(r){blob=r;type='image/jpeg';name=name.replace(/\.\w+$/,'')+'.jpg'}}catch{}
+    if(blob.size>MAXF){toast('Ukuran file maksimal '+fmtSz(MAXF));return}
+    const u8=new Uint8Array(await blob.arrayBuffer()),k=Math.max(1,Math.ceil(u8.length/CHK)),fid=Date.now().toString(36)+Math.random().toString(36).slice(2,7),done=[];
+    try{
+      for(let i=0;i<k;i++){
+        chStat(name+' '+(i+1)+'/'+k);const id=fid+'_'+i;
+        await fb.F.setDoc(fb.F.doc(fb.db,'rooms',c,'chunks',id),{uid:user.uid,h:b.h,n:i,b:fb.F.Bytes.fromUint8Array(u8.subarray(i*CHK,(i+1)*CHK))});done.push(id);
+      }
+    }catch(x){done.forEach(id=>fb.F.deleteDoc(fb.F.doc(fb.db,'rooms',c,'chunks',id)).catch(()=>{}));throw x}
+    b.f={id:fid,n:name,t:type,s:blob.size,k};
+  }
+  await fb.F.addDoc(fb.F.collection(fb.db,'rooms',c,'messages'),b);
+}
+$('#chf').onsubmit=async e=>{e.preventDefault();const i=$('#cht'),t=i.value.trim();if(!t||!room)return;i.value='';try{await sendMsg(t)}catch(x){i.value=t;toast(fsErr(x))}};
+$('#cha').onclick=()=>$('#chfile').click();
+$('#chfile').onchange=async e=>{
+  const fs=[...e.target.files];e.target.value='';if(!fs.length||!room)return;
+  if(sending)return toast('Tunggu pengiriman sebelumnya selesai');
+  sending=true;const t=$('#cht').value.trim();
+  try{for(let i=0;i<fs.length;i++)await sendMsg(i?'':t,fs[i]);if(t)$('#cht').value=''}catch(x){toast(fsErr(x))}
+  sending=false;chStat('');
+};
+function chatOpen(){
+  if(!room)return;if($('#tgd').open)$('#tgd').close();
+  chOpen=true;unread=0;paintChn();$('#chti').textContent='Obrolan sesi '+room;
+  if(!$('#chd').open)$('#chd').showModal();renderChat();$('#chl').scrollTop=$('#chl').scrollHeight;
+}
+$('#chb').onclick=$('#tgch').onclick=chatOpen;
+$('#chx').onclick=()=>$('#chd').close();
+$('#chd').addEventListener('close',()=>{chOpen=false});
+
+/* menu hamburger: Dengar bersama */
+const _paintSet=paintSet;
+paintSet=function(){_paintSet();
+  $('#sTgS').textContent=!user?'Masuk ke akun dulu untuk memakai fitur ini.':room?'Sesi '+room+(isHost?' (kamu host)':' (kamu peserta)'):'Dengarkan lagu dan mengobrol bareng teman.';
+  $('#sTgB').textContent=room?'Lihat':'Buka';paintPerm();
+};
+
+/* izin perangkat dan pemasangan aplikasi (Chrome / PWA) */
+let inst=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;paintPerm()});
+addEventListener('appinstalled',()=>{inst=null;toast('Lumora terpasang');paintPerm()});
+async function paintPerm(){
+  const s=$('#pmS');if(!s)return;
+  const ok=!!(navigator.storage&&navigator.storage.persist);let p=false;
+  try{p=ok&&await navigator.storage.persisted()}catch{}
+  s.textContent=!ok?'Tidak didukung di perangkat ini':p?'Aktif. Data aplikasi tidak dihapus otomatis oleh browser.':'Belum aktif. Izinkan agar data tidak dihapus otomatis.';
+  $('#pmSb').style.display=!ok||p?'none':'';
+  const std=matchMedia('(display-mode: standalone)').matches;
+  $('#pmI').textContent=std?'Sudah berjalan sebagai aplikasi.':inst?'Pasang Lumora ke layar utama lewat Chrome.':'Di Chrome: menu titik tiga, lalu Tambahkan ke layar utama.';
+  $('#pmIb').style.display=inst&&!std?'':'none';
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='tg'){$('#set').close();tgOpen()}
+  else if(a==='stor'){try{const ok=await navigator.storage.persist();toast(ok?'Penyimpanan permanen aktif':'Browser belum memberi izin. Pasang Lumora ke layar utama lalu coba lagi.')}catch{}paintPerm()}
+  else if(a==='inst'&&inst){inst.prompt();try{await inst.userChoice}catch{}inst=null;paintPerm()}
+});
+async function askPerms(){
+  if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch{}
+  bgOn=true;st.set('lm_bg',true);st.set('lm_perm',1);
+  toast('Izin diproses. Atur lagi kapan saja di Menu.');
+}
+$('#pmgo').onclick=async()=>{await askPerms();$('#pmd').close()};
+$('#pmlater').onclick=()=>{st.set('lm_perm',1);$('#pmd').close()};
+const permT=setInterval(()=>{
+  if(st.get('lm_perm',0)){clearInterval(permT);return}
+  if(!$('#auth').classList.contains('show')&&!document.querySelector('dialog[open]')){clearInterval(permT);$('#pmd').showModal()}
+},2500);
+
+/* pemutaran di latar belakang: audio senyap + Media Session agar Chrome menganggap halaman sedang memutar media */
+let bgA=null;
+function silentWav(){const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function bgAudio(on){try{if(!bgA){bgA=new Audio(silentWav());bgA.loop=true}on?bgA.play().catch(()=>{}):bgA.pause()}catch{}}
+const _bgState=bgState;
+bgState=function(s){_bgState(s);bgAudio(s===1&&bgOn)};
+
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
