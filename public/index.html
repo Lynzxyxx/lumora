@@ -364,7 +364,7 @@ body.fs.vmf .fi,body.fs.vml .fi{padding-top:calc(var(--top) + 78px + min(86vw,34
     <ul id="res"></ul>
   </section>
   <section class="v" id="v-pus">
-    <div class="seg"><button class="chip" data-g="suka">Disukai</button><button class="chip" data-g="riwayat">Riwayat</button><button class="chip" data-g="pl">Playlist</button><button class="chip" data-g="art">Artis</button></div>
+    <div class="seg"><button class="chip" data-g="suka">Disukai</button><button class="chip" data-g="riwayat">Riwayat</button><button class="chip" data-g="dl">Unduhan</button><button class="chip" data-g="pl">Playlist</button><button class="chip" data-g="art">Artis</button></div>
     <ul id="lib"></ul>
   </section>
 </main>
@@ -410,7 +410,7 @@ body.fs.vmf .fi,body.fs.vml .fi{padding-top:calc(var(--top) + 78px + min(86vw,34
 </div>
 <div id="menu"><div class="ms glass">
   <button data-m="radio">Mulai radio</button><button data-m="pl">Tambah ke playlist</button><button data-m="link">Salin link</button>
-  <button data-m="artist">Lihat artis</button><button data-m="tempo" id="mtempo">Tempo: 1x</button><button data-m="tg">Dengar bersama</button>
+  <button data-m="artist">Lihat artis</button><button data-m="tempo" id="mtempo">Tempo: 1x</button><button data-m="dl">Unduh MP3</button><button data-m="tg">Dengar bersama</button>
 </div></div>
 <dialog id="pld" class="glass"><form method="dialog"><h3>Tambah ke playlist</h3><p>Pilih playlist atau buat yang baru.</p>
   <div id="pll"></div><div class="newpl"><input id="pln" placeholder="Nama playlist baru"><button type="button" class="btn p" id="plc">Buat</button></div>
@@ -433,6 +433,7 @@ body.fs.vmf .fi,body.fs.vml .fi{padding-top:calc(var(--top) + 78px + min(86vw,34
     <input type="file" id="chfile" multiple hidden>
   </form>
 </dialog>
+<dialog id="dld" class="glass"><h3>Izinkan penyimpanan perangkat</h3><p>Untuk mengunduh lagu, Lumora wajib diizinkan menyimpan file di perangkatmu. Setelah diizinkan, folder <b>Lumora</b> dibuat otomatis. Tanpa izin, kamu tetap bisa memutar lagu, hanya tidak bisa mengunduh.</p><div class="act" style="margin-top:16px"><button type="button" class="btn p" id="dlgo">Izinkan</button><button type="button" id="dlno">Nanti</button></div></dialog>
 <dialog id="pmd" class="glass"><h3>Izinkan Lumora</h3><p>Biar semua fitur berjalan lancar, izinkan hal berikut. Kamu bisa mengubahnya kapan saja di Menu, Izin perangkat.</p>
   <div class="sr"><div><b>Notifikasi</b><small>Pesan obrolan sesi dan info lagu.</small></div></div>
   <div class="sr"><div><b>Penyimpanan</b><small>Menjaga data dan lagu disukai agar tidak dihapus otomatis.</small></div></div>
@@ -517,6 +518,7 @@ const st={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}c
 const LC=window.LUMORA||{};
 let likes=st.get('lm_likes',[]),recent=st.get('lm_recent',[]),lyrOn=st.get('lm_lyr',true);
 let lists={cari:[],riwayat:recent,suka:likes,mix:[]},queue=[],idx=-1,yt=null,ready=false,lines=[],tab='home',seg='suka',drag=false,user=null,fb=null,mode='in';
+let dls=(st.get('lm_dl')||[]);
 const cur=()=>queue[idx],liked=id=>likes.some(x=>x.id===id);
 const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
 const ROWS=[['Hits Indonesia','lagu hits indonesia terbaru'],['Santai','lagu santai indonesia'],['Galau','lagu galau indonesia']];
@@ -554,7 +556,7 @@ async function search(q){
   if(c&&Date.now()-c.t<864e5)return c.v;
   const v=await getJSON('/api/search?q='+encodeURIComponent(q));
   if(v.error)throw Error(v.error);
-  st.set(ck,{t:Date.now(),v});return v;
+  if(v.length)st.set(ck,{t:Date.now(),v});return v;
 }
 const errMsg=e=>e.message==='KUOTA'?'Kuota pencarian hari ini habis. Coba lagi besok.':'Gagal memuat: '+esc(e.message);
 async function run(q){
@@ -565,7 +567,7 @@ async function run(q){
 
 /* ---------- tampilan ---------- */
 function rows(arr,src,msg){
-  return arr.length?arr.map((it,i)=>`<li data-s="${src}" data-i="${i}" class="${cur()&&cur().id===it.id?'now':''}"><img src="${esc(it.thumb)}" alt="" loading="lazy"><div><b>${esc(it.title)}</b><small>${esc(it.artist)}</small></div><button class="h${liked(it.id)?' on':''}" data-like="${src}:${i}" aria-label="Suka">${liked(it.id)?'♥':'♡'}</button></li>`).join(''):`<p class="empty">${msg}</p>`;
+  return arr.length?arr.map((it,i)=>`<li data-s="${src}" data-i="${i}" class="${cur()&&cur().id===it.id?'now':''}"><img src="${esc(it.thumb)}" alt="" loading="lazy"><div><b>${esc(it.title)}</b><small>${esc(it.artist)}</small></div>${src==='dl'?`<button class="h" data-deldl="${i}" aria-label="Hapus dari Unduhan"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button>`:`<button class="h${liked(it.id)?' on':''}" data-like="${src}:${i}" aria-label="Suka">${liked(it.id)?'♥':'♡'}</button>`}</li>`).join(''):`<p class="empty">${msg}</p>`;
 }
 const cards=(arr,s)=>arr.map((it,i)=>`<div class="card" data-s="${s}" data-i="${i}"><img src="${esc(it.thumb)}" alt="" loading="lazy"><b>${esc(it.title)}</b><small>${esc(it.artist)}</small></div>`).join('');
 function renderHome(){
@@ -585,7 +587,8 @@ function renderHome(){
 function renderLib(){
   if(seg==='pl'||seg==='art')return renderLib2();
   $$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.g===seg));
-  $('#lib').innerHTML=seg==='suka'?rows(likes,'suka','Belum ada lagu yang disukai. Ketuk ♡ di samping lagu untuk menyimpannya.'):rows(recent,'riwayat','Riwayat putar masih kosong.');reveal('#lib');
+  if(seg==='dl')lists.dl=dls;
+  $('#lib').innerHTML=seg==='dl'?rows(dls,'dl','Belum ada lagu yang diunduh. Unduh lewat menu ⋮ di pemutar, lagunya muncul di sini dan bisa diputar tanpa internet.'):seg==='suka'?rows(likes,'suka','Belum ada lagu yang disukai. Ketuk ♡ di samping lagu untuk menyimpannya.'):rows(recent,'riwayat','Riwayat putar masih kosong.');reveal('#lib');
 }
 function refresh(){
   noRv=1;
@@ -607,17 +610,21 @@ function toggleLike(it){
 
 /* ---------- pemutar (YouTube IFrame Player, harus terlihat) ---------- */
 const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+let ytReal=null;
+function onSt(d){bgState(d);const p=d===1;document.body.classList.toggle('playing',p);$('#pp svg').innerHTML=$('#pp2 svg').innerHTML=p?PAUSE:PLAY;hostPush();if(d===0)step(1)}
 window.onYouTubeIframeAPIReady=()=>{
-  yt=new YT.Player('yt',{width:'200',height:'200',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
-    onReady:()=>{ready=true;if(cur())yt.loadVideoById(cur().id)},
-    onStateChange:e=>{bgState(e.data);const p=e.data===1;document.body.classList.toggle('playing',p);$('#pp svg').innerHTML=$('#pp2 svg').innerHTML=p?PAUSE:PLAY;hostPush();if(e.data===0)step(1)}
+  ytReal=new YT.Player('yt',{width:'200',height:'200',playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
+    onReady:()=>{if(!la.on){ready=true;if(cur())yt.loadVideoById(cur().id)}},
+    onStateChange:e=>{if(!la.on)onSt(e.data)}
   }});
+  if(!la.on)yt=ytReal;
 };
 function play(){
   const it=cur();if(!it)return;
   recent=[it,...recent.filter(x=>x.id!==it.id)].slice(0,30);lists.riwayat=recent;persist();
   ['#pip','#mini','#island'].forEach(s=>$(s).classList.add('show'));document.body.classList.add('hasp');
-  if(ready)yt.loadVideoById(it.id);
+  if(it.local){try{ytReal&&ytReal.pauseVideo()}catch{}yt=la;ready=true;la.load(it)}
+  else{if(la.on){la.a.pause();la.on=false;yt=ytReal;ready=!!(ytReal&&ytReal.loadVideoById)}if(ready&&yt)yt.loadVideoById(it.id)}
   $('#bg').style.backgroundImage=`url("${it.thumb}")`;
   $('#mi').src=$('#bi').src=it.thumb;$('#mt').textContent=it.title;$('#ma').textContent=it.artist;
   $('#ia').textContent=it.artist;$('#tt2').textContent=it.title;$('#art2').textContent=it.artist;$('#pillt').textContent=it.title;$('#lyr').textContent=it.title;
@@ -719,6 +726,8 @@ $('#acc').addEventListener('close',async()=>{
 /* ---------- interaksi ---------- */
 document.addEventListener('click',e=>{
   if(!e.target.closest('#island'))$('#island').classList.remove('open');
+  const dd=e.target.closest('[data-deldl]');
+  if(dd){e.stopPropagation();dlDelete(dd);return}
   const lk=e.target.closest('[data-like]');
   if(lk){const [s,i]=lk.dataset.like.split(':');toggleLike(lists[s][+i]);return}
   const el=e.target.closest('[data-s][data-i]');
@@ -775,6 +784,7 @@ $('#menu').addEventListener('click',async e=>{
   if(m==='link'){const u='https://youtu.be/'+it.id;try{await navigator.clipboard.writeText(u);toast('Link disalin')}catch{toast(u)}}
   if(m==='artist'){closeFull();setTab('cari');run(it.artist)}
   if(m==='tg')tgOpen();
+  if(m==='dl')dlStart(it);
 });
 $('#pld').addEventListener('click',e=>{
   const b=e.target.closest('[data-pl]'),it=cur();
@@ -1292,6 +1302,48 @@ const _bgState=bgState;
 bgState=function(s){_bgState(s);bgAudio(s===1&&bgOn)};
 
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+/* ---------- pemutar file unduhan (offline), meniru antarmuka pemutar YouTube ---------- */
+const la=(()=>{const a=new Audio();let s=-1;const set=n=>{s=n;onSt(n)};
+  a.onplay=()=>set(1);a.onpause=()=>{if(!a.ended)set(2)};a.onended=()=>set(0);a.onwaiting=()=>set(3);
+  return{on:false,a,
+    async load(it){la.on=true;try{const root=await navigator.storage.getDirectory(),d=await root.getDirectoryHandle('Lumora'),f=await(await d.getFileHandle(it.file)).getFile();if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(f);a.playbackRate=rate;await a.play()}catch{toast('File unduhan tidak ditemukan. Unduh ulang lagunya.')}},
+    playVideo:()=>a.play().catch(()=>{}),pauseVideo:()=>a.pause(),seekTo:t=>{a.currentTime=t},
+    getCurrentTime:()=>a.currentTime||0,getDuration:()=>a.duration||0,getPlayerState:()=>s,setPlaybackRate:r=>{a.playbackRate=r},loadVideoById(){}}})();
+
+async function dlDelete(btn){
+  const i=+btn.dataset.deldl,it=dls[i];if(!it)return;
+  if(!btn.dataset.sure){btn.dataset.sure=1;btn.innerHTML='<span style="font-size:12px">Yakin?</span>';setTimeout(()=>{if(btn.isConnected&&btn.dataset.sure)renderLib()},3000);return}
+  try{const root=await navigator.storage.getDirectory(),d=await root.getDirectoryHandle('Lumora');await d.removeEntry(it.file)}catch{}
+  if(cur()&&cur().local&&cur().id===it.id){try{la.a.pause()}catch{}if(typeof closeSong==='function')closeSong()}
+  dls=dls.filter(x=>x.id!==it.id);st.set('lm_dl',dls);lists.dl=dls;renderLib();toast('Dihapus dari Unduhan: '+it.title);
+}
+
+/* ---------- unduh MP3: izin penyimpanan wajib, file masuk folder Lumora ---------- */
+const dlName=t=>(t||'lagu').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)+'.mp3';
+async function dlGate(){
+  if(!(navigator.storage&&navigator.storage.persist))return true;
+  try{if(await navigator.storage.persisted())return true}catch{}
+  return new Promise(ok=>{
+    const d=$('#dld');d.showModal();
+    $('#dlgo').onclick=async()=>{let g=false;try{g=await navigator.storage.persist()}catch{}d.close();ok(g)};
+    $('#dlno').onclick=()=>{d.close();ok(false)};
+  });
+}
+async function dlStart(it){
+  if(!it.src){toast('Lagu dari YouTube tidak bisa diunduh karena ketentuan YouTube melarangnya.');return}
+  if(!(await dlGate())){toast('Unduhan butuh izin penyimpanan. Izinkan dulu lewat Menu, Izin perangkat.');return}
+  try{
+    toast('Mengunduh…');
+    const r=await fetch(it.src);if(!r.ok)throw Error('server membalas '+r.status);
+    const b=await r.blob(),n=dlName(it.title);
+    let kept=false;
+    try{const root=await navigator.storage.getDirectory(),dir=await root.getDirectoryHandle('Lumora',{create:true}),fh=await dir.getFileHandle(n,{create:true}),w=await fh.createWritable();await w.write(b);await w.close();kept=true}catch{}
+    if(kept){dls=[{id:it.id,title:it.title,artist:it.artist,thumb:it.thumb,file:n,local:true},...dls.filter(x=>x.id!==it.id)];st.set('lm_dl',dls);lists.dl=dls;if(tab==='pus')renderLib()}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+    toast(kept?'Tersimpan di Pustaka, Unduhan: '+n:'Tersimpan di folder Download: '+n+' (browser ini tidak mendukung Pustaka offline)');
+  }catch(e){toast('Gagal mengunduh: '+e.message)}
+}
 
 /* ---------- rekomendasi saat mengetik di pencarian ---------- */
 (()=>{
