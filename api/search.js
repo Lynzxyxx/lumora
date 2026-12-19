@@ -7,7 +7,7 @@ module.exports = async (req, res) => {
   const q = String(req.query.q || '').slice(0, 100).trim();
   if (!q) return res.status(400).json({ error: 'Kata kunci kosong' });
   const key = process.env.YT_API_KEY || process.env.YOUTUBE_API_KEY;
-  if (!key) return res.status(500).json({ error: 'YT_API_KEY belum diisi di Vercel (atau YOUTUBE_API_KEY), lalu Redeploy' });
+  if (!key) return res.status(500).json({ error: 'YT_API_KEY belum dikonfigurasi' });
   const call = async (path, o) => {
     const u = new URL('https://www.googleapis.com/youtube/v3/' + path);
     Object.entries({ ...o, key }).forEach(([k, v]) => u.searchParams.set(k, v));
