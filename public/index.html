@@ -319,6 +319,9 @@ body.fs #pip,body.fs #pip.min{left:auto!important;right:0!important;top:calc(var
 body.fs #pip.peek{transform:translateX(0)!important}
 body.fs #pip:not(.peek)::after{content:"";position:absolute;inset:0;z-index:5}
 body.fs #pip .grip{display:none}
+/* video disembunyikan: elemen pemutar tetap ada di halaman (tidak terlihat dan tidak bisa disentuh) supaya lagu tetap berjalan */
+#pip,#pip.show,#pip.min,#pip.peek,body.fs #pip,body.fs #pip.min,body.fs #pip.peek{opacity:0!important;pointer-events:none!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;transform:none!important;transition:none!important;width:200px!important;height:224px!important;box-shadow:none!important}
+#bub{display:none!important}
 </style>
 </head>
 <body>
