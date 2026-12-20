@@ -46,6 +46,19 @@ module.exports = async (req, res) => {
       (await db.collection('users').limit(1000).get()).forEach(d => { const x = d.data(); (x.likes || []).forEach(s => add(s, 'likes')); (x.recent || []).forEach(s => add(s, 'plays')); });
       return res.json({ songs: Object.values(m).sort((p, q) => (q.likes * 2 + q.plays) - (p.likes * 2 + p.plays)).slice(0, 200) });
     }
+    if (b.action === 'notify') {
+      const title = String(b.title || '').trim().slice(0, 80), body = String(b.body || '').trim().slice(0, 300), url = String(b.url || '').trim().slice(0, 500);
+      if (!title || !body) return res.status(400).json({ error: 'Judul dan isi wajib diisi' });
+      if (url && !/^https:\/\//i.test(url)) return res.status(400).json({ error: 'Tautan harus diawali https://' });
+      // pesan data ke topik "all": semua perangkat yang memasang aplikasi Lumora (termasuk yang belum login)
+      const id = await a.messaging().send({ topic: 'all', data: { title, body, url }, android: { priority: 'high', ttl: 864e5 } });
+      await db.collection('notifs').add({ title, body, url, at: Date.now(), msg: id });
+      return res.json({ ok: true, id });
+    }
+    if (b.action === 'notifs') {
+      const q = await db.collection('notifs').orderBy('at', 'desc').limit(20).get();
+      return res.json({ notifs: q.docs.map(d => { const x = d.data(); return { title: x.title, body: x.body, url: x.url, at: x.at }; }) });
+    }
     if (!uid) return res.status(400).json({ error: 'uid kosong' });
     if (b.action === 'premium') {
       const ref = db.collection('status').doc(uid); let until = 0;
