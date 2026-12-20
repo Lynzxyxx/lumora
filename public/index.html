@@ -235,12 +235,6 @@ body.noisl #island{display:none!important}
 .sbtn{flex:none;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:13px;color:inherit}
 .sbtn:active,.pbig:active{transform:scale(.97)}
 .steps{padding:12px 14px;font-size:12.5px;line-height:1.55;color:var(--dim)}.steps b{color:var(--ink)}.steps ol{margin:6px 0 0 18px}.steps li{margin-bottom:5px}
-.fq{border-bottom:1px solid var(--line)}.fq:last-child{border-bottom:0}
-.fq summary{list-style:none;padding:14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;cursor:pointer}
-.fq summary::-webkit-details-marker{display:none}
-.fq summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg);transition:transform .2s}
-.fq[open] summary::after{transform:rotate(-135deg)}
-.fq p{padding:0 14px 14px;color:var(--dim);font-size:13px;line-height:1.55}
 #cpF{display:none;margin-top:10px;padding:14px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid var(--line)}#cpF.on{display:block}
 #cpF input{width:100%;padding:13px 16px;margin-bottom:8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);outline:none;color:inherit}
 #cpG small{display:block;color:var(--dim);font-size:13px;margin-bottom:10px;line-height:1.45}
@@ -259,7 +253,6 @@ body.noisl #island{display:none!important}
 @keyframes islsheen{0%,70%{left:-60%}100%{left:130%}}
 #island>*{position:relative;z-index:1}
 #ia,.ib label{color:#d5dcec}
-#pmSteps li{margin-bottom:4px}
 
 /* ===== v2.0: mode tampilan + anggota sesi ===== */
 .vm{display:flex;gap:8px;margin:0 0 14px}
@@ -463,15 +456,9 @@ body.fs #pip .grip{display:none}
     <h5>IZIN PERANGKAT</h5>
     <div class="cd">
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span><div><b>Notifikasi</b><small id="pmN"></small></div><button class="sbtn" id="pmNb" data-a="notif">Minta izin</button></div>
-      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 17H7V6h10v12z"/></svg></span><div><b>Mode aplikasi</b><small id="pmApp"></small></div><button class="sbtn" data-a="guide">Panduan</button></div>
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><div><b>Penyimpanan</b><small id="pmS"></small></div><button class="sbtn" id="pmSb" data-a="stor">Izinkan</button></div>
-      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zM12 3 6 10h4v5h4v-5h4z"/></svg></span><div><b>Pasang aplikasi</b><small id="pmI"></small></div><button class="sbtn" id="pmIb" data-a="inst">Pasang</button></div>
-      <div id="pmSteps" class="steps" style="display:none"><b>Agar lagu bisa jalan di luar aplikasi:</b>
-        <ol><li>Cara paling mudah: pasang lewat Chrome (menu titik tiga, Tambahkan ke layar utama) atau buat APK dengan PWABuilder atau Bubblewrap. Keduanya memakai mesin Chrome, jadi izin notifikasi dan penyimpanan muncul seperti di Chrome.</li>
-        <li>Izinkan notifikasi untuk Lumora (tombol di atas, atau Pengaturan, Aplikasi, Lumora, Notifikasi).</li>
-        <li>Pengaturan, Aplikasi, Lumora, Baterai: pilih Tanpa batasan. Matikan penghemat baterai.</li>
-        <li>Di HP Oppo, Xiaomi, Vivo, atau Infinix, kunci Lumora di daftar aplikasi terbaru agar tidak dibersihkan sistem.</li>
-        <li>Lagu YouTube bisa berhenti sendiri saat aplikasi tidak terlihat. Itu aturan YouTube dan tidak bisa diubah lewat izin.</li></ol></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zM12 3 6 10h4v5h4v-5h4z"/></svg></span><div><b>Pasang aplikasi</b><small id="pmI"></small></div><button class="sbtn" id="pmIb" data-a="apk">Unduh</button></div>
+      <div class="sr" id="pmIslR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M7 9h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6zm1 2a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2z"/></svg></span><div><b>Dynamic Island</b><small id="pmIslT"></small></div><button class="sbtn" id="pmIslB" data-a="isl">Izinkan</button></div>
     </div>
 
     <h5>AKUN</h5>
@@ -480,17 +467,6 @@ body.fs #pip .grip{display:none}
       <div id="cpP"><input id="cp0" type="password" placeholder="Kata sandi lama" autocomplete="current-password"><input id="cp1" type="password" placeholder="Kata sandi baru (min. 6 karakter)" autocomplete="new-password"><input id="cp2" type="password" placeholder="Ulangi kata sandi baru" autocomplete="new-password"><button type="button" class="pbig" id="cpGo" data-a="pwgo">Simpan kata sandi</button></div>
       <div id="cpG"><small>Akun ini masuk dengan Google, jadi belum punya kata sandi. Kirim tautan ke emailmu untuk membuatnya.</small><button type="button" class="pbig" data-a="pwreset">Kirim tautan</button></div>
       <p id="cpE" role="alert"></p>
-    </div>
-
-    <h5>BANTUAN (FAQ)</h5>
-    <div class="cd">
-      <details class="fq"><summary>Kenapa lagu berhenti saat aplikasi ditutup?</summary><p>Lagu diputar lewat pemutar YouTube, yang berhenti sendiri saat aplikasi tidak terlihat. APK  juga tidak punya izin latar belakang. Ini batasan YouTube dan pembungkus APK, bukan bug.</p></details>
-      <details class="fq"><summary>Kenapa daftar lagu gagal dimuat?</summary><p>Kuota YouTube terbatas sekitar 100 pencarian per hari dan di-reset sekitar jam 15.00 WIB. Coba lagi nanti, atau hubungi developer lewat kontak di bawah.</p></details>
-      <details class="fq"><summary>Bagaimana cara memakai Dengar bersama?</summary><p>Masuk ke akun, buka Menu di bar bawah, pilih Dengar bersama, lalu Buat sesi baru dan bagikan kode 4 angkanya. Peserta bisa mengobrol dan mengirim foto, video, atau file. Teman bergabung dengan kode itu, atau dengan memasukkan ID Lumora milikmu saat kamu sedang punya sesi aktif.</p></details>
-      <details class="fq"><summary>Apakah obrolan dan file di sesi tersimpan?</summary><p>Sesi tetap ada sampai host membubarkannya, dan jumlah peserta tidak dibatasi. Saat host membubarkan sesi, seluruh obrolan dan file di dalamnya ikut terhapus. Ukuran file maksimal 15 MB.</p></details>
-      <details class="fq"><summary>Apa itu ID Lumora?</summary><p>Nomor 8 angka yang unik untuk setiap akun. Bagikan ke teman agar mereka bisa langsung bergabung ke sesi Dengar bersama-mu. ID tidak berubah.</p></details>
-      <details class="fq"><summary>Kenapa saya harus login ulang?</summary><p>Lumora menyimpan sesi login di perangkat dan di cookie selama 14 hari. Kalau tetap diminta login, kemungkinan data aplikasi dibersihkan sistem atau APK menghapusnya saat ditutup.</p></details>
-      <details class="fq"><summary>Bagaimana cara jadi Premium?</summary><p>Premium diberikan oleh developer. Hubungi lewat Instagram atau TikTok di bawah, sertakan ID Lumora kamu.</p></details>
     </div>
 
     <h5>INFORMASI DEV LUMORA</h5>
@@ -1064,7 +1040,6 @@ function paintSet(){
   const n='Notification' in window?Notification.permission:'none';
   $('#pmN').textContent={granted:'Diizinkan',denied:'Ditolak. Ubah lewat pengaturan situs di browser, atau Info aplikasi di perangkat.',default:'Belum diminta',none:'Tidak didukung di perangkat ini'}[n];
   $('#pmNb').style.display=n==='default'?'':'none';
-  $('#pmApp').textContent=(/; wv\)/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches)?'Berjalan sebagai aplikasi (WebView atau PWA)':'Berjalan di browser';
   const pt=prem?(until>=4e12?'Premium permanen':'Premium sampai '+fmtDT(until)):'Gratis, belum Premium';
   const nm=user?(user.displayName||user.email||'Akun Lumora'):'Tamu';
   $('#sNm').textContent=nm;$('#sAv').textContent=nm.trim().charAt(0).toUpperCase()||'L';
@@ -1081,7 +1056,7 @@ function paintSet(){
   }
   $('#sAcc').innerHTML=h;paintPid();
 }
-$('#hamb').onclick=()=>{$('#cpF').classList.remove('on');$('#cpE').textContent='';$('#pmSteps').style.display='none';paintSet();$('#set').showModal();ensurePid()};
+$('#hamb').onclick=()=>{$('#cpF').classList.remove('on');$('#cpE').textContent='';paintSet();$('#set').showModal();ensurePid()};
 $('#set').addEventListener('click',e=>{if(e.target===$('#set'))$('#set').close()});
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -1098,7 +1073,6 @@ document.addEventListener('click',async e=>{
   if(a==='bg'){bgOn=!bgOn;st.set('lm_bg',bgOn);paintSet();return toast(bgOn?'Mode latar belakang aktif':'Mode latar belakang mati')}
   if(a==='wake'){wakeOn=!wakeOn;st.set('lm_wake',wakeOn);if(wakeOn)lockWake();else releaseWake();return paintSet()}
   if(a==='notif'){try{await Notification.requestPermission()}catch{}return paintSet()}
-  if(a==='guide'){const p=$('#pmSteps');p.style.display=p.style.display==='none'?'block':'none';return}
   if(a==='clr'){let n=0;Object.keys(localStorage).filter(k=>k.startsWith('lm_q:')).forEach(k=>{localStorage.removeItem(k);n++});return toast(n?'Cache pencarian dihapus ('+n+')':'Tidak ada cache untuk dihapus')}
   if(a==='pw'){const on=$('#cpF').classList.toggle('on');$('#cpP').style.display=hasPw()?'':'none';$('#cpG').style.display=hasPw()?'none':'';$('#cpE').textContent='';if(on)$('#cpF').scrollIntoView({block:'nearest',behavior:'smooth'});return}
   if(a==='out'){$('#set').close();await signOutNow();return toast('Kamu sudah keluar')}
@@ -1269,24 +1243,33 @@ paintSet=function(){_paintSet();
 };
 
 /* izin perangkat dan pemasangan aplikasi (Chrome / PWA) */
-let inst=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;paintPerm()});
-addEventListener('appinstalled',()=>{inst=null;toast('Lumora terpasang');paintPerm()});
+const inApp=()=>!!window.LumoraAndroid;
 async function paintPerm(){
   const s=$('#pmS');if(!s)return;
   const ok=!!(navigator.storage&&navigator.storage.persist);let p=false;
   try{p=ok&&await navigator.storage.persisted()}catch{}
   s.textContent=!ok?'Tidak didukung di perangkat ini':p?'Aktif. Data aplikasi tidak dihapus otomatis oleh browser.':'Belum aktif. Izinkan agar data tidak dihapus otomatis.';
   $('#pmSb').style.display=!ok||p?'none':'';
-  const std=matchMedia('(display-mode: standalone)').matches;
-  $('#pmI').textContent=std?'Sudah berjalan sebagai aplikasi.':inst?'Pasang Lumora ke layar utama lewat Chrome.':'Di Chrome: menu titik tiga, lalu Tambahkan ke layar utama.';
-  $('#pmIb').style.display=inst&&!std?'':'none';
+  $('#pmI').textContent=inApp()?'Aplikasi Lumora sudah terpasang.':'Unduh aplikasi Lumora (APK) agar lagu bisa diputar di latar belakang.';
+  $('#pmIb').style.display=inApp()?'none':'';
+  const r=$('#pmIslR');
+  if(r){
+    const has=inApp()&&!!LumoraAndroid.hasOverlay;
+    r.style.display=has?'':'none';
+    if(has){
+      const on=LumoraAndroid.hasOverlay();
+      $('#pmIslT').textContent=on?'Aktif. Pemutar muncul di atas layar saat Lumora di latar belakang.':'Izinkan "Tampil di atas aplikasi lain" agar pemutar muncul di atas layar.';
+      $('#pmIslB').style.display=on?'none':'';
+    }
+  }
 }
+setInterval(()=>{if(inApp()&&$('#set')&&$('#set').open)paintPerm()},1500);
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='tg'){$('#set').close();tgOpen()}
   else if(a==='stor'){try{const ok=await navigator.storage.persist();toast(ok?'Penyimpanan permanen aktif':'Browser belum memberi izin. Pasang Lumora ke layar utama lalu coba lagi.')}catch{}paintPerm()}
-  else if(a==='inst'&&inst){inst.prompt();try{await inst.userChoice}catch{}inst=null;paintPerm()}
+  else if(a==='apk'){const l=document.createElement('a');l.href='Lumora.apk';l.download='Lumora.apk';document.body.appendChild(l);l.click();l.remove();toast('Mengunduh Lumora.apk. Buka file itu untuk memasang.')}
+  else if(a==='isl'&&inApp()){try{LumoraAndroid.openOverlaySettings()}catch{}}
 });
 async function askPerms(){
   if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}
