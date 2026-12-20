@@ -634,6 +634,18 @@ function play(){
 const step=d=>{if(queue.length){idx=(idx+d+queue.length)%queue.length;play()}};
 const tog=()=>{if(!(ready&&cur()))return;if(yt.getPlayerState()===1){want=false;yt.pauseVideo()}else{want=true;yt.playVideo()}};
 if('mediaSession' in navigator){[['play',tog],['pause',tog],['nexttrack',()=>step(1)],['previoustrack',()=>step(-1)],['stop',()=>closeSong()],['seekto',d=>{if(ready&&d.seekTime!=null)yt.seekTo(d.seekTime,true)}]].forEach(([a,f])=>{try{navigator.mediaSession.setActionHandler(a,f)}catch{}})}
+/* jembatan ke aplikasi Android: notifikasi media (diabaikan di browser biasa) */
+window.lumoraCmd=(c,v)=>{try{
+  const pl=ready&&yt&&yt.getPlayerState()===1;
+  if(c==='play'){if(!pl)tog()}else if(c==='pause'){if(pl)tog()}
+  else if(c==='next')step(1);else if(c==='prev')step(-1);
+  else if(c==='seek'&&ready)yt.seekTo(+v,true);
+}catch{}};
+setInterval(()=>{const A=window.LumoraAndroid;if(!A)return;
+  try{const it=cur();
+    if(!it||!ready){A.update('');return}
+    A.update(JSON.stringify({t:it.title,a:it.artist,i:it.thumb,p:yt.getPlayerState()===1,pos:yt.getCurrentTime(),d:yt.getDuration()}));
+  }catch{}},1000);
 (()=>{ // pemutar bisa digeser lewat pegangan di atasnya
   const p=$('#pip'),g=p.querySelector('.grip');let sx,sy,ox,oy,on=false;
   g.addEventListener('pointerdown',e=>{if(e.target.closest('.pbtn'))return;on=true;g.setPointerCapture(e.pointerId);const r=p.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top});
