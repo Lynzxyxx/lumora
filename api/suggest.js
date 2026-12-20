@@ -8,6 +8,6 @@ module.exports = async (req, res) => {
     const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' } });
     const j = JSON.parse(new TextDecoder('utf-8').decode(await r.arrayBuffer()));
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
-    res.status(200).json((Array.isArray(j[1]) ? j[1] : []).filter(x => typeof x === 'string').slice(0, 8));
+    res.status(200).json((Array.isArray(j[1]) ? j[1] : []).filter(x => typeof x === 'string').slice(0, 12));
   } catch (e) { res.status(200).json([]); }
 };

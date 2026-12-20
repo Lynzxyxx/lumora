@@ -390,7 +390,7 @@ body.fs #pip .grip{display:none}
 <nav class="glass">
   <button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Beranda</button>
   <button data-t="cari"><svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104 10.5l5 5 1.5-1.5-5-5A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>Cari</button>
-<button data-t="pus"><svg viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>Pustaka</button>
+  <button data-t="pus"><svg viewBox="0 0 24 24"><path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z"/></svg>Pustaka</button>
   <button id="hamb" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zM4 11h16v2H4zM4 16h16v2H4z"/></svg>Menu</button>
 </nav>
 
@@ -523,7 +523,7 @@ let likes=st.get('lm_likes',[]),recent=st.get('lm_recent',[]),lyrOn=st.get('lm_l
 let lists={cari:[],riwayat:recent,suka:likes,mix:[]},queue=[],idx=-1,yt=null,ready=false,lines=[],tab='home',seg='suka',drag=false,user=null,fb=null,mode='in';
 const cur=()=>queue[idx],liked=id=>likes.some(x=>x.id===id);
 const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
-const ROWS=[['Hits Indonesia','lagu hits indonesia terbaru'],['Santai','lagu santai indonesia'],['Galau','lagu galau indonesia']];
+const ROWS=[['Hits Indonesia','lagu hits indonesia terbaru lirik lagu'],['Santai','lagu santai indonesia lirik lagu'],['Galau','lagu galau indonesia lirik lagu']];
 const SUG=['lagu santai','lagu semangat','akustik','dangdut','pop indonesia','lo-fi'];
 let prem=false,until=0,noRv=0;const canLyr=()=>!LC.gate||prem;
 
@@ -554,9 +554,9 @@ async function getJSON(path){
   throw Error('tidak bisa menjangkau server pencarian ('+(last&&last.message)+'). Cek koneksi, lalu buka /api/health di alamat situsmu')
 }
 async function search(q){
-  const ck='lm_q:'+q.toLowerCase(),c=st.get(ck);
+  const ck='lm_q2:'+q.toLowerCase(),c=st.get(ck);
   if(c&&Date.now()-c.t<864e5)return c.v;
-  const v=await getJSON('/api/search?q='+encodeURIComponent(q));
+  const v=await getJSON('/api/search?v=2&q='+encodeURIComponent(q));
   if(v.error)throw Error(v.error);
   if(v.length)st.set(ck,{t:Date.now(),v});return v;
 }
@@ -1324,7 +1324,7 @@ document.addEventListener('click',e=>{
     const lv=v.toLowerCase(),seen=new Set([lv]),it=[];
     arr.forEach(t=>{const k=String(t).trim();if(k&&!seen.has(k.toLowerCase())){seen.add(k.toLowerCase());it.push(k)}});
     if(!it.length)return hide();
-    box.innerHTML=it.slice(0,7).map(t=>{const p=t.toLowerCase().startsWith(lv);
+    box.innerHTML=it.slice(0,10).map(t=>{const p=t.toLowerCase().startsWith(lv);
       return `<button type="button" data-s="${esc(t)}"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><span>${p?`${esc(t.slice(0,v.length))}<b>${esc(t.slice(v.length))}</b>`:esc(t)}</span></button>`}).join('');
     box.classList.add('show');
   }

@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
     return (await fetch(u)).json();
   };
   try {
-    const j = await call('search', { part: 'snippet', type: 'video', maxResults: 25, q, regionCode: 'ID', relevanceLanguage: 'id', videoEmbeddable: 'true', safeSearch: 'moderate' });
+    const j = await call('search', { part: 'snippet', type: 'video', maxResults: 50, q, regionCode: 'ID', relevanceLanguage: 'id', videoEmbeddable: 'true', safeSearch: 'moderate' });
     if (j.error) {
       const quota = j.error.errors && j.error.errors[0].reason === 'quotaExceeded';
       return res.status(quota ? 429 : 502).json({ error: quota ? 'KUOTA' : j.error.message });
@@ -25,10 +25,10 @@ module.exports = async (req, res) => {
       const d = await call('videos', { part: 'contentDetails,snippet,status', id: items.map(i => i.id.videoId).join(',') });
       (d.items || []).forEach(v => { meta[v.id] = { sec: secs(v.contentDetails.duration), cat: v.snippet.categoryId, ok: !v.status || v.status.embeddable !== false }; });
     } catch (e) {}
-    const out = items.filter(i => { const m = meta[i.id.videoId]; return !m || (m.ok && m.sec >= 45 && m.sec <= 900); })
+    const out = items.filter(i => { const m = meta[i.id.videoId]; return !m || (m.ok && m.sec >= 45 && m.sec <= 1800); })
       .map(i => ({ id: i.id.videoId, title: dec(i.snippet.title), artist: dec(i.snippet.channelTitle).replace(/ - Topic$/, ''), thumb: (i.snippet.thumbnails.high || i.snippet.thumbnails.default).url, m: (meta[i.id.videoId] || {}).cat === '10' ? 0 : 1 }));
     out.sort((a, b) => a.m - b.m);
     if (out.length) res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
-    res.status(200).json(out.slice(0, 20).map(({ m, ...x }) => x));
+    res.status(200).json(out.slice(0, 40).map(({ m, ...x }) => x));
   } catch (err) { res.status(502).json({ error: 'Gagal menghubungi YouTube' }); }
 };
