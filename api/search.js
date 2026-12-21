@@ -3,22 +3,14 @@
 // durasi disaring (bukan Shorts, bukan kompilasi berjam-jam), kategori Musik diurutkan paling atas.
 const dec = s => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const secs = d => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d || ''); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
+const { yt, rateLimited } = require('./_yt');
 module.exports = async (req, res) => {
   const q = String(req.query.q || '').slice(0, 100).trim();
   if (!q) return res.status(400).json({ error: 'Kata kunci kosong' });
-  const key = process.env.YT_API_KEY || process.env.YOUTUBE_API_KEY;
-  if (!key) return res.status(500).json({ error: 'YT_API_KEY belum dikonfigurasi' });
-  const call = async (path, o) => {
-    const u = new URL('https://www.googleapis.com/youtube/v3/' + path);
-    Object.entries({ ...o, key }).forEach(([k, v]) => u.searchParams.set(k, v));
-    return (await fetch(u)).json();
-  };
+  if (rateLimited(req)) return res.status(429).json({ error: 'Terlalu banyak pencarian, coba lagi sebentar' });
+  const call = yt;
   try {
     const j = await call('search', { part: 'snippet', type: 'video', maxResults: 50, q, regionCode: 'ID', relevanceLanguage: 'id', videoEmbeddable: 'true', safeSearch: 'moderate' });
-    if (j.error) {
-      const quota = j.error.errors && j.error.errors[0].reason === 'quotaExceeded';
-      return res.status(quota ? 429 : 502).json({ error: quota ? 'KUOTA' : j.error.message });
-    }
     const items = (j.items || []).filter(i => i.id && i.id.videoId);
     let meta = {};
     try {
@@ -30,5 +22,10 @@ module.exports = async (req, res) => {
     out.sort((a, b) => a.m - b.m);
     if (out.length) res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
     res.status(200).json(out.slice(0, 40).map(({ m, ...x }) => x));
-  } catch (err) { res.status(502).json({ error: 'Gagal menghubungi YouTube' }); }
+  } catch (err) {
+    const k = err && err.kind;
+    if (k === 'nokey') return res.status(500).json({ error: 'YT_API_KEY belum dikonfigurasi' });
+    if (k === 'quota') return res.status(429).json({ error: 'KUOTA' });
+    res.status(502).json({ error: 'Gagal menghubungi YouTube' });
+  }
 };
