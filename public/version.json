@@ -2,5 +2,5 @@
  "versionCode": 8,
  "versionName": "1.8",
  "apk": "/Lumora.apk",
- "notes": "Isi versionCode sama dengan versionCode APK yang kamu unggah ke public/Lumora.apk (lihat app/build.gradle). Selama 0, aplikasi tidak menawarkan pembaruan."
+ "notes": "Pembaruan aplikasi lumora tentang fitur tambahan search lagu dengan suara."
 }
