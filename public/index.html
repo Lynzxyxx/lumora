@@ -463,6 +463,7 @@ body.fs #pip .grip{display:none}
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><div><b>Penyimpanan</b><small id="pmS"></small></div><button class="sbtn" id="pmSb" data-a="stor">Izinkan</button></div>
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zM12 3 6 10h4v5h4v-5h4z"/></svg></span><div><b>Pasang aplikasi</b><small id="pmI"></small></div><button class="sbtn" id="pmIb" data-a="apk">Unduh</button></div>
       <div class="sr" id="pmIslR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M7 9h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6zm1 2a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2z"/></svg></span><div><b>Dynamic Island</b><small id="pmIslT"></small></div><button class="sbtn" id="pmIslB" data-a="isl">Izinkan</button></div>
+      <div class="sr" id="pmWakeR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></span><div><b>Panggil dengan suara</b><small id="pmWakeT"></small></div><button class="sbtn" id="pmWakeB" data-a="wake">Aktifkan</button></div>
     </div>
 
     <h5>AKUN</h5>
@@ -648,7 +649,7 @@ setInterval(()=>{const A=window.LumoraAndroid;if(!A)return;
 /* ---------- perintah suara (tombol mic di aplikasi Android; pengenal suara & TTS ada di sisi Android) ---------- */
 const VOICE={
   aksi:{
-    putar:['putar','puterin','puterkan','puter','memutar','mainin','mainkan','main','play','setel','setelin','setelkan','nyalain','nyalakan','dengerin','denger','dengar'],
+    putar:['putar','putarin','puterin','puterkan','putarkan','puter','memutar','memutarkan','mutar','mutarin','mutarkan','muter','muterin','muterkan','mainin','mainkan','memainkan','main','play','playin','setel','setelin','setelkan','menyetel','nyalain','nyalakan','menyalakan','dengerin','denger','dengar','mendengar','mendengarkan','pasang','pasangin','pasangkan','cariin','carikan','cari'],
     jeda:['jeda','pause','berhenti','stop','diam','matiin','matikan'],
     lanjut:['lanjut','lanjutkan','terusin','teruskan','resume'],
     next:['next','berikutnya','selanjutnya','lewati','skip','ganti'],
@@ -662,7 +663,7 @@ const VOICE={
     akustik:{kata:['akustik','gitar','unplugged'],q:'lagu akustik indonesia lirik',nama:'akustik'},
     dangdut:{kata:['dangdut','koplo'],q:'lagu dangdut terbaru lirik',nama:'dangdut'}
   },
-  isi:['lagu','lagunya','musik','dong','donk','ya','yang','tolong','aku','saya','buat','untuk','yg','nih','deh','sih','lah','kak','lumora','hai','halo','bisa','mau','kamu','sebuah','dengan','please','plis','coba']
+  isi:['lagu','lagunya','musik','dong','donk','ya','yang','tolong','aku','saya','buat','untuk','yg','nih','deh','sih','lah','kak','lumora','hai','halo','bisa','mau','kamu','sebuah','dengan','please','plis','coba','aja','saja','dulu','sekarang','banget','gitu','kayak','seperti','sama','pake','pakai','di','ke','dari','itu','ini','nya','buatku','kasih']
 };
 const vnorm=t=>' '+String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
 const vhas=(s,list)=>list.some(k=>s.includes(' '+k+' '));
@@ -684,14 +685,15 @@ function lumoraVoice(text){
   if(vhas(s,A.jeda))return need()||(playing&&tog(),{say:'Dijeda',listen:false});
   if(vhas(s,A.lanjut))return need()||(!playing&&tog(),{say:'Dilanjutkan',listen:false});
   const verb=vhas(s,A.putar);
-  for(const [k,m] of Object.entries(VOICE.suasana)){
-    if(vhas(s,m.kata)){playPlaylist(k);return{say:'Oke, memutar lagu '+m.nama,listen:false}}
+  const skip=new Set([].concat(A.putar.flatMap(k=>k.split(' ')),VOICE.isi));
+  const words=s.trim().split(' ').filter(w=>w&&!skip.has(w));
+  const hit=Object.entries(VOICE.suasana).find(([k,m])=>vhas(s,m.kata));
+  const moodWords=new Set(hit?hit[1].kata.flatMap(k=>k.split(' ')):[]);
+  const rest=words.filter(w=>!moodWords.has(w));          // kata di luar kata suasana
+  if(rest.length&&(verb||rest.length>=2)){                 // judul/artis/kata kunci bebas: cari apa adanya
+    const q=words.join(' ');playQuery(q+' lagu');return{say:'Oke, memutar '+q,listen:false};
   }
-  if(verb){
-    const skip=new Set([].concat(A.putar,VOICE.isi));
-    const rest=s.trim().split(' ').filter(w=>w&&!skip.has(w));
-    if(rest.length){const q=rest.join(' ');playQuery(q+' lagu');return{say:'Oke, memutar '+q,listen:false}}
-  }
+  if(hit){playPlaylist(hit[0]);return{say:'Oke, memutar lagu '+hit[1].nama,listen:false}}
   return ASK;
 }
 if(window.LumoraAndroid&&typeof LumoraAndroid.startVoice==='function'){
@@ -1339,14 +1341,24 @@ async function paintPerm(){
       $('#pmIslB').style.display=on?'none':'';
     }
   }
+  if(typeof wakeUI==='function')wakeUI();
 }
-setInterval(()=>{if(inApp()&&$('#set')&&$('#set').open)paintPerm()},1500);
+const wakeUI=()=>{
+  const r=$('#pmWakeR');if(!r)return;
+  const has=inApp()&&typeof LumoraAndroid.wakeOn==='function';
+  r.style.display=has?'':'none';if(!has)return;
+  const on=LumoraAndroid.wakeOn();
+  $('#pmWakeT').textContent=on?('Hai Lumora: '+LumoraAndroid.wakeStatus()):'Mati. Aktifkan agar bisa memanggil "Hai Lumora" saat layar mati atau menyala. Atur baterai Lumora ke Tanpa batasan.';
+  $('#pmWakeB').textContent=on?'Matikan':'Aktifkan';
+};
+setInterval(()=>{if(inApp()&&$('#set')&&$('#set').open){paintPerm();wakeUI()}},1500);
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='tg'){$('#set').close();tgOpen()}
   else if(a==='stor'){try{const ok=await navigator.storage.persist();toast(ok?'Penyimpanan permanen aktif':'Browser belum memberi izin. Pasang Lumora ke layar utama lalu coba lagi.')}catch{}paintPerm()}
   else if(a==='apk'){location.href='aplikasi'}
   else if(a==='isl'&&inApp()){try{LumoraAndroid.openOverlaySettings()}catch{}}
+  else if(a==='wake'&&inApp()){try{LumoraAndroid.setWake(!LumoraAndroid.wakeOn());setTimeout(wakeUI,700)}catch{}}
 });
 async function askPerms(){
   if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}

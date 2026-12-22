@@ -1,1 +1,6 @@
-{"versionCode":7,"versionName":"1.6","apk":"/Lumora.apk","notes":"Perintah suara dan pembaruan di dalam aplikasi"}
+{
+ "versionCode": 0,
+ "versionName": "",
+ "apk": "/Lumora.apk",
+ "notes": "Isi versionCode sama dengan versionCode APK yang kamu unggah ke public/Lumora.apk (lihat app/build.gradle). Selama 0, aplikasi tidak menawarkan pembaruan."
+}
