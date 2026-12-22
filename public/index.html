@@ -322,6 +322,7 @@ body.fs #pip .grip{display:none}
 /* video disembunyikan: elemen pemutar tetap ada di halaman (tidak terlihat dan tidak bisa disentuh) supaya lagu tetap berjalan */
 #pip,#pip.show,#pip.min,#pip.peek,body.fs #pip,body.fs #pip.min,body.fs #pip.peek{opacity:0!important;pointer-events:none!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;transform:none!important;transition:none!important;width:200px!important;height:224px!important;box-shadow:none!important}
 #bub{display:none!important}
+.micb{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;padding:0;flex:none}.micb svg{width:21px;height:21px;fill:currentColor}.micb[hidden]{display:none}.micb:active{transform:scale(.92)}
 </style>
 </head>
 <body>
@@ -354,7 +355,7 @@ body.fs #pip .grip{display:none}
 
 <header>
   <div class="hl"><img class="mk" src="icon-192.png" alt=""><h1 id="ttl">Lumora</h1></div>
-  
+  <button id="micbtn" class="micb" aria-label="Perintah suara" hidden><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></button>
 </header>
 
 <main>
@@ -643,6 +644,59 @@ setInterval(()=>{const A=window.LumoraAndroid;if(!A)return;
     if(!it||!ready){A.update('');return}
     A.update(JSON.stringify({t:it.title,a:it.artist,i:it.thumb,p:yt.getPlayerState()===1,pos:(rsm&&rsm.id===it.id)?rsm.pos:yt.getCurrentTime(),d:yt.getDuration()||(rsm?rsm.dur:0)}));
   }catch{}},1000);
+
+/* ---------- perintah suara (tombol mic di aplikasi Android; pengenal suara & TTS ada di sisi Android) ---------- */
+const VOICE={
+  aksi:{
+    putar:['putar','puterin','puterkan','puter','memutar','mainin','mainkan','main','play','setel','setelin','setelkan','nyalain','nyalakan','dengerin','denger','dengar'],
+    jeda:['jeda','pause','berhenti','stop','diam','matiin','matikan'],
+    lanjut:['lanjut','lanjutkan','terusin','teruskan','resume'],
+    next:['next','berikutnya','selanjutnya','lewati','skip','ganti'],
+    prev:['sebelumnya','previous','mundur']
+  },
+  suasana:{
+    santai:{kata:['santai','chill','tenang','rileks','relax','kalem','tidur','adem','buat tidur'],q:'lagu santai indonesia lirik lagu',nama:'santai'},
+    galau:{kata:['galau','sedih','patah hati','putus cinta','nangis','baper','kangen','sendu','mellow','melow'],q:'lagu galau indonesia lirik lagu',nama:'galau'},
+    semangat:{kata:['semangat','bersemangat','energik','olahraga','workout','gym','joget','lari','pagi','gembira','happy'],q:'lagu semangat indonesia lirik lagu',nama:'semangat'},
+    hits:{kata:['hits','hit','populer','viral','terbaru','tiktok','trending'],q:'lagu hits indonesia terbaru lirik lagu',nama:'hits terbaru'},
+    akustik:{kata:['akustik','gitar','unplugged'],q:'lagu akustik indonesia lirik',nama:'akustik'},
+    dangdut:{kata:['dangdut','koplo'],q:'lagu dangdut terbaru lirik',nama:'dangdut'}
+  },
+  isi:['lagu','lagunya','musik','dong','donk','ya','yang','tolong','aku','saya','buat','untuk','yg','nih','deh','sih','lah','kak','lumora','hai','halo','bisa','mau','kamu','sebuah','dengan','please','plis','coba']
+};
+const vnorm=t=>' '+String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+const vhas=(s,list)=>list.some(k=>s.includes(' '+k+' '));
+async function playQuery(q){
+  try{
+    const r=await search(q);if(!r.length)throw Error('kosong');
+    queue=r.slice().sort(()=>Math.random()-.5);idx=0;play();
+  }catch(e){toast(e.message==='KUOTA'?'Kuota pencarian hari ini habis':'Lagu belum bisa dimuat')}
+}
+function playPlaylist(nama){const m=VOICE.suasana[nama];if(!m)return false;playQuery(m.q);return true}
+const ASK={say:'Maaf, maksud kamu lagu yang kayak gimana? Santai, galau, atau semangat?',listen:true};
+// Dipanggil dari aplikasi Android dengan teks hasil pengenal suara. Mengembalikan {say, listen} secara langsung.
+function lumoraVoice(text){
+  if(!window.LumoraAndroid)return null;   // khusus aplikasi Android
+  const s=vnorm(text),A=VOICE.aksi,playing=document.body.classList.contains('playing');
+  const need=()=>cur()?null:{say:'Belum ada lagu yang sedang diputar.',listen:false};
+  if(vhas(s,A.next))return need()||(step(1),{say:'Lagu berikutnya',listen:false});
+  if(vhas(s,A.prev))return need()||(step(-1),{say:'Lagu sebelumnya',listen:false});
+  if(vhas(s,A.jeda))return need()||(playing&&tog(),{say:'Dijeda',listen:false});
+  if(vhas(s,A.lanjut))return need()||(!playing&&tog(),{say:'Dilanjutkan',listen:false});
+  const verb=vhas(s,A.putar);
+  for(const [k,m] of Object.entries(VOICE.suasana)){
+    if(vhas(s,m.kata)){playPlaylist(k);return{say:'Oke, memutar lagu '+m.nama,listen:false}}
+  }
+  if(verb){
+    const skip=new Set([].concat(A.putar,VOICE.isi));
+    const rest=s.trim().split(' ').filter(w=>w&&!skip.has(w));
+    if(rest.length){const q=rest.join(' ');playQuery(q+' lagu');return{say:'Oke, memutar '+q,listen:false}}
+  }
+  return ASK;
+}
+if(window.LumoraAndroid&&typeof LumoraAndroid.startVoice==='function'){
+  $('#micbtn').hidden=false;$('#micbtn').onclick=()=>LumoraAndroid.startVoice();
+}
 (()=>{ // pemutar bisa digeser lewat pegangan di atasnya
   const p=$('#pip'),g=p.querySelector('.grip');let sx,sy,ox,oy,on=false;
   g.addEventListener('pointerdown',e=>{if(e.target.closest('.pbtn'))return;on=true;g.setPointerCapture(e.pointerId);const r=p.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top});
@@ -1291,7 +1345,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='tg'){$('#set').close();tgOpen()}
   else if(a==='stor'){try{const ok=await navigator.storage.persist();toast(ok?'Penyimpanan permanen aktif':'Browser belum memberi izin. Pasang Lumora ke layar utama lalu coba lagi.')}catch{}paintPerm()}
-  else if(a==='apk'){const l=document.createElement('a');l.href='Lumora.apk';l.download='Lumora.apk';document.body.appendChild(l);l.click();l.remove();toast('Mengunduh Lumora.apk. Buka file itu untuk memasang.')}
+  else if(a==='apk'){location.href='aplikasi'}
   else if(a==='isl'&&inApp()){try{LumoraAndroid.openOverlaySettings()}catch{}}
 });
 async function askPerms(){

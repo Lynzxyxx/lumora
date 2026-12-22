@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unduh Lumora untuk Android</title>
+<meta name="description" content="Pasang aplikasi Lumora untuk Android: musik tetap diputar di latar belakang, Dynamic Island, notifikasi, dan perintah suara.">
+<meta name="theme-color" content="#05060b">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#05060b;--card:#10121c;--line:#232638;--ink:#f1f2f8;--dim:#9aa0b8;--acc:#8b7bff;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 80% -10%,#2a1f55 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,Roboto,sans-serif;padding:28px 18px 40px}
+main{max-width:520px;margin:0 auto}
+.hero{text-align:center}
+.hero img{width:92px;height:92px;border-radius:24px;box-shadow:0 12px 40px rgba(139,123,255,.35)}
+h1{font-size:26px;margin:16px 0 6px}
+.sub{color:var(--dim);margin:0 0 22px}
+.btn{display:block;width:100%;padding:16px;border-radius:16px;border:0;background:linear-gradient(90deg,#4fc3f7,#8b7bff,#c06cff);color:#0b0b14;font-weight:700;font-size:17px;text-align:center;text-decoration:none}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.meta{margin:10px 0 0;color:var(--dim);font-size:13px;text-align:center;min-height:20px}
+.note{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:#17142d;border:1px solid #38336a;font-size:14px;display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px}
+.card h2{font-size:16px;margin:0 0 10px}
+ol,ul{margin:0;padding-left:20px}li{margin:8px 0}
+.feat li{margin:6px 0}
+small{color:var(--dim)}
+a{color:var(--acc)}
+.back{display:block;text-align:center;margin-top:26px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="icon-192.png" alt="Lumora">
+    <h1>Lumora untuk Android</h1>
+    <p class="sub">Pemutar musik dengan musik yang tetap jalan di latar belakang.</p>
+  </div>
+
+  <a id="dl" class="btn" href="Lumora.apk" download="Lumora.apk">Unduh APK</a>
+  <p class="meta" id="meta"></p>
+  <div class="note" id="note"></div>
+
+  <div class="card">
+    <h2>Cara memasang</h2>
+    <ol>
+      <li>Ketuk <b>Unduh APK</b>. Kalau Chrome menampilkan peringatan "file ini bisa berbahaya", itu wajar untuk aplikasi di luar Play Store. Pilih <b>Tetap unduh</b>.</li>
+      <li>Buka file <b>Lumora.apk</b> dari notifikasi unduhan atau aplikasi File.</li>
+      <li>Kalau diminta, aktifkan <b>Izinkan dari sumber ini</b> untuk Chrome (atau aplikasi File), lalu kembali dan ketuk <b>Pasang</b>.</li>
+      <li>Buka Lumora dan izinkan notifikasi saat diminta.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Yang kamu dapat di aplikasi</h2>
+    <ul class="feat">
+      <li>Musik tetap diputar saat layar mati atau aplikasi ditutup ke latar belakang.</li>
+      <li>Kontrol lagu di notifikasi dan Dynamic Island di atas layar.</li>
+      <li>Perintah suara: ketuk mic lalu ucapkan, misalnya "puterin yang santai".</li>
+      <li>Pengumuman dari Lumora lewat notifikasi.</li>
+    </ul>
+    <p><small>Pembaruan berikutnya muncul otomatis di dalam aplikasi: cukup ketuk <b>Perbarui</b>.</small></p>
+  </div>
+
+  <a class="back" href="/">Buka Lumora di browser</a>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const note=t=>{$('note').textContent=t;$('note').style.display='block'};
+const ua=navigator.userAgent;
+if(window.LumoraAndroid){
+  $('dl').setAttribute('aria-disabled','true');$('dl').textContent='Sudah terpasang';
+  note('Kamu sudah memakai aplikasi Lumora. Pembaruan muncul otomatis di dalam aplikasi.');
+}else if(!/Android/i.test(ua)){
+  $('dl').setAttribute('aria-disabled','true');$('dl').textContent='Hanya untuk Android';
+  note('Aplikasi ini hanya untuk HP Android. Buka halaman ini dari HP Android untuk mengunduhnya.');
+}
+// versi dan ukuran
+(async()=>{
+  const bits=[];
+  try{const v=await (await fetch('version.json',{cache:'no-store'})).json();if(v.versionName)bits.push('Versi '+v.versionName)}catch{}
+  try{const r=await fetch('Lumora.apk',{method:'HEAD',cache:'no-store'});const n=+r.headers.get('content-length');if(n)bits.push((n/1048576).toFixed(1)+' MB')}catch{}
+  $('meta').textContent=bits.join(' · ');
+})();
+</script>
+</body>
+</html>
