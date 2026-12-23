@@ -464,6 +464,7 @@ body.fs #pip .grip{display:none}
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zM12 3 6 10h4v5h4v-5h4z"/></svg></span><div><b>Pasang aplikasi</b><small id="pmI"></small></div><button class="sbtn" id="pmIb" data-a="apk">Unduh</button></div>
       <div class="sr" id="pmIslR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M7 9h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6zm1 2a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2z"/></svg></span><div><b>Dynamic Island</b><small id="pmIslT"></small></div><button class="sbtn" id="pmIslB" data-a="isl">Izinkan</button></div>
       <div class="sr" id="pmWakeR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></span><div><b>Panggil dengan suara</b><small id="pmWakeT"></small></div><button class="sbtn" id="pmWakeB" data-a="wake">Aktifkan</button></div>
+      <div class="sr" id="pmWakeTR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div><b>Uji wajah Lumora</b><small>Memunculkan wajah dan sapaan tanpa menunggu "Hai Lumora".</small></div><button class="sbtn" data-a="waketest">Uji</button></div>
     </div>
 
     <h5>AKUN</h5>
@@ -1346,7 +1347,9 @@ async function paintPerm(){
 const wakeUI=()=>{
   const r=$('#pmWakeR');if(!r)return;
   const has=inApp()&&typeof LumoraAndroid.wakeOn==='function';
-  r.style.display=has?'':'none';if(!has)return;
+  r.style.display=has?'':'none';
+  const tr=$('#pmWakeTR');if(tr)tr.style.display=(has&&typeof LumoraAndroid.testWake==='function')?'':'none';
+  if(!has)return;
   const on=LumoraAndroid.wakeOn();
   $('#pmWakeT').textContent=on?('Hai Lumora: '+LumoraAndroid.wakeStatus()):'Mati. Aktifkan agar bisa memanggil "Hai Lumora" saat layar mati atau menyala. Atur baterai Lumora ke Tanpa batasan.';
   $('#pmWakeB').textContent=on?'Matikan':'Aktifkan';
@@ -1358,6 +1361,7 @@ document.addEventListener('click',async e=>{
   else if(a==='stor'){try{const ok=await navigator.storage.persist();toast(ok?'Penyimpanan permanen aktif':'Browser belum memberi izin. Pasang Lumora ke layar utama lalu coba lagi.')}catch{}paintPerm()}
   else if(a==='apk'){location.href='aplikasi'}
   else if(a==='isl'&&inApp()){try{LumoraAndroid.openOverlaySettings()}catch{}}
+  else if(a==='waketest'&&inApp()){try{LumoraAndroid.testWake()}catch{}}
   else if(a==='wake'&&inApp()){try{LumoraAndroid.setWake(!LumoraAndroid.wakeOn());setTimeout(wakeUI,700)}catch{}}
 });
 async function askPerms(){
