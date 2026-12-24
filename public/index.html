@@ -323,6 +323,10 @@ body.fs #pip .grip{display:none}
 #pip,#pip.show,#pip.min,#pip.peek,body.fs #pip,body.fs #pip.min,body.fs #pip.peek{opacity:0!important;pointer-events:none!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;transform:none!important;transition:none!important;width:200px!important;height:224px!important;box-shadow:none!important}
 #bub{display:none!important}
 .micb{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;padding:0;flex:none}.micb svg{width:21px;height:21px;fill:currentColor}.micb[hidden]{display:none}.micb:active{transform:scale(.92)}
+#island{display:none!important}
+.ssel{background:#1b1e30;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;max-width:46%}
+.tpl{padding:13px 16px;border-top:1px solid var(--line)}.tpl b{display:block;font-size:15px}.tpl small{display:block;color:var(--dim);margin:2px 0 8px;font-size:12.5px}
+.ch{display:inline-block;margin:3px 5px 3px 0;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.09);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -452,9 +456,9 @@ body.fs #pip .grip{display:none}
 
     <h5>PEMUTAR</h5>
     <div class="cd">
-      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M7 9h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6z"/></svg></span><div><b>Dynamic Island</b><small>Info lagu di atas layar. Saat dinyalakan, perangkat meminta izin notifikasi.</small></div><button class="sw" data-a="isl" id="sIsl" role="switch" aria-checked="false" aria-label="Dynamic Island"></button></div>
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></span><div><b>Putar di latar belakang</b><small>Mencoba melanjutkan lagu saat aplikasi ditutup. Sistem bisa saja menghentikannya.</small></div><button class="sw" data-a="bg" id="sBg" role="switch" aria-checked="false" aria-label="Putar di latar belakang"></button></div>
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 2v12a6 6 0 0 1 0-12z"/></svg></span><div><b>Layar tetap menyala</b><small>Menahan layar hidup saat lagu diputar, hanya saat aplikasi terbuka.</small></div><button class="sw" data-a="wake" id="sWake" role="switch" aria-checked="false" aria-label="Layar tetap menyala"></button></div>
+      <div class="sr" id="nIslR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M7 9h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6zm1 2a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2z"/></svg></span><div><b>Dynamic Island</b><small id="nIslT"></small></div><button class="sw" data-a="nisl" id="sNIsl" role="switch" aria-checked="false" aria-label="Dynamic Island"></button></div>
     </div>
 
     <h5>IZIN PERANGKAT</h5>
@@ -462,9 +466,15 @@ body.fs #pip .grip{display:none}
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span><div><b>Notifikasi</b><small id="pmN"></small></div><button class="sbtn" id="pmNb" data-a="notif">Minta izin</button></div>
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><div><b>Penyimpanan</b><small id="pmS"></small></div><button class="sbtn" id="pmSb" data-a="stor">Izinkan</button></div>
       <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5zM12 3 6 10h4v5h4v-5h4z"/></svg></span><div><b>Pasang aplikasi</b><small id="pmI"></small></div><button class="sbtn" id="pmIb" data-a="apk">Unduh</button></div>
-      <div class="sr" id="pmIslR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M7 9h10a3 3 0 0 1 0 6H7a3 3 0 0 1 0-6zm1 2a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2z"/></svg></span><div><b>Dynamic Island</b><small id="pmIslT"></small></div><button class="sbtn" id="pmIslB" data-a="isl">Izinkan</button></div>
-      <div class="sr" id="pmWakeR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></span><div><b>Panggil dengan suara</b><small id="pmWakeT"></small></div><button class="sbtn" id="pmWakeB" data-a="wake">Aktifkan</button></div>
-      <div class="sr" id="pmWakeTR" style="display:none"><span class="ri"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div><b>Uji wajah Lumora</b><small>Memunculkan wajah dan sapaan tanpa menunggu "Hai Lumora".</small></div><button class="sbtn" data-a="waketest">Uji</button></div>
+    </div>
+
+    <h5 id="fcH" style="display:none">FITUR CANGGIH</h5>
+    <div class="cd" id="fcCard" style="display:none">
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></span><div><b>Panggil dengan suara</b><small id="nWakeT"></small></div><button class="sw" data-a="nwake" id="sNWake" role="switch" aria-checked="false" aria-label="Panggil dengan suara"></button></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M4 9h2v6H4zm4-3h2v12H8zm4-3h2v18h-2zm4 3h2v12h-2zm4 3h2v6h-2z"/></svg></span><div><b>Kata pemanggil</b><small>Pilih yang paling mudah dikenali HP-mu.</small></div><select class="ssel" id="nPhrase"><option value="0">Hai Lumora</option><option value="1">Hey Lumi</option><option value="2">Hello Lumora</option></select></div>
+      <div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></span><div><b>Kepekaan</b><small>Naikkan kalau panggilanmu sering tidak terdengar.</small></div><select class="ssel" id="nSens"><option value="0">Normal</option><option value="1">Tinggi</option><option value="2">Sangat tinggi</option></select></div>
+      <div class="tpl" style="border-top:0"><b>Perintah yang dimengerti Lumora</b><small>Berlaku saat layar mati maupun menyala. Ucapkan "Hai Lumora", tunggu Lumora menyapa, lalu sebutkan perintahnya.</small></div>
+      <div id="fcTpl"></div>
     </div>
 
     <h5>AKUN</h5>
@@ -652,9 +662,16 @@ const VOICE={
   aksi:{
     putar:['putar','putarin','puterin','puterkan','putarkan','puter','memutar','memutarkan','mutar','mutarin','mutarkan','muter','muterin','muterkan','mainin','mainkan','memainkan','main','play','playin','setel','setelin','setelkan','menyetel','nyalain','nyalakan','menyalakan','dengerin','denger','dengar','mendengar','mendengarkan','pasang','pasangin','pasangkan','cariin','carikan','cari'],
     jeda:['jeda','pause','berhenti','stop','diam','matiin','matikan'],
-    lanjut:['lanjut','lanjutkan','terusin','teruskan','resume'],
+    lanjut:['lanjut','lanjutkan','terusin','teruskan','resume','putar lagi','mulai lagi','play lagi','mainkan lagi'],
     next:['next','berikutnya','selanjutnya','lewati','skip','ganti'],
-    prev:['sebelumnya','previous','mundur']
+    prev:['sebelumnya','previous','mundur'],
+    ulang:['ulangi','ulang','replay','dari awal'],
+    info:['lagu apa','judul lagu','judulnya','siapa penyanyi','penyanyinya','siapa yang nyanyi'],
+    volNaik:['naikkan','naikin','naik','besarkan','keraskan','kerasin','tambah','tambahin'],
+    volTurun:['turunkan','turunin','turun','kecilkan','kecilin','pelankan','pelanin','kurangi','kurang'],
+    volMax:['maksimal','penuh','paling keras','maksimum'],
+    volMin:['minimal','paling pelan','paling kecil'],
+    volMute:['bisukan','mute','senyap']
   },
   suasana:{
     santai:{kata:['santai','chill','tenang','rileks','relax','kalem','tidur','adem','buat tidur'],q:'lagu santai indonesia lirik lagu',nama:'santai'},
@@ -681,8 +698,29 @@ function lumoraVoice(text){
   if(!window.LumoraAndroid)return null;   // khusus aplikasi Android
   const s=vnorm(text),A=VOICE.aksi,playing=document.body.classList.contains('playing');
   const need=()=>cur()?null:{say:'Belum ada lagu yang sedang diputar.',listen:false};
+  // timer tidur: "matikan musik 30 menit lagi"
+  const mnt=s.match(/(\d{1,3}) (menit|jam)/);
+  if(mnt&&vhas(s,['lagi','timer','tidur','matikan','berhenti','stop','hentikan'])){
+    const ms=(+mnt[1])*(mnt[2]==='jam'?3600e3:60e3);clearTimeout(window._sleepT);
+    window._sleepT=setTimeout(()=>{if(document.body.classList.contains('playing'))tog();toast('Timer tidur: musik dihentikan')},ms);
+    return{say:'Oke, musik berhenti '+mnt[1]+' '+mnt[2]+' lagi',listen:false};
+  }
+  // volume (diterapkan oleh aplikasi Android lewat nilai vol / volDelta)
+  if(vhas(s,['volume'])||vhas(s,['pelankan','pelanin','keraskan','kerasin','kecilkan','kecilin','besarkan','bisukan'])||(vhas(s,['suara'])&&vhas(s,[].concat(A.volNaik,A.volTurun,['keras','pelan','besar','kecil'])))){
+    const n=s.match(/(\d{1,3})/);
+    const kecil=vhas(s,['sedikit','dikit','sedikitnya'])?8:15;
+    if(n)return{say:'Volume '+Math.min(100,+n[1])+' persen',vol:Math.min(100,+n[1]),listen:false};
+    if(vhas(s,A.volMax))return{say:'Volume maksimal',vol:100,listen:false};
+    if(vhas(s,A.volMute))return{say:'Suara dibisukan',vol:0,listen:false};
+    if(vhas(s,A.volMin))return{say:'Volume paling pelan',vol:10,listen:false};
+    if(vhas(s,A.volNaik)||vhas(s,['keras','besar']))return{say:'Volume dinaikkan',volDelta:kecil,listen:false};
+    if(vhas(s,A.volTurun)||vhas(s,['pelan','kecil']))return{say:'Volume diturunkan',volDelta:-kecil,listen:false};
+    return{say:'Mau volume berapa persen?',listen:true};
+  }
+  if(vhas(s,A.info))return need()||{say:'Ini '+cur().title+(cur().artist?', dari '+cur().artist:''),listen:false};
   if(vhas(s,A.next))return need()||(step(1),{say:'Lagu berikutnya',listen:false});
   if(vhas(s,A.prev))return need()||(step(-1),{say:'Lagu sebelumnya',listen:false});
+  if(vhas(s,A.ulang))return need()||(()=>{try{yt.seekTo(0,true)}catch{}if(!playing)tog();return{say:'Diulang dari awal',listen:false}})();
   if(vhas(s,A.jeda))return need()||(playing&&tog(),{say:'Dijeda',listen:false});
   if(vhas(s,A.lanjut))return need()||(!playing&&tog(),{say:'Dilanjutkan',listen:false});
   const verb=vhas(s,A.putar);
@@ -1116,7 +1154,7 @@ const srow=(i,a,b)=>`<div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><
 const sbtnrow=(i,a,act,lab)=>`<div class="sr"><span class="ri"><svg viewBox="0 0 24 24"><path d="${i}"/></svg></span><div><b>${a}</b></div><button class="sbtn" data-a="${act}">${lab}</button></div>`;
 const PI={user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z',lock:'M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9z',out:'M10 17l1.4-1.4L8.8 13H20v-2H8.8l2.6-2.6L10 7l-5 5 5 5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z',info:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'};
 function paintSet(){
-  [['#sIsl',islOn],['#sBg',bgOn],['#sWake',wakeOn]].forEach(([i,v])=>$(i).setAttribute('aria-checked',v));
+  [['#sBg',bgOn],['#sWake',wakeOn]].forEach(([i,v])=>$(i).setAttribute('aria-checked',v));
   const n='Notification' in window?Notification.permission:'none';
   $('#pmN').textContent={granted:'Diizinkan',denied:'Ditolak. Ubah lewat pengaturan situs di browser, atau Info aplikasi di perangkat.',default:'Belum diminta',none:'Tidak didukung di perangkat ini'}[n];
   $('#pmNb').style.display=n==='default'?'':'none';
@@ -1135,6 +1173,7 @@ function paintSet(){
     h=srow(PI.info,'Status',pt)+(LC.firebase?sbtnrow(PI.user,'Masuk untuk menyimpan lagu','in','Masuk'):'<div class="sr"><div><small>Fitur akun belum diaktifkan oleh pemilik aplikasi.</small></div></div>');
   }
   $('#sAcc').innerHTML=h;paintPid();
+  if(typeof nativeUI==='function')nativeUI();
 }
 $('#hamb').onclick=()=>{$('#cpF').classList.remove('on');$('#cpE').textContent='';paintSet();$('#set').showModal();ensurePid()};
 $('#set').addEventListener('click',e=>{if(e.target===$('#set'))$('#set').close()});
@@ -1324,45 +1363,63 @@ paintSet=function(){_paintSet();
 
 /* izin perangkat dan pemasangan aplikasi (Chrome / PWA) */
 const inApp=()=>!!window.LumoraAndroid;
+const hasN=f=>inApp()&&typeof LumoraAndroid[f]==='function';
 async function paintPerm(){
   const s=$('#pmS');if(!s)return;
   const ok=!!(navigator.storage&&navigator.storage.persist);let p=false;
   try{p=ok&&await navigator.storage.persisted()}catch{}
   s.textContent=!ok?'Tidak didukung di perangkat ini':p?'Aktif. Data aplikasi tidak dihapus otomatis oleh browser.':'Belum aktif. Izinkan agar data tidak dihapus otomatis.';
   $('#pmSb').style.display=!ok||p?'none':'';
-  $('#pmI').textContent=inApp()?'Aplikasi Lumora sudah terpasang.':'Unduh aplikasi Lumora (APK) agar lagu bisa diputar di latar belakang.';
-  $('#pmIb').style.display=inApp()?'none':'';
-  const r=$('#pmIslR');
-  if(r){
-    const has=inApp()&&!!LumoraAndroid.hasOverlay;
-    r.style.display=has?'':'none';
-    if(has){
-      const on=LumoraAndroid.hasOverlay();
-      $('#pmIslT').textContent=on?'Aktif. Pemutar muncul di atas layar saat Lumora di latar belakang.':'Izinkan "Tampil di atas aplikasi lain" agar pemutar muncul di atas layar.';
-      $('#pmIslB').style.display=on?'none':'';
-    }
-  }
-  if(typeof wakeUI==='function')wakeUI();
+  $('#pmI').textContent='Unduh aplikasi Lumora (APK) agar lagu bisa diputar di latar belakang.';
+  nativeUI();
 }
-const wakeUI=()=>{
-  const r=$('#pmWakeR');if(!r)return;
-  const has=inApp()&&typeof LumoraAndroid.wakeOn==='function';
-  r.style.display=has?'':'none';
-  const tr=$('#pmWakeTR');if(tr)tr.style.display=(has&&typeof LumoraAndroid.testWake==='function')?'':'none';
-  if(!has)return;
+const TEMPLATES=[
+  {t:'1. Atur volume',d:'Sebut berapa persen volume yang kamu mau, atau naikkan dan turunkan.',e:['Volume 60 persen','Naikkan volume','Pelankan sedikit','Volume maksimal']},
+  {t:'2. Jeda dan putar',d:'Hentikan atau lanjutkan musik tanpa menyentuh HP.',e:['Jeda','Berhenti dulu','Lanjutkan','Putar lagi']},
+  {t:'3. Lagu sebelumnya dan ulang',d:'Kembali ke lagu sebelumnya atau ulang dari awal.',e:['Lagu sebelumnya','Putar ulang lagu ini','Ulangi dari awal']},
+  {t:'4. Lagu berikutnya',d:'Lewati ke lagu selanjutnya.',e:['Lagu berikutnya','Skip','Ganti lagu']},
+  {t:'5. Putar sesuai suasana, judul, atau artis',d:'Santai, galau, semangat, hits, akustik, dangdut, atau cari bebas.',e:['Puterin yang santai','Putar lagu galau','Mutar DJ Pekanbaru','Putar lagu Tulus']},
+  {t:'6. Timer tidur (tambahan)',d:'Musik berhenti sendiri setelah waktu yang kamu sebut.',e:['Matikan musik 30 menit lagi','Timer 1 jam']},
+  {t:'7. Info lagu (tambahan)',d:'Lumora menyebutkan lagu yang sedang diputar.',e:['Lagu apa ini?','Siapa penyanyinya?']}
+];
+let tplDone=false;
+function nativeUI(){
+  const app=inApp();
+  // di dalam aplikasi: baris Penyimpanan dan Pasang aplikasi tidak relevan
+  ['#pmS','#pmI'].forEach(id=>{const r=$(id)&&$(id).closest('.sr');if(r)r.style.display=app?'none':''});
+  // notifikasi: baca izin Android yang sebenarnya
+  if(hasN('notifOn')){
+    const on=LumoraAndroid.notifOn();
+    $('#pmN').textContent=on?'Diizinkan':'Belum diizinkan. Ketuk untuk membuka pengaturan.';
+    const nb=$('#pmNb');nb.dataset.a='nnotif';nb.textContent='Izinkan';nb.style.display=on?'none':'';
+  }
+  const ir=$('#nIslR');
+  if(ir){ir.style.display=hasN('islandOn')?'':'none';
+    if(hasN('islandOn')){$('#sNIsl').setAttribute('aria-checked',LumoraAndroid.islandOn());$('#nIslT').textContent=LumoraAndroid.islandStatus()}}
+  const fc=hasN('wakeOn');
+  $('#fcH').style.display=$('#fcCard').style.display=fc?'':'none';
+  if(!fc)return;
   const on=LumoraAndroid.wakeOn();
-  $('#pmWakeT').textContent=on?('Hai Lumora: '+LumoraAndroid.wakeStatus()):'Mati. Aktifkan agar bisa memanggil "Hai Lumora" saat layar mati atau menyala. Atur baterai Lumora ke Tanpa batasan.';
-  $('#pmWakeB').textContent=on?'Matikan':'Aktifkan';
-};
-setInterval(()=>{if(inApp()&&$('#set')&&$('#set').open){paintPerm();wakeUI()}},1500);
+  $('#sNWake').setAttribute('aria-checked',on);
+  $('#nWakeT').textContent=on?LumoraAndroid.wakeStatus():'Mati. Aktifkan agar bisa memanggil Lumora saat layar mati atau menyala. Atur baterai Lumora ke Tanpa batasan.';
+  if(document.activeElement!==$('#nPhrase'))$('#nPhrase').value=LumoraAndroid.wakePhrase();
+  if(document.activeElement!==$('#nSens'))$('#nSens').value=LumoraAndroid.wakeSens();
+  if(!tplDone){tplDone=true;$('#fcTpl').innerHTML=TEMPLATES.map(x=>`<div class="tpl"><b>${esc(x.t)}</b><small>${esc(x.d)}</small>${x.e.map(y=>`<span class="ch">“${esc(y)}”</span>`).join('')}</div>`).join('')}
+}
+setInterval(()=>{if(inApp()&&$('#set')&&$('#set').open){paintPerm()}},1500);
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='tg'){$('#set').close();tgOpen()}
   else if(a==='stor'){try{const ok=await navigator.storage.persist();toast(ok?'Penyimpanan permanen aktif':'Browser belum memberi izin. Pasang Lumora ke layar utama lalu coba lagi.')}catch{}paintPerm()}
   else if(a==='apk'){location.href='aplikasi'}
-  else if(a==='isl'&&inApp()){try{LumoraAndroid.openOverlaySettings()}catch{}}
-  else if(a==='waketest'&&inApp()){try{LumoraAndroid.testWake()}catch{}}
-  else if(a==='wake'&&inApp()){try{LumoraAndroid.setWake(!LumoraAndroid.wakeOn());setTimeout(wakeUI,700)}catch{}}
+  else if(a==='nnotif'&&inApp()){try{LumoraAndroid.requestNotif()}catch{}setTimeout(nativeUI,800)}
+  else if(a==='nisl'&&inApp()){try{LumoraAndroid.setIsland(!LumoraAndroid.islandOn())}catch{}setTimeout(nativeUI,500)}
+  else if(a==='nwake'&&inApp()){try{LumoraAndroid.setWake(!LumoraAndroid.wakeOn())}catch{}setTimeout(nativeUI,700)}
+});
+document.addEventListener('change',e=>{
+  if(!inApp())return;
+  if(e.target.id==='nPhrase'){try{LumoraAndroid.setWakePhrase(+e.target.value)}catch{}setTimeout(nativeUI,700)}
+  if(e.target.id==='nSens'){try{LumoraAndroid.setWakeSens(+e.target.value)}catch{}setTimeout(nativeUI,700)}
 });
 async function askPerms(){
   if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}

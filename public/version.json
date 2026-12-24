@@ -1,6 +1,6 @@
 {
- "versionCode": 9,
- "versionName": "1.7.1",
+ "versionCode": 0,
+ "versionName": "",
  "apk": "/Lumora.apk",
- "notes": "Pembaruan apk Lumora v1.7.1 sudah tersedia!!"
+ "notes": "Isi versionCode sama dengan versionCode APK yang kamu unggah ke public/Lumora.apk (lihat app/build.gradle). Selama 0, aplikasi tidak menawarkan pembaruan."
 }
